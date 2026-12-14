@@ -12,7 +12,7 @@ describe('Hero Component', () => {
     expect(screen.getByAltText(`Foto profissional de ${PORTFOLIO_DATA.profile.name}`)).toBeInTheDocument();
   });
 
-  it('renders status badges and impact telemetry metrics', () => {
+  it('renders status badges and the 4 real fact strip items', () => {
     render(<Hero />);
 
     expect(
@@ -20,25 +20,22 @@ describe('Hero Component', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/LFCA & OCI CERTIFIED/i)).toBeInTheDocument();
 
-    PORTFOLIO_DATA.telemetry.forEach((metric) => {
-      expect(screen.getByText(metric.value)).toBeInTheDocument();
-      expect(screen.getByText(metric.label)).toBeInTheDocument();
+    PORTFOLIO_DATA.telemetry.forEach((fact) => {
+      expect(screen.getByText(fact.value)).toBeInTheDocument();
+      expect(screen.getByText(fact.label)).toBeInTheDocument();
     });
 
     expect(screen.queryByText(/Provedores Hospitalares/i)).not.toBeInTheDocument();
     expect(screen.getByText(/Credly \(13 Badges\)/i)).toBeInTheDocument();
   });
 
-  it('renders engineering pillar cards with badges, titles and tags', () => {
+  it('renders the 3 clickable Bento highlight cards linking to Experience, Projects and Certifications', () => {
     render(<Hero />);
 
-    PORTFOLIO_DATA.engineeringPillars.forEach((pillar) => {
-      expect(screen.getByText(pillar.title)).toBeInTheDocument();
-      expect(screen.getByText(pillar.badge)).toBeInTheDocument();
-      expect(screen.getByText(pillar.description)).toBeInTheDocument();
-      pillar.tags.forEach((tag) => {
-        expect(screen.getByText(tag)).toBeInTheDocument();
-      });
+    PORTFOLIO_DATA.heroHighlights.forEach((card) => {
+      const link = screen.getByRole('link', { name: new RegExp(card.title, 'i') });
+      expect(link).toHaveAttribute('href', card.href);
+      expect(screen.getByText(card.description)).toBeInTheDocument();
     });
   });
 
