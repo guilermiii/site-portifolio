@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Terminal, Mail, Menu, X, Sun, Moon, FileDown, Languages } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getPortfolioData, UI_STRINGS } from '../data/i18n';
@@ -13,8 +14,19 @@ interface NavbarProps {
 export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { lang, toggleLang } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
   const t = UI_STRINGS[lang].nav;
   const data = getPortfolioData(lang);
+  const isHome = location.pathname === '/';
+
+  const handleSectionLink = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    setMobileMenuOpen(false);
+    if (!isHome) {
+      e.preventDefault();
+      navigate(`/#${id}`);
+    }
+  };
 
   const navItems = useMemo(
     () => [
@@ -37,7 +49,8 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Brand / Logo */}
         <a
-          href="#overview"
+          href="/#overview"
+          onClick={(e) => handleSectionLink(e, 'overview')}
           aria-label={`Voltar ao início - ${data.profile.name}`}
           className="flex items-center space-x-3 group shrink-0"
         >
@@ -63,11 +76,16 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
         {/* Desktop Navigation */}
         <nav aria-label="Main navigation" className="hidden lg:flex items-center space-x-1 text-sm font-medium">
           {navItems.map((item) => {
-            const isActive = item.id === 'pipeline' ? isLabActive : activeSection === item.id;
+            const isActive = isHome
+              ? item.id === 'pipeline'
+                ? isLabActive
+                : activeSection === item.id
+              : item.id === 'projects' && location.pathname.startsWith('/projetos/');
             return (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
+                onClick={(e) => handleSectionLink(e, item.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
                   'px-3 py-2 rounded-lg transition-colors text-xs xl:text-sm',
@@ -118,7 +136,8 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
           </a>
 
           <a
-            href="#contact"
+            href="/#contact"
+            onClick={(e) => handleSectionLink(e, 'contact')}
             className="inline-flex items-center space-x-1.5 min-h-[44px] px-4 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm shadow-emerald-500/20"
           >
             <Mail className="w-3.5 h-3.5" />
@@ -167,12 +186,16 @@ export default function Navbar({ darkMode, setDarkMode }: NavbarProps) {
         >
           <div className="flex flex-col space-y-1 text-sm">
             {navItems.map((item) => {
-              const isActive = item.id === 'pipeline' ? isLabActive : activeSection === item.id;
+              const isActive = isHome
+                ? item.id === 'pipeline'
+                  ? isLabActive
+                  : activeSection === item.id
+                : item.id === 'projects' && location.pathname.startsWith('/projetos/');
               return (
                 <a
                   key={item.id}
-                  onClick={() => setMobileMenuOpen(false)}
-                  href={`#${item.id}`}
+                  onClick={(e) => handleSectionLink(e, item.id)}
+                  href={`/#${item.id}`}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
                     'min-h-[44px] px-3 flex items-center rounded-xl transition-colors',

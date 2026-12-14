@@ -1,19 +1,36 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import Projects from './Projects';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 describe('Projects Component', () => {
-  it('renders all 6 GitHub projects by default', () => {
-    render(<Projects />);
+  it('renders all 6 GitHub projects and deep-dive links for the 3 featured repositories', () => {
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     PORTFOLIO_DATA.projects.forEach((project) => {
       expect(screen.getByText(project.title)).toBeInTheDocument();
     });
+
+    const articleLinks = screen.getAllByRole('link', { name: /Ler Artigo Completo/i });
+    expect(articleLinks).toHaveLength(3);
+    expect(articleLinks.map((el) => el.getAttribute('href'))).toEqual([
+      '/projetos/eks-express',
+      '/projetos/iac-oci',
+      '/projetos/monitoring-always-free-oci',
+    ]);
   });
 
   it('filters projects by category tab', () => {
-    render(<Projects />);
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     const distributedTab = screen.getByRole('tab', { name: /Sistemas Distribuídos/i });
     fireEvent.click(distributedTab);
@@ -23,8 +40,12 @@ describe('Projects Component', () => {
     expect(screen.queryByText(/EKS Express/i)).not.toBeInTheDocument();
   });
 
-  it('opens and closes the Case Study modal with technical details', () => {
-    render(<Projects />);
+  it('opens and closes the Case Study modal for projects without a dedicated article', () => {
+    render(
+      <MemoryRouter>
+        <Projects />
+      </MemoryRouter>
+    );
 
     const caseStudyButtons = screen.getAllByRole('button', { name: /Ver Case Study/i });
     fireEvent.click(caseStudyButtons[0]);

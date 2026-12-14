@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Layers,
   Github,
@@ -9,8 +10,10 @@ import {
   CheckCircle2,
   Cpu,
   Target,
+  FileText,
 } from 'lucide-react';
 import type { Project } from '../data/portfolioData';
+import { FEATURED_ARTICLE_SLUGS } from '../data/articles';
 import { useLanguage } from '../context/LanguageContext';
 import { getPortfolioData, UI_STRINGS } from '../data/i18n';
 import { Modal } from './ui/Modal';
@@ -87,6 +90,7 @@ export default function Projects() {
           {filteredProjects.map((project: Project) => {
             const visibleStack = project.architecture.slice(0, 4);
             const remainingCount = project.architecture.length - visibleStack.length;
+            const hasFullArticle = FEATURED_ARTICLE_SLUGS.has(project.id);
 
             return (
               <article
@@ -151,14 +155,24 @@ export default function Projects() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProjectId(project.id)}
-                      className="flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white dark:text-slate-100 hover:text-white dark:hover:text-slate-950 transition"
-                    >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>{t.viewCaseStudy}</span>
-                    </button>
+                    {hasFullArticle ? (
+                      <Link
+                        to={`/projetos/${project.id}`}
+                        className="flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>{lang === 'en' ? 'Read Deep-Dive' : 'Ler Artigo Completo'}</span>
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProjectId(project.id)}
+                        className="flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white dark:text-slate-100 hover:text-white dark:hover:text-slate-950 transition"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>{t.viewCaseStudy}</span>
+                      </button>
+                    )}
 
                     <a
                       href={project.githubUrl}
