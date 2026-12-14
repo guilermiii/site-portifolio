@@ -79,6 +79,19 @@ Enquanto o `eks-express` consolidou minha base prática em Terraform modular na 
    - **Rules:** `gitflow-ci-delivery.md` (branches `feature/*`, Conventional Commits, PR + CI obrigatório), `terraform-naming-conventions.md` e `kubernetes-manifest-best-practices.md`.
    - **Skills:** `floci`, `terraform-deploy`, `dockerfile-builder`, `docker-build-push` (multi-arch + Trivy + SBOM/SLSA) e `github-workflow`.
 
+### Integração de MCP Servers (Exemplo: `terraform-mcp-server`)
+No laboratório `estudo-ai`, os agentes operam com documentação viva via MCP Servers (`aws-mcp`, `github` e `terraform` containerizado):
+
+```json
+{
+  "terraform": {
+    "disabled": false,
+    "command": "docker",
+    "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server:1.5.0"]
+  }
+}
+```
+
 ---
 
 ## 4. Lições Aprendidas

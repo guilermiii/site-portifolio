@@ -61,6 +61,19 @@ While `eks-express` solidified my hands-on modular Terraform skills, **`estudo-a
 2. **Local Floci Workflow:** Runs `terraform init/apply`, creates S3 state buckets, generates `kubeconfig`, and verifies `kubectl get pods -A` locally in Docker at zero cloud cost.
 3. **Agent Guardrails (`.agents/`):** Strict rules for GitFlow + CI gates, Terraform naming conventions, Kubernetes manifest security, and reusable skills for Floci, multi-arch Docker builds, Trivy scanning, and SBOM/SLSA provenance.
 
+### MCP Server Integration (Example: `terraform-mcp-server`)
+In `estudo-ai`, agents consume live provider documentation and tooling via MCP Servers (`aws-mcp`, `github`, and containerized `terraform`):
+
+```json
+{
+  "terraform": {
+    "disabled": false,
+    "command": "docker",
+    "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server:1.5.0"]
+  }
+}
+```
+
 ---
 
 ## 4. Key Takeaways
