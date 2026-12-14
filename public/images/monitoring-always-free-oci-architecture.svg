@@ -143,10 +143,10 @@
     <text x="68" y="236" class="mono" fill="#6EE7B7">Alerts: Orphan Volumes &amp; Idle IPs</text>
 
     <rect x="56" y="256" width="280" height="32" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.45"/>
-    <text x="68" y="276" class="mono" fill="#FCD34D">Burn-Rate: Monthly OCPU/GB Forecast</text>
+    <text x="68" y="276" class="mono" fill="#FCD34D">Burn-Rate: 1500h OCPU + 10 TB Egress</text>
 
     <rect x="56" y="296" width="280" height="38" rx="8" fill="#1E1B4B" fill-opacity="0.7" stroke="#A855F7" stroke-opacity="0.5"/>
-    <text x="68" y="313" class="mono" fill="#E9D5FF">Tabs: Summary &amp; Disks | Network | DB</text>
+    <text x="68" y="313" class="mono" fill="#E9D5FF">9 Tabs • 19-Resource Catalog (2026)</text>
     <text x="68" y="327" class="mono" fill="#C4B5FD" font-size="10">Privacy Mode (Masked OCIDs/IPs) + Admin JWT</text>
   </g>
 
@@ -248,47 +248,47 @@
   <text x="1128" y="135" class="pill-text" fill="#FFFFFF">ORACLE CLOUD (OCI)</text>
   <text x="1294" y="135" class="mono" fill="#FDBA74">Always Free Tenancy</text>
 
-  <!-- OCI Card 1: Compute -->
+  <!-- OCI Card 1: Compute & Kubernetes -->
   <g filter="url(#shadow)">
     <rect x="1114" y="166" width="426" height="148" rx="14" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="194" class="card-title">1. Compute &amp; Burn-Rate APIs</text>
-    <text x="1134" y="213" class="card-sub">Ampere A1 (ARM64) &amp; AMD E2.1.Micro</text>
-    <text x="1134" y="238" class="mono" fill="#7DD3FC">• ARM64: up to 4 OCPUs &amp; 24 GB RAM</text>
-    <text x="1134" y="258" class="mono" fill="#CBD5E1">• Monthly Quota: 3,000 OCPU-h / 18,000 GB-h</text>
-    <text x="1134" y="278" class="mono" fill="#CBD5E1">• AMD Micro: up to 2 active VMs</text>
-    <text x="1134" y="298" class="mono" fill="#6EE7B7">• Linear end-of-month projection</text>
+    <text x="1134" y="194" class="card-title">1. Compute &amp; Kubernetes (2026)</text>
+    <text x="1134" y="213" class="card-sub">Ampere A1, AMD Micro, OKE Basic &amp; OCIR</text>
+    <text x="1134" y="238" class="mono" fill="#7DD3FC">• ARM64: 2 OCPUs / 12 GB (1,500 OCPU-h/mo)</text>
+    <text x="1134" y="258" class="mono" fill="#CBD5E1">• AMD Micro: up to 2 VMs (1/8 OCPU / 1 GB)</text>
+    <text x="1134" y="278" class="mono" fill="#CBD5E1">• OKE BASIC_CLUSTER ($0) + OCIR (500 MB)</text>
+    <text x="1134" y="298" class="mono" fill="#6EE7B7">• Linear Burn-Rate Projection (OCPU + Egress)</text>
   </g>
 
   <!-- OCI Card 2: Storage -->
   <g filter="url(#shadow)">
     <rect x="1114" y="334" width="426" height="156" rx="14" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="362" class="card-title">2. Block &amp; Object Storage APIs</text>
+    <text x="1134" y="362" class="card-title">2. Storage &amp; Backups APIs</text>
     <text x="1134" y="381" class="card-sub">Recursive scan across all active compartments</text>
-    <text x="1134" y="406" class="mono" fill="#6EE7B7">• Boot + Block Volumes: 200 GB Free Quota</text>
+    <text x="1134" y="406" class="mono" fill="#6EE7B7">• Boot + Block Volumes: 200 GB (10 VPU)</text>
     <text x="1134" y="426" class="mono" fill="#FCA5A5">• Orphan Detector: Unattached volumes (GB)</text>
-    <text x="1134" y="446" class="mono" fill="#CBD5E1">• Filters out TERMINATED volumes</text>
-    <text x="1134" y="466" class="mono" fill="#CBD5E1">• Object Storage: 10 GB Standard + 10 GB Archive</text>
+    <text x="1134" y="446" class="mono" fill="#CBD5E1">• Volume Backups: up to 5 free snapshots</text>
+    <text x="1134" y="466" class="mono" fill="#CBD5E1">• Object Storage: 20 GB (Std + Infreq + Arch)</text>
   </g>
 
   <!-- OCI Card 3: Networking -->
   <g filter="url(#shadow)">
     <rect x="1114" y="510" width="426" height="164" rx="14" fill="url(#cardDark)" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
     <text x="1134" y="538" class="card-title">3. Networking &amp; Connectivity APIs</text>
-    <text x="1134" y="557" class="card-sub">VCNs, Public IPs, Load Balancers &amp; Bastion</text>
-    <text x="1134" y="582" class="mono" fill="#FCD34D">• VCNs: up to 2 Free + IPv4/IPv6 Subnets</text>
-    <text x="1134" y="602" class="mono" fill="#FCA5A5">• Reserved IP (1 Free) + Idle/Orphan IP Alert</text>
-    <text x="1134" y="622" class="mono" fill="#CBD5E1">• Ephemeral Public IPs &amp; Flexible LB (10 Mbps)</text>
-    <text x="1134" y="642" class="mono" fill="#CBD5E1">• Network Load Balancer (NLB) + 2x OCI Bastion</text>
+    <text x="1134" y="557" class="card-sub">VCNs, Public IPs, LBs, Bastion, VPN &amp; Egress</text>
+    <text x="1134" y="582" class="mono" fill="#FCD34D">• 2x VCNs (IGW/NAT/SGW) + 10 TB/mo Egress</text>
+    <text x="1134" y="602" class="mono" fill="#FCA5A5">• 1 Reserved IP + Ephemeral + Idle IP Alert</text>
+    <text x="1134" y="622" class="mono" fill="#CBD5E1">• 1 Flexible LB (10 Mbps) + 1 Network LB</text>
+    <text x="1134" y="642" class="mono" fill="#CBD5E1">• 2x OCI Bastion + 50x Site-to-Site VPN IPsec</text>
   </g>
 
-  <!-- OCI Card 4: Autonomous DB -->
+  <!-- OCI Card 4: Databases & Security -->
   <g filter="url(#shadow)">
     <rect x="1114" y="694" width="426" height="136" rx="14" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="722" class="card-title">4. Autonomous Database APIs</text>
-    <text x="1134" y="741" class="card-sub">Managed Always Free Databases</text>
-    <text x="1134" y="766" class="mono" fill="#D8B4FE">• Up to 2 Autonomous Instances (40 GB total)</text>
-    <text x="1134" y="786" class="mono" fill="#CBD5E1">• Workloads: ATP, ADW, JSON, APEX</text>
-    <text x="1134" y="806" class="mono" fill="#CBD5E1">• Tracks Lifecycle State &amp; Allocated Storage</text>
+    <text x="1134" y="722" class="card-title">4. Databases, Security &amp; ONS APIs</text>
+    <text x="1134" y="741" class="card-sub">Autonomous, NoSQL, MySQL, Vault &amp; Certs</text>
+    <text x="1134" y="766" class="mono" fill="#D8B4FE">• 2x Autonomous (40 GB) • 3x NoSQL (75 GB)</text>
+    <text x="1134" y="786" class="mono" fill="#CBD5E1">• 1x MySQL HeatWave (50 GB + 50 GB bkp)</text>
+    <text x="1134" y="806" class="mono" fill="#CBD5E1">• Vault (150 secrets) • 5 CAs • 500M ONS</text>
   </g>
 
   <!-- ==================== ANIMATED FLOW CONNECTIONS ==================== -->
