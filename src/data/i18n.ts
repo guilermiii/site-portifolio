@@ -315,7 +315,7 @@ const PORTFOLIO_DATA_EN: typeof PORTFOLIO_DATA = {
     headline: 'Reliability, IaC Automation, and Hybrid & Cloud-Native Architectures',
     location: 'Campo Belo, MG – Brazil (Available for Remote or On-Site • Open to Relocation & Immediate Start)',
     statusText: 'Available: Remote or On-Site • Immediate Start',
-    bio: 'Information Systems undergraduate (entering final semester) and hands-on DevOps & SRE specialist with strong experience in 24/7 mission-critical On-Premise healthcare infrastructure and telecom networks. Ready to sustain legacy operations with strict reliability and architect modern Cloud-Native platforms using Terraform, Kubernetes, and Observability.',
+    bio: 'Information Systems undergraduate (entering final semester) with hands-on experience in on-premise infrastructure, networking, virtualization, and 24/7 operations across healthcare and telecom environments. Continuously growing in Cloud, DevOps, and SRE through practical projects using Linux, Docker, Kubernetes, Terraform, and observability tools.',
   },
   homelab: {
     ...PORTFOLIO_DATA.homelab,

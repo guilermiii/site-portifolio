@@ -128,7 +128,7 @@ export const PORTFOLIO_DATA = {
     credlyOracle: CREDLY_ORACLE_URL,
     credlyTotalBadges: 13,
     resumePdf: '/docs/curriculo-guilherme.pdf',
-    bio: 'Estudante de Sistemas de Informação (indo para o último período), especialista prático em DevOps & SRE com vivência em ambientes críticos de infraestrutura On-Premise (saúde 24/7) e telecomunicações. Preparado para sustentar o legado com rigor operacional e arquitetar plataformas Cloud Native com Terraform, Kubernetes e Observabilidade.',
+    bio: 'Estudante de Sistemas de Informação (indo para o último período) com experiência prática em infraestrutura on-premise, redes, virtualização e suporte a operações 24/7 na área da saúde e telecomunicações. Em constante evolução em Cloud, DevOps e SRE, aplico no dia a dia e em projetos práticos tecnologias como Linux, Docker, Kubernetes, Terraform e observabilidade.',
   },
 
   homelab: {
@@ -535,7 +535,7 @@ export const PORTFOLIO_DATA = {
           badgeType: 'promotion',
           summary: 'Virtualização Proxmox/Hyper-V, Veeam Backup RPO 10m, engenharia de redes corporativas e perímetro.',
           highlights: [
-            'Redução histórica do RPO (Recovery Point Objective) de 24 horas para 10 minutos em sistemas vitais de autorização e gestão médica.',
+            'Redução do RPO (Recovery Point Objective) de 24 horas para 10 minutos em sistemas críticos de autorização e gestão médica.',
             'Implantação e gestão corporativa do Veeam Backup & Replication em todos os servidores críticos com testes semanais de restore e runbooks.',
             'Migração e modernização de servidores legados VMware para clusters virtualizados Proxmox VE e Hyper-V de alta disponibilidade.',
             'Projeto, especificação e execução de cabeamento estruturado, switches gerenciados L2/L3 com VLANs e Wi-Fi corporativo UniFi no novo Centro Médico Unimed.',
