@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -11,6 +11,11 @@ import {
   ExternalLink,
   BookOpen,
   FileWarning,
+  Images,
+  Maximize2,
+  X,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getArticleBySlug, getArticles } from '../data/articles';
@@ -18,13 +23,39 @@ import { getArticleBySlug, getArticles } from '../data/articles';
 export default function ProjectArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLanguage();
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const articles = getArticles(lang);
   const article = slug ? getArticleBySlug(slug, lang) : undefined;
+  const gallery = article?.gallery ?? [];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    setLightboxIndex(null);
   }, [slug]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight' && gallery.length > 1) {
+        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % gallery.length));
+      } else if (e.key === 'ArrowLeft' && gallery.length > 1) {
+        setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + gallery.length) % gallery.length));
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [lightboxIndex, gallery.length]);
 
   if (!article) {
     return (
@@ -54,6 +85,7 @@ export default function ProjectArticlePage() {
   const currentIdx = articles.findIndex((item) => item.slug === article.slug);
   const prevArticle = currentIdx > 0 ? articles[currentIdx - 1] : null;
   const nextArticle = currentIdx >= 0 && currentIdx < articles.length - 1 ? articles[currentIdx + 1] : null;
+  const activeShot = lightboxIndex !== null ? gallery[lightboxIndex] : null;
 
   return (
     <article className="py-10 sm:py-14">
@@ -177,6 +209,63 @@ export default function ProjectArticlePage() {
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.content}</ReactMarkdown>
         </div>
 
+        {/* Interactive Screenshot Gallery */}
+        {gallery.length > 0 && (
+          <section className="pt-8 mt-10 border-t border-slate-200 dark:border-slate-800 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                  <Images className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+                    {lang === 'en' ? 'Real Screenshots & Evidence' : 'Capturas Reais da Aplicação'}
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    {lang === 'en'
+                      ? 'Click any screenshot to inspect it in full screen.'
+                      : 'Clique em qualquer captura para ampliar em tela cheia.'}
+                  </p>
+                </div>
+              </div>
+              <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
+                {gallery.length} {lang === 'en' ? 'captures' : 'capturas'}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {gallery.map((shot, idx) => (
+                <button
+                  key={shot.src}
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  aria-label={`${lang === 'en' ? 'Expand screenshot' : 'Ampliar captura'}: ${shot.title}`}
+                  className="group text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/50 transition overflow-hidden shadow-sm hover:shadow-md flex flex-col"
+                >
+                  <div className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+                    <img
+                      src={shot.src}
+                      alt={shot.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                    />
+                    <span className="absolute top-2.5 right-2.5 inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-slate-950/80 text-white text-[10px] font-mono border border-white/10">
+                      <Maximize2 className="w-3 h-3 text-emerald-400" />
+                      <span>{lang === 'en' ? 'Zoom' : 'Ampliar'}</span>
+                    </span>
+                  </div>
+                  <div className="p-4 space-y-1">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition">
+                      {shot.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{shot.caption}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Previous / Next Deep-Dive Navigation */}
         <nav
           aria-label={lang === 'en' ? 'Article navigation' : 'Navegação entre artigos'}
@@ -215,6 +304,74 @@ export default function ProjectArticlePage() {
           )}
         </nav>
       </div>
+
+      {/* Lightbox Modal */}
+      {activeShot && lightboxIndex !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeShot.title}
+          onClick={() => setLightboxIndex(null)}
+          className="fixed inset-0 z-[110] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-6xl rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+          >
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800 bg-slate-950/80">
+              <div className="min-w-0">
+                <p className="text-[11px] font-mono text-emerald-400">
+                  {lightboxIndex + 1} / {gallery.length}
+                </p>
+                <h3 className="text-sm sm:text-base font-bold text-white truncate">{activeShot.title}</h3>
+              </div>
+
+              <div className="flex items-center space-x-2 shrink-0">
+                {gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex((lightboxIndex - 1 + gallery.length) % gallery.length)}
+                      aria-label={lang === 'en' ? 'Previous screenshot' : 'Captura anterior'}
+                      className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-500 transition"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex((lightboxIndex + 1) % gallery.length)}
+                      aria-label={lang === 'en' ? 'Next screenshot' : 'Próxima captura'}
+                      className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-500 transition"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(null)}
+                  aria-label={lang === 'en' ? 'Close lightbox' : 'Fechar visualização'}
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-rose-500 transition"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-auto bg-slate-950 p-3 sm:p-4 flex items-center justify-center">
+              <img
+                src={activeShot.src}
+                alt={activeShot.title}
+                className="max-h-[72vh] w-auto object-contain rounded-lg"
+              />
+            </div>
+
+            <div className="px-5 py-3 border-t border-slate-800 bg-slate-950/80 text-xs sm:text-sm text-slate-300">
+              {activeShot.caption}
+            </div>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import ProjectArticlePage from './ProjectArticlePage';
 
 describe('ProjectArticlePage', () => {
-  it('renders the EKS Express + Estudo-AI markdown deep-dive with both GitHub links', () => {
+  it('renders the EKS Express + Estudo-AI markdown deep-dive with both GitHub links and screenshot gallery', () => {
     render(
       <MemoryRouter initialEntries={['/projetos/eks-express']}>
         <Routes>
@@ -22,7 +22,14 @@ describe('ProjectArticlePage', () => {
       'href',
       'https://github.com/guilermiii/estudo-ai'
     );
-    expect(screen.getByText(/Correlação com o/i)).toBeInTheDocument();
+    expect(screen.getByText(/Capturas Reais da Aplicação/i)).toBeInTheDocument();
+
+    const zoomBtn = screen.getByRole('button', { name: /Ampliar captura: Antigravity CLI/i });
+    fireEvent.click(zoomBtn);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Fechar visualização/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('renders a friendly not-found state for unknown slugs', () => {
