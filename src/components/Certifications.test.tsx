@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import Certifications from './Certifications';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 describe('Certifications Component', () => {
   it('renders section title and Credly badge link', () => {
@@ -25,5 +26,18 @@ describe('Certifications Component', () => {
     expect(screen.getByText(/Deploy Kubernetes Applications on Google Cloud/i)).toBeInTheDocument();
     expect(screen.getByText(/Manage Kubernetes in Google Cloud/i)).toBeInTheDocument();
     expect(screen.getByText(/Introduction to Cybersecurity/i)).toBeInTheDocument();
+  });
+
+  it('routes Oracle certifications to /badges/other and others to the standard Credly URL', () => {
+    const oracleCerts = PORTFOLIO_DATA.certifications.filter((c) => c.issuer === 'Oracle');
+    const otherCerts = PORTFOLIO_DATA.certifications.filter((c) => c.issuer !== 'Oracle');
+
+    oracleCerts.forEach((cert) => {
+      expect(cert.credlyUrl).toBe('https://www.credly.com/users/guilherme-souza.97d0f101/badges/other');
+    });
+
+    otherCerts.forEach((cert) => {
+      expect(cert.credlyUrl).toBe('https://www.credly.com/users/guilherme-souza.97d0f101/edit/badges/credly');
+    });
   });
 });
