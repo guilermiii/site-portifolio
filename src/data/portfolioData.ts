@@ -305,6 +305,8 @@ export const PORTFOLIO_DATA = {
           'Prevenção proativa de throttling com rastreamento diário de chamadas de API OCI no Redis.',
           'Detecção automática de Boot/Block Volumes desvinculados e IPs reservados ociosos.',
         ],
+        diagramUrl: '/images/monitoring-always-free-oci-architecture.svg',
+        diagramAlt: 'Diagrama animado de arquitetura do OCI Always Free Monitor com FastAPI, Redis 7, React 18, Prometheus e OCI APIs',
       },
     },
     {
