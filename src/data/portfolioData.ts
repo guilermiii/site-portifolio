@@ -82,6 +82,25 @@ export interface HomelabInfo {
   purpose: string;
 }
 
+export interface HeroHighlightCard {
+  id: string;
+  href: string;
+  icon: 'shield' | 'cloud' | 'server';
+  eyebrow: string;
+  pill: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  tags: string[];
+}
+
+export interface TelemetryFact {
+  id: string;
+  value: string;
+  label: string;
+  sub: string;
+}
+
 export interface EngineeringPillar {
   id: string;
   icon: 'shield' | 'cloud' | 'terminal' | 'server';
@@ -157,30 +176,69 @@ export const PORTFOLIO_DATA = {
 
   telemetry: [
     {
-      id: 'sla',
-      icon: 'shield' as const,
-      eyebrow: 'CONFIABILIDADE 24/7',
-      label: 'SLA Alvo Produção',
-      value: '99.99%',
-      sub: 'Sustentação ininterrupta de sistemas críticos em ambientes on-premise e cloud.',
+      id: 'promotions',
+      value: '2 Promoções',
+      label: 'Por mérito na Unimed',
+      sub: 'Evolução consecutiva em 1 ano e 7 meses',
     },
     {
       id: 'rpo',
-      icon: 'clock' as const,
-      eyebrow: 'DISASTER RECOVERY',
-      label: 'Redução de RPO',
-      value: '24h ➔ 10m',
-      sub: 'Veeam Backup & Replication com testes semanais de restore e runbooks validados.',
+      value: '24h ➔ 10 min',
+      label: 'Redução real de RPO',
+      sub: 'Veeam Backup & testes semanais de restore',
     },
     {
-      id: 'iac',
-      icon: 'code' as const,
-      eyebrow: 'AUTOMAÇÃO DECLARATIVA',
-      label: 'Cobertura IaC',
-      value: '100%',
-      sub: 'Terraform modular em AWS e OCI com OIDC keyless, state locking e zero manual drift.',
+      id: 'experience',
+      value: '3+ Anos',
+      label: 'Operação 24/7 On-Prem',
+      sub: 'Infraestrutura hospitalar e telecomunicações',
     },
-  ],
+    {
+      id: 'badges',
+      value: '13 Badges',
+      label: 'Credenciais no Credly',
+      sub: 'LFCA, Oracle OCI, Google Cloud K8s & Cisco',
+    },
+  ] as TelemetryFact[],
+
+  heroHighlights: [
+    {
+      id: 'onprem-ops',
+      href: '#experience',
+      icon: 'shield',
+      eyebrow: 'TRAJETÓRIA & OPERAÇÃO',
+      pill: 'RPO 24h ➔ 10m',
+      title: 'Infraestrutura On-Premise & Operação 24/7',
+      description:
+        '2 promoções consecutivas na Unimed e 3+ anos sustentando ambientes críticos de virtualização, backup, monitoramento e redes corporativas.',
+      ctaLabel: 'Ver Experiência',
+      tags: ['Proxmox VE', 'Veeam', 'Zabbix 7', 'MikroTik', 'GLPI / ITIL'],
+    },
+    {
+      id: 'cloud-iac',
+      href: '#projects',
+      icon: 'cloud',
+      eyebrow: 'PROJETOS & DEEP-DIVES',
+      pill: 'AWS EKS • OCI $0',
+      title: 'Cloud, Kubernetes & Terraform IaC',
+      description:
+        'EKS Express + Estudo-AI (Floci & MCPs), cluster OCI OKE ARM64 com OIDC keyless e OCI Always Free Monitor cobrindo 19 recursos.',
+      ctaLabel: 'Explorar Projetos',
+      tags: ['Terraform', 'Amazon EKS', 'OCI OKE', 'Karpenter', 'Prometheus'],
+    },
+    {
+      id: 'lab-certs',
+      href: '#certifications',
+      icon: 'server',
+      eyebrow: 'CREDENCIAIS & LAB',
+      pill: '13 Badges • Xeon 64GB',
+      title: 'Certificações & Homelab Bare-Metal',
+      description:
+        'Certificações LFCA, OCI, GCP K8s e Cisco somadas a um servidor físico Xeon 16c/32t com 64 GB ECC para laboratórios de resiliência.',
+      ctaLabel: 'Ver Certificações',
+      tags: ['LFCA', 'Proxmox VE 8', 'Kubeadm', 'Docker', 'Chaos Eng'],
+    },
+  ] as HeroHighlightCard[],
 
   engineeringPillars: [
     {
