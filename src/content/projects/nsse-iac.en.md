@@ -108,18 +108,3 @@ The `OrderConfirmed` flow solves this via **Pub/Sub + Decoupled Queues**:
 | **05** | `site/` | `prod/site.tfstate` | Static frontend on **S3**, **CloudFront**, **WAF**, **ACM**, and **Route 53** | 📋 Planned |
 | **06** | `observability/` | `prod/observability.tfstate` | **CloudWatch** dashboards, alarms, and Metrics Insights tied to Auto Scaling | 📋 Planned |
 | **07** | `ansible/` | *(`aws_ec2` inventory)* | **Kubernetes (`kubeadm`)** bootstrap on private EC2s + **SSM Port Forwarding (`6443`)** | 📋 Planned |
-
----
-
-## 6. Study Notebook (`notes/`)
-
-Every architecture note and trade-off comparison lives in [`notes/`](https://github.com/guilermiii/nsse-iac/tree/main/notes):
-
-| Study Note on GitHub | Topics Covered |
-| :--- | :--- |
-| [Terraform & Best Practices](https://github.com/guilermiii/nsse-iac/blob/main/notes/terraform.md) | S3 `use_lockfile` vs. DynamoDB, variables/secrets, network dependencies, TLS provider, `dynamic blocks` |
-| [AWS Networking](https://github.com/guilermiii/nsse-iac/blob/main/notes/aws-network.md) | CIDR planning, AWS 5 reserved IPs per subnet, Multi-AZ, IGW vs. NAT Gateway |
-| [AWS Compute (EC2, ASG & SSM)](https://github.com/guilermiii/nsse-iac/blob/main/notes/aws-compute.md) | AMIs, Launch Templates, `instance_maintenance_policy`, IAM Instance Profile, SSM |
-| [SSM Patch Management](https://github.com/guilermiii/nsse-iac/blob/main/notes/patch-managing.md) | Custom Patch Baselines, approval delay, State Manager vs. Run Command, S3 logs |
-| [AWS Storage](https://github.com/guilermiii/nsse-iac/blob/main/notes/storage.md) | Practical comparison of Instance Store, EBS (`gp3`/`io2`), EFS/FSx, and S3 |
-| [AWS Messaging & Queues](https://github.com/guilermiii/nsse-iac/blob/main/notes/aws-messaging.md) | Black Friday decoupling, idempotency, DLQ + Redrive Policy, SQS vs. SNS vs. EventBridge vs. Kafka |

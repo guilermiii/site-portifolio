@@ -70,7 +70,7 @@ A VPC (`10.0.0.0/24`) foi fatiada em 4 subnets `/27` distribuídas entre `us-eas
 - **Públicas:** `10.0.0.0/27` (AZ A) e `10.0.0.64/27` (AZ B), apontando `0.0.0.0/0` para o **Internet Gateway**.
 - **Privadas:** `10.0.0.32/27` (AZ A) e `10.0.0.96/27` (AZ B), cada uma com rota de saída para o **NAT Gateway da própria AZ**.
 
-Um detalhe que anotei em `notes/aws-network.md` e que muita gente esquece no planejamento de CIDR: em toda subnet na AWS, **5 IPs são reservados** (rede, roteador da VPC, DNS interno, reserva futura e broadcast). Então uma `/27` de 32 endereços entrega **27 IPs utilizáveis**. E colocar **1 NAT Gateway por AZ** evita tanto ponto único de falha (se a AZ A cair, a AZ B continua saindo para a internet) quanto cobrança desnecessária de tráfego *cross-AZ*.
+Um detalhe que muita gente esquece no planejamento de CIDR: em toda subnet na AWS, **5 IPs são reservados** (rede, roteador da VPC, DNS interno, reserva futura e broadcast). Então uma `/27` de 32 endereços entrega **27 IPs utilizáveis**. E colocar **1 NAT Gateway por AZ** evita tanto ponto único de falha (se a AZ A cair, a AZ B continua saindo para a internet) quanto cobrança desnecessária de tráfego *cross-AZ*.
 
 ### Stack 03 — `server/`: EC2 Privadas, Zero-Trust via SSM e Patching Sem Quebrar Produção
 A stack `server/` descobre VPC, subnets privadas e a AMI Debian mais recente via **Data Sources** e instancia o módulo reutilizável `modules/ec2` para dois Auto Scaling Groups: **Control Plane** e **Workers**.
@@ -145,7 +145,7 @@ Por isso o fluxo de pedido confirmado (`OrderConfirmed`) segue o padrão **Pub/S
 3. **Idempotência obrigatória:** em filas distribuídas como o **SQS Standard**, mensagens podem chegar duplicadas ou fora de ordem (já o **FIFO** garante ordem estrita, mas com menos vazão e custo maior). Por isso os consumidores precisam filtrar duplicadas pelo ID do pedido.
 4. **Dead Letter Queue (DLQ) + Redrive Policy:** se um consumidor falhar repetidamente em uma mensagem, ela sai da fila principal e cai na DLQ. Isso ajuda muito no troubleshooting: você corrige o bug com calma e usa o **Redrive** para reprocessar tudo sem perder nenhum pedido.
 
-### Trade-offs que Documentei nas Anotações (`notes/`)
+### Trade-offs Arquiteturais Avaliados no Projeto
 
 | Serviço / Camada | Quando Escolher no Projeto | Trade-off Principal |
 | :--- | :--- | :--- |
@@ -168,18 +168,3 @@ Por isso o fluxo de pedido confirmado (`OrderConfirmed`) segue o padrão **Pub/S
 | **05** | `site/` | `prod/site.tfstate` | Frontend estático no **S3**, **CloudFront**, **WAF**, **ACM** e **Route 53** | 📋 Planejado |
 | **06** | `observability/` | `prod/observability.tfstate` | Dashboards, alarmes e **CloudWatch Metrics Insights** ligados ao Auto Scaling | 📋 Planejado |
 | **07** | `ansible/` | *(Inventário `aws_ec2`)* | Bootstrap do **Kubernetes (`kubeadm`)** nas EC2 privadas + acesso via **SSM Port Forwarding (`6443`)** | 📋 Planejado |
-
----
-
-## 6. Meu Caderno de Estudos (`notes/`)
-
-Mantenho tudo o que estudo e testo anotado em [`notes/`](https://github.com/guilermiii/nsse-iac/tree/main/notes) (Obsidian) para revisitar trade-offs e comandos sempre que preciso:
-
-| Guia no GitHub | Assuntos Documentados |
-| :--- | :--- |
-| [Terraform & Boas Práticas](https://github.com/guilermiii/nsse-iac/blob/main/notes/terraform.md) | S3 `use_lockfile` vs. DynamoDB, variáveis/segredos, dependência de rede, provider TLS e `dynamic blocks` |
-| [Redes na AWS](https://github.com/guilermiii/nsse-iac/blob/main/notes/aws-network.md) | CIDR, os 5 IPs reservados pela AWS por subnet, Multi-AZ, IGW vs. NAT Gateway |
-| [Computação (EC2, ASG & SSM)](https://github.com/guilermiii/nsse-iac/blob/main/notes/aws-compute.md) | AMIs, Launch Templates, `instance_maintenance_policy`, IAM Instance Profile e SSM |
-| [Patch Management com SSM](https://github.com/guilermiii/nsse-iac/blob/main/notes/patch-managing.md) | Patch Baselines customizadas, janela de carência, State Manager vs. Run Command e logs S3 |
-| [Armazenamento na AWS](https://github.com/guilermiii/nsse-iac/blob/main/notes/storage.md) | Comparativo prático entre Instance Store, EBS (`gp3`/`io2`), EFS/FSx e S3 |
-| [Mensageria e Filas](https://github.com/guilermiii/nsse-iac/blob/main/notes/aws-messaging.md) | Desacoplamento em picos (Black Friday), idempotência, DLQ + Redrive Policy e SQS vs. SNS vs. EventBridge vs. Kafka |
