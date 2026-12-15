@@ -122,6 +122,42 @@ const ARTICLE_GALLERIES: Record<string, Record<Language, ArticleScreenshot[]>> =
       },
     ],
   },
+  'nsse-iac': {
+    pt: [
+      {
+        src: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-architecture-overview.svg',
+        title: 'Arquitetura Implementada Atualmente (3/7 Camadas)',
+        caption: 'Recorte exato do que já está codificado nas stacks backend/, network/, server/ e no scaffold de serverless/.',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-provisioning-pipeline.svg',
+        title: 'Ordem de Provisionamento das Stacks Terraform',
+        caption: 'Sequência de execução respeitando Data Sources entre camadas (backend -> network -> server -> serverless) e teardown inverso.',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-ssm-patching-flow.svg',
+        title: 'Fluxo Automatizado de Patch Management com AWS SSM',
+        caption: 'Patch Baseline Debian com blocos dynamic, janela de carência, max_concurrency = 1 e logs restritos no bucket S3 logs-bucket-nsse.',
+      },
+    ],
+    en: [
+      {
+        src: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-architecture-overview.svg',
+        title: 'Currently Implemented Architecture (3/7 Layers)',
+        caption: 'Exact snapshot of what is already coded across backend/, network/, server/, and the serverless/ scaffold.',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-provisioning-pipeline.svg',
+        title: 'Terraform Stack Provisioning Order',
+        caption: 'Execution flow respecting cross-layer Data Sources (backend -> network -> server -> serverless) and reverse teardown.',
+      },
+      {
+        src: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-ssm-patching-flow.svg',
+        title: 'Automated AWS SSM Patch Management Flow',
+        caption: 'Custom Debian Patch Baseline with dynamic blocks, quarantine delay, max_concurrency = 1, and least-privilege S3 audit logs.',
+      },
+    ],
+  },
 };
 
 function parseFrontmatter(raw: string): { data: Record<string, string>; content: string } {
