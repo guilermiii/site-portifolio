@@ -122,42 +122,6 @@ const ARTICLE_GALLERIES: Record<string, Record<Language, ArticleScreenshot[]>> =
       },
     ],
   },
-  'nsse-iac': {
-    pt: [
-      {
-        src: '/images/nsse/nsse-target-architecture.svg',
-        title: 'Arquitetura Final Alvo End-to-End (5 Fluxos)',
-        caption: 'Visão completa que o projeto alcançará: Route 53 + CloudFront + WAF, S3 + ELB, EC2 ASGs + Kubernetes (kubeadm/Ansible), ECR, Aurora, DocumentDB e SNS/SQS.',
-      },
-      {
-        src: '/images/nsse/nsse-current-infra.svg',
-        title: 'Arquitetura Implementada Atualmente (Stacks 01–03 + Patching SSM)',
-        caption: 'Estado real já codificado: Backend S3 nativo (use_lockfile), VPC Multi-AZ com 2 NAT Gateways, EC2 privadas Zero-Trust e SSM Patch Manager + logs S3.',
-      },
-      {
-        src: '/images/nsse/nsse-messaging-fanout.svg',
-        title: 'Mensageria Assíncrona, Fan-Out & DLQ (Stack 04 serverless/)',
-        caption: 'Desacoplamento para picos de Black Friday com SNS OrderConfirmedTopic, 3 filas SQS independentes, consumidores idempotentes, SES e DLQ com Redrive Policy.',
-      },
-    ],
-    en: [
-      {
-        src: '/images/nsse/nsse-target-architecture.svg',
-        title: 'Target End-to-End Architecture (5 Flows)',
-        caption: 'Complete platform target: Route 53 + CloudFront + WAF, S3 + ELB, EC2 ASGs + Kubernetes (kubeadm/Ansible), ECR, Aurora, DocumentDB, and SNS/SQS.',
-      },
-      {
-        src: '/images/nsse/nsse-current-infra.svg',
-        title: 'Currently Implemented Architecture (Stacks 01–03 + SSM Patching)',
-        caption: 'What is already coded today: native S3 backend (use_lockfile), Multi-AZ VPC with 2 NAT Gateways, bastionless private EC2s, and SSM Patch Manager + S3 logs.',
-      },
-      {
-        src: '/images/nsse/nsse-messaging-fanout.svg',
-        title: 'Async Messaging, Fan-Out & DLQ (Stack 04 serverless/)',
-        caption: 'Black Friday traffic decoupling with SNS OrderConfirmedTopic, 3 independent SQS queues, idempotent consumers, SES, and DLQ with Redrive Policy.',
-      },
-    ],
-  },
 };
 
 function parseFrontmatter(raw: string): { data: Record<string, string>; content: string } {

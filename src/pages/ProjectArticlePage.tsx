@@ -16,34 +16,74 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getArticleBySlug, getArticles } from '../data/articles';
+import { getArticleBySlug, getArticles, type ArticleScreenshot } from '../data/articles';
+
+interface LightboxState {
+  items: ArticleScreenshot[];
+  index: number;
+}
+
+const MIN_ZOOM = 0.5;
+const MAX_ZOOM = 3;
+const ZOOM_STEP = 0.25;
 
 export default function ProjectArticlePage() {
   const { slug } = useParams<{ slug: string }>();
   const { lang } = useLanguage();
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const [zoom, setZoom] = useState<number>(1);
 
   const articles = getArticles(lang);
   const article = slug ? getArticleBySlug(slug, lang) : undefined;
   const gallery = article?.gallery ?? [];
 
+  const openLightbox = (items: ArticleScreenshot[], index = 0) => {
+    setZoom(1);
+    setLightbox({ items, index });
+  };
+
+  const closeLightbox = () => {
+    setLightbox(null);
+    setZoom(1);
+  };
+
+  const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(2))));
+  const zoomOut = () => setZoom((z) => Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(2))));
+  const resetZoom = () => setZoom(1);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setLightboxIndex(null);
+    setLightbox(null);
+    setZoom(1);
   }, [slug]);
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!lightbox) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setLightboxIndex(null);
-      } else if (e.key === 'ArrowRight' && gallery.length > 1) {
-        setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % gallery.length));
-      } else if (e.key === 'ArrowLeft' && gallery.length > 1) {
-        setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + gallery.length) % gallery.length));
+        closeLightbox();
+      } else if (e.key === '+' || e.key === '=') {
+        zoomIn();
+      } else if (e.key === '-') {
+        zoomOut();
+      } else if (e.key === '0') {
+        resetZoom();
+      } else if (e.key === 'ArrowRight' && lightbox.items.length > 1) {
+        setZoom(1);
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+        );
+      } else if (e.key === 'ArrowLeft' && lightbox.items.length > 1) {
+        setZoom(1);
+        setLightbox((prev) =>
+          prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
+        );
       }
     };
 
@@ -55,7 +95,7 @@ export default function ProjectArticlePage() {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [lightboxIndex, gallery.length]);
+  }, [lightbox]);
 
   if (!article) {
     return (
@@ -85,7 +125,7 @@ export default function ProjectArticlePage() {
   const currentIdx = articles.findIndex((item) => item.slug === article.slug);
   const prevArticle = currentIdx > 0 ? articles[currentIdx - 1] : null;
   const nextArticle = currentIdx >= 0 && currentIdx < articles.length - 1 ? articles[currentIdx + 1] : null;
-  const activeShot = lightboxIndex !== null ? gallery[lightboxIndex] : null;
+  const activeShot = lightbox ? lightbox.items[lightbox.index] : null;
 
   return (
     <article className="py-10 sm:py-14">
@@ -172,30 +212,63 @@ export default function ProjectArticlePage() {
           </div>
         </header>
 
-        {/* Architecture Diagram */}
+        {/* Top Architecture Diagram (Clickable with Zoom) */}
         {article.diagramUrl && (
           <figure className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-4 space-y-2.5 shadow-lg">
-            <div className="flex items-center justify-between text-xs font-mono text-slate-400 px-1">
-              <span>{lang === 'en' ? 'Official Architecture Diagram' : 'Diagrama Oficial de Arquitetura'}</span>
-              <a
-                href={article.diagramUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center space-x-1 text-emerald-400 hover:underline"
-              >
-                <span>{lang === 'en' ? 'Open full size' : 'Abrir em tela cheia'}</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 px-1">
+              <span>{lang === 'en' ? 'Architecture Diagram' : 'Diagrama de Arquitetura'}</span>
+              <div className="flex items-center space-x-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLightbox([
+                      {
+                        src: article.diagramUrl!,
+                        title: article.diagramAlt ?? article.title,
+                        caption: article.subtitle,
+                      },
+                    ])
+                  }
+                  className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                  <span>{lang === 'en' ? 'Expand & Zoom' : 'Expandir & Zoom'}</span>
+                </button>
+                <a
+                  href={article.diagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center space-x-1 text-slate-400 hover:text-white transition"
+                >
+                  <span>{lang === 'en' ? 'New tab' : 'Nova aba'}</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
             </div>
-            <img
-              src={article.diagramUrl}
-              alt={article.diagramAlt ?? article.title}
-              className="w-full h-auto rounded-xl bg-slate-950"
-            />
+            <button
+              type="button"
+              onClick={() =>
+                openLightbox([
+                  {
+                    src: article.diagramUrl!,
+                    title: article.diagramAlt ?? article.title,
+                    caption: article.subtitle,
+                  },
+                ])
+              }
+              aria-label={`${lang === 'en' ? 'Expand diagram' : 'Expandir diagrama'}: ${article.diagramAlt ?? article.title}`}
+              className="group relative block w-full overflow-hidden rounded-xl focus:outline-none"
+            >
+              <img
+                src={article.diagramUrl}
+                alt={article.diagramAlt ?? article.title}
+                className="w-full h-auto rounded-xl bg-slate-950 group-hover:opacity-95 transition"
+              />
+            </button>
           </figure>
         )}
 
-        {/* Markdown Body */}
+        {/* Markdown Body (every inline image is expandable with zoom) */}
         <div
           className="prose prose-slate dark:prose-invert max-w-none
             prose-headings:font-bold prose-headings:tracking-tight
@@ -204,13 +277,61 @@ export default function ProjectArticlePage() {
             prose-a:text-emerald-600 dark:prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline
             prose-code:font-mono prose-code:text-emerald-700 dark:prose-code:text-emerald-300 prose-code:bg-slate-100 dark:prose-code:bg-slate-900 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
             prose-pre:bg-[#070b12] prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-xl prose-pre:text-slate-200
-            prose-img:rounded-2xl prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800 prose-img:bg-slate-950 prose-img:shadow-lg prose-img:my-6
             prose-table:text-xs sm:prose-table:text-sm prose-th:font-mono prose-th:bg-slate-100 dark:prose-th:bg-slate-900/80"
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.content}</ReactMarkdown>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={{
+              img: ({ src, alt }) => {
+                if (!src) return null;
+                const label = alt || article.title;
+                return (
+                  <span className="not-prose block my-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-3 sm:p-4 shadow-lg">
+                    <span className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 mb-2.5 px-1">
+                      <span className="truncate">{label}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openLightbox([
+                            {
+                              src,
+                              title: label,
+                              caption: label,
+                            },
+                          ])
+                        }
+                        className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition shrink-0"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>{lang === 'en' ? 'Expand & Zoom' : 'Expandir & Zoom'}</span>
+                      </button>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openLightbox([
+                          {
+                            src,
+                            title: label,
+                            caption: label,
+                          },
+                        ])
+                      }
+                      aria-label={`${lang === 'en' ? 'Expand image' : 'Expandir imagem'}: ${label}`}
+                      className="block w-full overflow-hidden rounded-xl cursor-zoom-in"
+                    >
+                      <img src={src} alt={label} loading="lazy" className="w-full h-auto rounded-xl bg-slate-950" />
+                    </button>
+                  </span>
+                );
+              },
+            }}
+          >
+            {article.content}
+          </ReactMarkdown>
         </div>
 
-        {/* Interactive Screenshot Gallery */}
+        {/* Real Screenshots Gallery (only shown for articles that actually have real screenshots) */}
         {gallery.length > 0 && (
           <section className="pt-8 mt-10 border-t border-slate-200 dark:border-slate-800 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -220,12 +341,12 @@ export default function ProjectArticlePage() {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                    {lang === 'en' ? 'Real Screenshots & Evidence' : 'Capturas Reais da Aplicação'}
+                    {lang === 'en' ? 'Real Screenshots' : 'Capturas Reais'}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     {lang === 'en'
-                      ? 'Click any screenshot to inspect it in full screen.'
-                      : 'Clique em qualquer captura para ampliar em tela cheia.'}
+                      ? 'Click any screenshot to expand and zoom.'
+                      : 'Clique em qualquer captura para expandir e aplicar zoom.'}
                   </p>
                 </div>
               </div>
@@ -239,9 +360,9 @@ export default function ProjectArticlePage() {
                 <button
                   key={shot.src}
                   type="button"
-                  onClick={() => setLightboxIndex(idx)}
+                  onClick={() => openLightbox(gallery, idx)}
                   aria-label={`${lang === 'en' ? 'Expand screenshot' : 'Ampliar captura'}: ${shot.title}`}
-                  className="group text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/50 transition overflow-hidden shadow-sm hover:shadow-md flex flex-col"
+                  className="group text-left rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 hover:border-emerald-500/50 transition overflow-hidden shadow-sm hover:shadow-md flex flex-col cursor-zoom-in"
                 >
                   <div className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden border-b border-slate-200 dark:border-slate-800">
                     <img
@@ -252,7 +373,7 @@ export default function ProjectArticlePage() {
                     />
                     <span className="absolute top-2.5 right-2.5 inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-slate-950/80 text-white text-[10px] font-mono border border-white/10">
                       <Maximize2 className="w-3 h-3 text-emerald-400" />
-                      <span>{lang === 'en' ? 'Zoom' : 'Ampliar'}</span>
+                      <span>{lang === 'en' ? 'Expand & Zoom' : 'Expandir & Zoom'}</span>
                     </span>
                   </div>
                   <div className="p-4 space-y-1">
@@ -306,51 +427,105 @@ export default function ProjectArticlePage() {
         </nav>
       </div>
 
-      {/* Lightbox Modal */}
-      {activeShot && lightboxIndex !== null && (
+      {/* Unified Lightbox Modal with Zoom Controls */}
+      {activeShot && lightbox && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={activeShot.title}
-          onClick={() => setLightboxIndex(null)}
-          className="fixed inset-0 z-[110] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+          onClick={closeLightbox}
+          className="fixed inset-0 z-[110] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-6xl rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden shadow-2xl flex flex-col max-h-[92vh]"
+            className="relative w-full max-w-7xl rounded-2xl border border-slate-800 bg-slate-900 overflow-hidden shadow-2xl flex flex-col max-h-[94vh]"
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800 bg-slate-950/80">
-              <div className="min-w-0">
-                <p className="text-[11px] font-mono text-emerald-400">
-                  {lightboxIndex + 1} / {gallery.length}
-                </p>
+            {/* Top Toolbar with Zoom Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-slate-800 bg-slate-950/90">
+              <div className="min-w-0 flex-1">
+                {lightbox.items.length > 1 && (
+                  <p className="text-[11px] font-mono text-emerald-400">
+                    {lightbox.index + 1} / {lightbox.items.length}
+                  </p>
+                )}
                 <h3 className="text-sm sm:text-base font-bold text-white truncate">{activeShot.title}</h3>
               </div>
 
-              <div className="flex items-center space-x-2 shrink-0">
-                {gallery.length > 1 && (
+              <div className="flex items-center flex-wrap gap-1.5 shrink-0">
+                {/* Zoom Controls */}
+                <div className="inline-flex items-center rounded-xl bg-slate-900 border border-slate-700 p-0.5">
+                  <button
+                    type="button"
+                    onClick={zoomOut}
+                    disabled={zoom <= MIN_ZOOM}
+                    aria-label={lang === 'en' ? 'Zoom out' : 'Diminuir zoom'}
+                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-200 hover:bg-slate-800 disabled:opacity-40 transition"
+                  >
+                    <ZoomOut className="w-4 h-4" />
+                  </button>
+                  <span
+                    aria-live="polite"
+                    className="px-2.5 text-xs font-mono font-bold text-emerald-400 min-w-[54px] text-center"
+                  >
+                    {Math.round(zoom * 100)}%
+                  </span>
+                  <button
+                    type="button"
+                    onClick={zoomIn}
+                    disabled={zoom >= MAX_ZOOM}
+                    aria-label={lang === 'en' ? 'Zoom in' : 'Aumentar zoom'}
+                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-200 hover:bg-slate-800 disabled:opacity-40 transition"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetZoom}
+                    disabled={zoom === 1}
+                    aria-label={lang === 'en' ? 'Reset zoom' : 'Resetar zoom'}
+                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-300 hover:bg-slate-800 disabled:opacity-40 transition"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {/* Gallery Prev/Next */}
+                {lightbox.items.length > 1 && (
                   <>
                     <button
                       type="button"
-                      onClick={() => setLightboxIndex((lightboxIndex - 1 + gallery.length) % gallery.length)}
-                      aria-label={lang === 'en' ? 'Previous screenshot' : 'Captura anterior'}
+                      onClick={() => {
+                        setZoom(1);
+                        setLightbox({
+                          ...lightbox,
+                          index: (lightbox.index - 1 + lightbox.items.length) % lightbox.items.length,
+                        });
+                      }}
+                      aria-label={lang === 'en' ? 'Previous image' : 'Imagem anterior'}
                       className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-500 transition"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => setLightboxIndex((lightboxIndex + 1) % gallery.length)}
-                      aria-label={lang === 'en' ? 'Next screenshot' : 'Próxima captura'}
+                      onClick={() => {
+                        setZoom(1);
+                        setLightbox({
+                          ...lightbox,
+                          index: (lightbox.index + 1) % lightbox.items.length,
+                        });
+                      }}
+                      aria-label={lang === 'en' ? 'Next image' : 'Próxima imagem'}
                       className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-emerald-500 transition"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
                   </>
                 )}
+
                 <button
                   type="button"
-                  onClick={() => setLightboxIndex(null)}
+                  onClick={closeLightbox}
                   aria-label={lang === 'en' ? 'Close lightbox' : 'Fechar visualização'}
                   className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-900 border border-slate-700 text-slate-200 hover:border-rose-500 transition"
                 >
@@ -359,17 +534,26 @@ export default function ProjectArticlePage() {
               </div>
             </div>
 
-            <div className="overflow-auto bg-slate-950 p-3 sm:p-4 flex items-center justify-center">
-              <img
-                src={activeShot.src}
-                alt={activeShot.title}
-                className="max-h-[72vh] w-auto object-contain rounded-lg"
-              />
+            {/* Scrollable Zoom Viewport */}
+            <div className="flex-1 overflow-auto bg-slate-950 p-4">
+              <div
+                style={{ width: `${Math.round(zoom * 100)}%` }}
+                className="min-w-full mx-auto transition-[width] duration-150"
+              >
+                <img
+                  src={activeShot.src}
+                  alt={activeShot.title}
+                  className="w-full h-auto rounded-lg block mx-auto"
+                />
+              </div>
             </div>
 
-            <div className="px-5 py-3 border-t border-slate-800 bg-slate-950/80 text-xs sm:text-sm text-slate-300">
-              {activeShot.caption}
-            </div>
+            {/* Caption */}
+            {activeShot.caption && activeShot.caption !== activeShot.title && (
+              <div className="px-5 py-3 border-t border-slate-800 bg-slate-950/90 text-xs sm:text-sm text-slate-300">
+                {activeShot.caption}
+              </div>
+            )}
           </div>
         </div>
       )}
