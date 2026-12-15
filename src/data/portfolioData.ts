@@ -17,7 +17,7 @@ export interface Project {
   architecture: string[];
   tags: string[];
   githubUrl: string;
-  status: 'Production' | 'Active Lab' | 'Complete';
+  status: 'Production' | 'Active Lab' | 'Complete' | 'In Progress';
   caseStudy: ProjectCaseStudy;
 }
 
@@ -369,30 +369,32 @@ export const PORTFOLIO_DATA = {
     },
     {
       id: 'nsse-iac',
-      title: 'NSSE IaC — AWS Multi-AZ Zero-Trust',
+      title: 'NSSE IaC — E-commerce na AWS (Terraform + K8s)',
       category: 'cloud',
       categoryLabel: 'Cloud & IaC • AWS',
-      footerLabel: 'Zero-Trust SSM + S3 Lock',
+      footerLabel: 'Em Evolução (3/7 Stacks + K8s Alvo)',
       description:
-        'Provisionamento automatizado Multi-AZ na AWS em 3 camadas isoladas (backend, network e server) com Auto Scaling Groups privados, acesso bastionless via AWS SSM e S3 State Locking nativo.',
-      metrics: 'Zero-Trust Bastionless | 3 States Isolados | S3 Lock Nativo',
-      architecture: ['AWS Multi-AZ', 'Terraform', 'Auto Scaling', 'AWS SSM', 'IAM Profiles', 'S3 Lockfile'],
-      tags: ['AWS', 'Terraform', 'Zero-Trust', 'Security', 'IaC', 'ASG'],
+        'Projeto prático em desenvolvimento passo a passo na AWS com Terraform (> 1.11): rede Multi-AZ, EC2 privadas via SSM, Patch Management automatizado e evolução para mensageria, bancos gerenciados e cluster Kubernetes (kubeadm + Ansible).',
+      metrics: '3/7 Stacks Concluídas | SSM Patching | Alvo K8s kubeadm',
+      architecture: ['AWS Multi-AZ', 'Terraform > 1.11', 'AWS SSM & Patching', 'Auto Scaling', 'S3 Lockfile', 'Ansible kubeadm'],
+      tags: ['AWS', 'Terraform', 'Zero-Trust', 'SSM Patching', 'IaC', 'Kubernetes'],
       githubUrl: 'https://github.com/guilermiii/nsse-iac',
-      status: 'Production',
+      status: 'In Progress',
       caseStudy: {
         problem:
-          'Reduzir superfície de ataque e blast radius em infraestrutura AWS tradicional que depende de Bastion Hosts públicos, porta 22 (SSH) aberta e state monolítico com DynamoDB legado.',
+          'Construir do zero, na mão, uma infraestrutura AWS completa para um e-commerce real evitando state monolítico, porta 22 aberta, Bastion Hosts e patching manual em servidores Linux.',
         decisions: [
-          'Segregação em 3 diretórios e states independentes (backend/, network/, server/) conectados via Data Sources.',
-          'Acesso administrativo 100% via AWS Systems Manager (SSM Session Manager) por tráfego outbound TLS 443, eliminando porta 22 e IPs públicos nas instâncias.',
-          'State locking moderno nativo no S3 (use_lockfile = true, Terraform >= 1.11) e credenciais temporárias via IAM Instance Profiles.',
+          'Segregação em 7 camadas independentes com state remoto S3 e state locking nativo (use_lockfile = true), já com backend/, network/ e server/ concluídos e serverless/ em andamento.',
+          'Acesso Zero-Trust via AWS SSM Session Manager (sem porta 22/SSH) e Patch Management automatizado para Debian com janela de carência e logs restritos no S3 (logs-bucket-nsse).',
+          'Arquitetura final alvo com Route 53 + CloudFront + WAF + ELB, cluster Kubernetes (kubeadm via Ansible), Aurora, DocumentDB e mensageria assíncrona (SNS fan-out -> SQS + DLQ + SES).',
         ],
         results: [
-          'Zero portas de entrada administrativas expostas para a internet e zero segredos estáticos no SO.',
-          'Alta disponibilidade Multi-AZ com NAT Gateways dedicados por zona de disponibilidade.',
-          'Módulo reutilizável de EC2 (Launch Template + ASG) para Control Plane e Workers Debian.',
+          '3 camadas produtivas já codificadas manualmente (backend, network e server) com módulo reutilizável de EC2 (Launch Template + ASG).',
+          'Caderno técnico próprio em notes/ com 6 guias detalhados de estudo (Terraform, Redes, EC2/SSM, Patching, Storage e Mensageria).',
+          '4 diagramas SVG documentando arquitetura final alvo, estado atual, pipeline de provisionamento e fluxo de patching.',
         ],
+        diagramUrl: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-target-architecture.svg',
+        diagramAlt: 'Diagrama da arquitetura final alvo do NSSE na AWS com 5 fluxos end-to-end',
       },
     },
     {

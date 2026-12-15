@@ -506,24 +506,25 @@ const PORTFOLIO_DATA_EN: typeof PORTFOLIO_DATA = {
     },
     {
       ...PORTFOLIO_DATA.projects[3],
+      title: 'NSSE IaC — AWS E-commerce Platform (Terraform + K8s)',
       categoryLabel: 'Cloud & IaC • AWS',
-      footerLabel: 'Zero-Trust SSM + S3 Lock',
+      footerLabel: 'In Progress (3/7 Stacks + K8s Target)',
       description:
-        'Automated Multi-AZ AWS infrastructure split into 3 isolated layers (backend, network, server) with private Auto Scaling Groups, bastionless AWS SSM access, and native S3 State Locking.',
-      metrics: 'Bastionless Zero-Trust | 3 Isolated States | Native S3 Lock',
+        'Handcrafted AWS infrastructure built step-by-step with Terraform (> 1.11): Multi-AZ networking, private EC2 via SSM, automated Patch Management, evolving toward messaging, managed databases, and a kubeadm Kubernetes cluster.',
+      metrics: '3/7 Stacks Done | SSM Patching | Target K8s kubeadm',
       caseStudy: {
         ...PORTFOLIO_DATA.projects[3].caseStudy,
         problem:
-          'Reducing attack surface and blast radius in AWS environments that rely on public Bastion Hosts, open SSH port 22, and monolithic state files with legacy DynamoDB lock tables.',
+          'Building a complete AWS e-commerce infrastructure from scratch by hand while avoiding monolithic state files, open SSH port 22, Bastion Hosts, and manual OS patching.',
         decisions: [
-          'Decoupled into 3 independent state layers (backend/, network/, server/) linked via Terraform Data Sources.',
-          '100% bastionless access through AWS Systems Manager (SSM Session Manager) over outbound TLS 443, eliminating port 22 and public IPs on EC2 instances.',
-          'Native S3 state locking (use_lockfile = true, Terraform >= 1.11) and short-lived credentials via IAM Instance Profiles.',
+          'Split into 7 isolated layers using native S3 state locking (use_lockfile = true), with backend/, network/, and server/ completed and serverless/ in progress.',
+          'Bastionless Zero-Trust access via AWS SSM Session Manager plus automated Debian Patch Management with quarantine delay and least-privilege S3 audit logs.',
+          'Target end-to-end architecture covering Route 53 + CloudFront + WAF + ELB, Ansible-bootstrapped kubeadm cluster, Aurora, DocumentDB, and SNS -> SQS/DLQ/SES messaging.',
         ],
         results: [
-          'Zero exposed administrative ports and zero static secrets stored on OS disks.',
-          'Multi-AZ high availability with dedicated NAT Gateways per Availability Zone.',
-          'Reusable EC2 Terraform module (Launch Template + ASG) for Debian Control Plane and Workers.',
+          '3 foundational layers already coded manually with a reusable EC2 module (Launch Template + ASG).',
+          'Dedicated study notebook under notes/ with 6 technical guides (Terraform, Networking, Compute/SSM, Patching, Storage, and Messaging).',
+          '4 SVG diagrams documenting target architecture, current implementation, provisioning order, and SSM patching flow.',
         ],
       },
     },

@@ -107,7 +107,9 @@ export default function Projects() {
                         'text-[10px] font-mono px-2 py-0.5 rounded-full border shrink-0',
                         project.status === 'Production' || project.status === 'Complete'
                           ? 'bg-emerald-500/10 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
-                          : 'bg-amber-500/10 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border-amber-500/30'
+                          : project.status === 'In Progress'
+                            ? 'bg-sky-500/10 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 border-sky-500/30'
+                            : 'bg-amber-500/10 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border-amber-500/30'
                       )}
                     >
                       {project.status}
