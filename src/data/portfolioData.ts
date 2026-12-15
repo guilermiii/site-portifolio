@@ -393,8 +393,8 @@ export const PORTFOLIO_DATA = {
           'Caderno técnico próprio em notes/ com 6 guias detalhados de estudo (Terraform, Redes, EC2/SSM, Patching, Storage e Mensageria).',
           '4 diagramas SVG documentando arquitetura final alvo, estado atual, pipeline de provisionamento e fluxo de patching.',
         ],
-        diagramUrl: 'https://raw.githubusercontent.com/guilermiii/nsse-iac/main/docs/images/nsse-target-architecture.svg',
-        diagramAlt: 'Diagrama da arquitetura final alvo do NSSE na AWS com 5 fluxos end-to-end',
+        diagramUrl: '/images/nsse/nsse-target-architecture.svg',
+        diagramAlt: 'Diagrama animado da arquitetura final alvo do NSSE na AWS com 5 fluxos end-to-end',
       },
     },
     {

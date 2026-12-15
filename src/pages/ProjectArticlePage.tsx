@@ -204,6 +204,7 @@ export default function ProjectArticlePage() {
             prose-a:text-emerald-600 dark:prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline
             prose-code:font-mono prose-code:text-emerald-700 dark:prose-code:text-emerald-300 prose-code:bg-slate-100 dark:prose-code:bg-slate-900 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
             prose-pre:bg-[#070b12] prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-xl prose-pre:text-slate-200
+            prose-img:rounded-2xl prose-img:border prose-img:border-slate-200 dark:prose-img:border-slate-800 prose-img:bg-slate-950 prose-img:shadow-lg prose-img:my-6
             prose-table:text-xs sm:prose-table:text-sm prose-th:font-mono prose-th:bg-slate-100 dark:prose-th:bg-slate-900/80"
         >
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.content}</ReactMarkdown>

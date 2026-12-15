@@ -46,8 +46,8 @@ describe('ProjectArticlePage', () => {
       'href',
       'https://github.com/guilermiii/nsse-iac'
     );
-    expect(screen.getByText(/Roadmap Transparente das 7 Camadas/i)).toBeInTheDocument();
-    expect(screen.getByText(/Arquitetura Implementada Atualmente/i)).toBeInTheDocument();
+    expect(screen.getByText(/Roadmap Completo das 7 Camadas/i)).toBeInTheDocument();
+    expect(screen.getByText(/Arquitetura Final Alvo End-to-End/i)).toBeInTheDocument();
   });
 
   it('renders a friendly not-found state for unknown slugs', () => {
