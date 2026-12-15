@@ -32,6 +32,24 @@ describe('ProjectArticlePage', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('renders the NSSE IaC article with roadmap, study notes and SVG diagram gallery', () => {
+    render(
+      <MemoryRouter initialEntries={['/projetos/nsse-iac']}>
+        <Routes>
+          <Route path="/projetos/:slug" element={<ProjectArticlePage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('heading', { level: 1, name: /NSSE IaC/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Repositório nsse-iac/i })).toHaveAttribute(
+      'href',
+      'https://github.com/guilermiii/nsse-iac'
+    );
+    expect(screen.getByText(/Roadmap Transparente das 7 Camadas/i)).toBeInTheDocument();
+    expect(screen.getByText(/Arquitetura Implementada Atualmente/i)).toBeInTheDocument();
+  });
+
   it('renders a friendly not-found state for unknown slugs', () => {
     render(
       <MemoryRouter initialEntries={['/projetos/slug-inexistente']}>

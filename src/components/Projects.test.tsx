@@ -5,7 +5,7 @@ import Projects from './Projects';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 describe('Projects Component', () => {
-  it('renders all 6 GitHub projects and deep-dive links for the 3 featured repositories', () => {
+  it('renders all 6 GitHub projects and deep-dive links for the 4 featured repositories', () => {
     render(
       <MemoryRouter>
         <Projects />
@@ -17,11 +17,12 @@ describe('Projects Component', () => {
     });
 
     const articleLinks = screen.getAllByRole('link', { name: /Ler Artigo Completo/i });
-    expect(articleLinks).toHaveLength(3);
+    expect(articleLinks).toHaveLength(4);
     expect(articleLinks.map((el) => el.getAttribute('href'))).toEqual([
       '/projetos/eks-express',
       '/projetos/iac-oci',
       '/projetos/monitoring-always-free-oci',
+      '/projetos/nsse-iac',
     ]);
   });
 
