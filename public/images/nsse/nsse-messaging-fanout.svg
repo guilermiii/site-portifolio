@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720" width="1600" height="720" role="img" aria-label="NSSE Asynchronous Messaging Fan-Out and DLQ Architecture">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#090D18"/>
+    </linearGradient>
+    <radialGradient id="glowAmber" cx="45%" cy="40%" r="48%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="85%" cy="80%" r="35%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131C31" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0D1424" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="cardAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#291D0D" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#151014" stop-opacity="0.98"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#1E293B" opacity="0.75"/>
+    </pattern>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#FB7185"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; fill: #F8FAFC; }
+    .subtitle { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 400; fill: #94A3B8; }
+    .card-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; fill: #F1F5F9; font-size: 14px; }
+    .card-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 400; fill: #94A3B8; font-size: 11.5px; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; fill: #CBD5E1; }
+    .edge-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 10.5px; }
+    .flow-fast { stroke-dasharray: 7 6; animation: dashFlow 1.4s linear infinite; }
+    .flow-med { stroke-dasharray: 8 7; animation: dashFlow 2.2s linear infinite; }
+    @keyframes dashFlow { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .flow-fast, .flow-med { animation: none; } }
+  </style>
+
+  <rect width="1600" height="720" fill="url(#bgGrad)"/>
+  <rect width="1600" height="720" fill="url(#dotGrid)"/>
+  <rect width="1600" height="720" fill="url(#glowAmber)"/>
+  <rect width="1600" height="720" fill="url(#glowRose)"/>
+
+  <text x="36" y="42" class="title" font-size="22">Stack 04 (serverless/) — Mensageria Assíncrona, Fan-Out &amp; DLQ</text>
+  <text x="36" y="64" class="subtitle" font-size="13">Desacoplamento para picos de tráfego (Black Friday): Checkout responde rápido enquanto filas processam em paralelo com idempotência</text>
+
+  <!-- Producer: Checkout API -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="236" width="280" height="190" rx="16" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.75"/>
+    <text x="56" y="268" class="card-title">Producer: Main API</text>
+    <text x="56" y="286" class="card-sub">Checkout &amp; Pagamento Aprovado</text>
+    <rect x="56" y="304" width="240" height="102" rx="10" fill="#09111F" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="70" y="328" class="mono" fill="#6EE7B7">1. Pedido: Pendente ➔ Pago</text>
+    <text x="70" y="348" class="mono">2. Publica 1 evento no SNS</text>
+    <text x="70" y="368" class="mono" fill="#7DD3FC">3. Retorna 200 OK ao cliente</text>
+    <text x="70" y="388" class="mono">   (sem travar na tela!)</text>
+  </g>
+
+  <!-- Broker: Amazon SNS -->
+  <g filter="url(#shadow)">
+    <rect x="396" y="220" width="290" height="222" rx="16" fill="url(#cardAmber)" stroke="#F59E0B" stroke-opacity="0.8"/>
+    <text x="416" y="252" class="card-title" fill="#FEF3C7">Amazon SNS (Pub/Sub)</text>
+    <text x="416" y="270" class="card-sub">Topic: OrderConfirmedTopic</text>
+    <rect x="416" y="290" width="250" height="132" rx="10" fill="#1A120A" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="430" y="314" class="mono" fill="#FCD34D" font-weight="700">Padrão 1:N (Fan-Out)</text>
+    <text x="430" y="336" class="mono">• 1 publicação gera cópias</text>
+    <text x="430" y="354" class="mono">  simultâneas nas 3 filas</text>
+    <text x="430" y="376" class="mono" fill="#6EE7B7">• Desacopla produtor dos</text>
+    <text x="430" y="394" class="mono" fill="#6EE7B7">  consumidores finais</text>
+  </g>
+
+  <!-- 3 SQS Queues -->
+  <g filter="url(#shadow)">
+    <rect x="776" y="114" width="320" height="128" rx="14" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.7"/>
+    <text x="796" y="142" class="card-title">SQS: InvoiceQueue</text>
+    <text x="796" y="160" class="card-sub">Emissão assíncrona de Nota Fiscal</text>
+    <text x="796" y="186" class="mono" fill="#7DD3FC">• Load leveling em picos</text>
+    <text x="796" y="206" class="mono">• Long Polling + Visibility Timeout</text>
+    <text x="796" y="226" class="mono">• Consumidor idempotente</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="776" y="268" width="320" height="128" rx="14" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.7"/>
+    <text x="796" y="296" class="card-title">SQS: EmailNotificationQueue</text>
+    <text x="796" y="314" class="card-sub">Notificações transacionais ao cliente</text>
+    <text x="796" y="340" class="mono" fill="#6EE7B7">• Confirmação + link da NF</text>
+    <text x="796" y="360" class="mono">• Retentativas controladas</text>
+    <text x="796" y="380" class="mono">• Não atrasa o checkout</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="776" y="422" width="320" height="128" rx="14" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.7"/>
+    <text x="796" y="450" class="card-title">SQS: ProductStockQueue</text>
+    <text x="796" y="468" class="card-sub">Baixa e conciliação de estoque</text>
+    <text x="796" y="494" class="mono" fill="#D8B4FE">• Standard vs FIFO trade-off</text>
+    <text x="796" y="514" class="mono">• Filtro de duplicadas</text>
+    <text x="796" y="534" class="mono">• Atualiza Aurora / Logística</text>
+  </g>
+
+  <!-- Consumers & Final Outputs -->
+  <g filter="url(#shadow)">
+    <rect x="1186" y="114" width="378" height="128" rx="14" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.6"/>
+    <text x="1206" y="144" class="card-title">InvoiceGenerator (K8s Pod)</text>
+    <text x="1206" y="166" class="mono" fill="#7DD3FC">• Gera PDF da Nota Fiscal</text>
+    <text x="1206" y="188" class="mono">• Persiste no Amazon S3</text>
+    <text x="1206" y="210" class="mono" fill="#6EE7B7">• Escala independente do checkout</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1186" y="268" width="378" height="128" rx="14" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="1206" y="298" class="card-title">Notificator Pod ➔ Amazon SES</text>
+    <text x="1206" y="320" class="mono" fill="#6EE7B7">• Dispara e-mail transacional</text>
+    <text x="1206" y="342" class="mono">• Isolado de falhas SMTP/provider</text>
+    <text x="1206" y="364" class="mono">• Auditoria de entregas</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1186" y="422" width="378" height="128" rx="14" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.6"/>
+    <text x="1206" y="452" class="card-title">Stock Service ➔ Aurora DB</text>
+    <text x="1206" y="474" class="mono" fill="#D8B4FE">• Atualiza inventário &amp; logística</text>
+    <text x="1206" y="496" class="mono">• Idempotência por Order ID</text>
+    <text x="1206" y="518" class="mono">• Protege o banco contra picos</text>
+  </g>
+
+  <!-- DLQ & Redrive Policy -->
+  <g filter="url(#shadow)">
+    <rect x="776" y="586" width="788" height="96" rx="14" fill="#2A1018" stroke="#FB7185" stroke-opacity="0.75"/>
+    <text x="798" y="616" class="card-title" fill="#FFE4E6">Dead Letter Queue (DLQ) + Redrive Policy</text>
+    <text x="798" y="638" class="mono" fill="#FDA4AF">• Após N falhas (maxReceiveCount), a mensagem cai na DLQ para troubleshooting seguro</text>
+    <text x="798" y="658" class="mono" fill="#CBD5E1">• Após corrigir o bug no consumidor, o Redrive reenvia as mensagens para a fila principal sem perder nenhum pedido</text>
+  </g>
+
+  <!-- Animated Flows -->
+  <path d="M 316 331 L 394 331" fill="none" stroke="#F59E0B" stroke-width="2.4" class="flow-fast" marker-end="url(#arrowAmber)"/>
+  <text x="324" y="319" class="edge-label" fill="#FCD34D">Publish</text>
+
+  <path d="M 686 280 L 732 280 L 732 178 L 774 178" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowCyan)"/>
+  <path d="M 686 332 L 774 332" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowEmerald)"/>
+  <path d="M 686 384 L 732 384 L 732 486 L 774 486" fill="none" stroke="#F59E0B" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowAmber)"/>
+
+  <path d="M 1096 178 L 1184 178" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-med" marker-end="url(#arrowCyan)"/>
+  <path d="M 1096 332 L 1184 332" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-med" marker-end="url(#arrowEmerald)"/>
+  <path d="M 1096 486 L 1184 486" fill="none" stroke="#F59E0B" stroke-width="2.2" class="flow-med" marker-end="url(#arrowAmber)"/>
+
+  <!-- Failure to DLQ -->
+  <path d="M 936 550 L 936 584" fill="none" stroke="#FB7185" stroke-width="2.2" class="flow-med" marker-end="url(#arrowRose)"/>
+  <text x="946" y="572" class="edge-label" fill="#FDA4AF">On Error ➔ DLQ</text>
+
+  <!-- Redrive back -->
+  <path d="M 840 586 L 840 552" fill="none" stroke="#34D399" stroke-width="2" class="flow-med" marker-end="url(#arrowEmerald)"/>
+  <text x="744" y="572" class="edge-label" fill="#6EE7B7">Redrive ➔</text>
+</svg>

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 860" width="1600" height="860" role="img" aria-label="NSSE Currently Implemented Infrastructure and SSM Patching">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#090D18"/>
+    </linearGradient>
+    <radialGradient id="glowEmerald" cx="25%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSky" cx="75%" cy="65%" r="45%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cardDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131C31" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#0D1424" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="cardEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E2524" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0A1720" stop-opacity="0.98"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#1E293B" opacity="0.75"/>
+    </pattern>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#34D399"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A855F7"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; fill: #F8FAFC; }
+    .subtitle { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 400; fill: #94A3B8; }
+    .section-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 12px; }
+    .card-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; fill: #F1F5F9; font-size: 14px; }
+    .card-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 400; fill: #94A3B8; font-size: 11.5px; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; fill: #CBD5E1; }
+    .edge-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 10.5px; }
+    .flow-fast { stroke-dasharray: 7 6; animation: dashFlow 1.4s linear infinite; }
+    .flow-med { stroke-dasharray: 8 7; animation: dashFlow 2.2s linear infinite; }
+    @keyframes dashFlow { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .flow-fast, .flow-med { animation: none; } }
+  </style>
+
+  <rect width="1600" height="860" fill="url(#bgGrad)"/>
+  <rect width="1600" height="860" fill="url(#dotGrid)"/>
+  <rect width="1600" height="860" fill="url(#glowEmerald)"/>
+  <rect width="1600" height="860" fill="url(#glowSky)"/>
+
+  <text x="36" y="42" class="title" font-size="22">NSSE — O Que Já Está Codificado Hoje (Stacks 01–03 + Patching SSM)</text>
+  <text x="36" y="64" class="subtitle" font-size="13">Backend S3 Nativo (use_lockfile) • VPC Multi-AZ (2 NAT GWs) • EC2 Privadas Zero-Trust • SSM Patch Manager + S3 Audit Logs</text>
+
+  <!-- Stack 01: Backend -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="106" width="320" height="230" rx="16" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.75"/>
+    <text x="56" y="136" class="section-title" fill="#34D399">STACK 01 • backend/ ✅</text>
+    <text x="56" y="160" class="card-title">Remote State S3 + STS</text>
+    <text x="56" y="178" class="card-sub">Terraform &gt; 1.11 • AWS Provider ~&gt; 6.0</text>
+    <rect x="56" y="196" width="280" height="120" rx="10" fill="#09111F" stroke="#10B981" stroke-opacity="0.4"/>
+    <text x="70" y="218" class="mono" fill="#6EE7B7">use_lockfile = true (No DynamoDB)</text>
+    <text x="70" y="238" class="mono">encrypt      = true</text>
+    <text x="70" y="258" class="mono">assume_role  + external_id</text>
+    <text x="70" y="278" class="mono">States isolados por domínio:</text>
+    <text x="70" y="298" class="mono" fill="#7DD3FC">main | network | server | serverless</text>
+  </g>
+
+  <!-- Stack 03b: SSM Patching & Audit -->
+  <g filter="url(#shadow)">
+    <rect x="36" y="382" width="320" height="398" rx="16" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.75"/>
+    <text x="56" y="412" class="section-title" fill="#D8B4FE">SSM ZERO-TRUST &amp; PATCHING ✅</text>
+    <text x="56" y="436" class="card-title">AWS Systems Manager</text>
+    <text x="56" y="454" class="card-sub">Outbound HTTPS 443 • Zero Port 22</text>
+
+    <rect x="56" y="472" width="280" height="96" rx="10" fill="#0F172A" stroke="#A855F7" stroke-opacity="0.45"/>
+    <text x="70" y="494" class="mono" fill="#D8B4FE" font-weight="700">DebianProductionBaseLine</text>
+    <text x="70" y="514" class="mono">• dynamic "approval_rule"</text>
+    <text x="70" y="532" class="mono">• security-only (no non-sec)</text>
+    <text x="70" y="550" class="mono" fill="#6EE7B7">• approve_after_days (quarentena)</text>
+
+    <rect x="56" y="582" width="280" height="82" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="70" y="604" class="mono" fill="#7DD3FC" font-weight="700">State Manager Association</text>
+    <text x="70" y="624" class="mono">• Doc: AWS-RunPatchBaseline</text>
+    <text x="70" y="644" class="mono">• max_concurrency=1 | max_errors=0</text>
+
+    <rect x="56" y="678" width="280" height="82" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.5"/>
+    <text x="70" y="700" class="mono" fill="#FCD34D" font-weight="700">S3 Bucket: logs-bucket-nsse</text>
+    <text x="70" y="720" class="mono">• Policy: s3:PutObject ONLY</text>
+    <text x="70" y="740" class="mono">• Principal: instance_role</text>
+  </g>
+
+  <!-- Stack 02 & 03: VPC Multi-AZ -->
+  <rect x="424" y="106" width="1140" height="674" rx="22" fill="#0B1422" fill-opacity="0.78" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+  <text x="448" y="134" class="section-title" fill="#38BDF8">STACK 02 (network/ ✅) &amp; STACK 03 (server/ ✅) — VPC 10.0.0.0/24 MULTI-AZ</text>
+
+  <!-- IGW -->
+  <g filter="url(#shadow)">
+    <rect x="448" y="156" width="1092" height="66" rx="12" fill="url(#cardEmerald)" stroke="#10B981" stroke-opacity="0.7"/>
+    <text x="468" y="184" class="card-title">Internet Gateway (IGW) — Roteador de Borda da VPC</text>
+    <text x="468" y="204" class="mono" fill="#6EE7B7">Public Route Table: 0.0.0.0/0 ➔ IGW • Cada subnet /27 = 32 IPs (5 reservados AWS = 27 utilizáveis)</text>
+  </g>
+
+  <!-- AZ us-east-1a -->
+  <rect x="448" y="254" width="530" height="502" rx="16" fill="#0F172A" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.45" stroke-dasharray="5 5"/>
+  <text x="468" y="280" class="section-title" fill="#7DD3FC">AVAILABILITY ZONE: us-east-1a</text>
+
+  <g filter="url(#shadow)">
+    <rect x="468" y="298" width="490" height="114" rx="12" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="486" y="324" class="card-title">Public Subnet A (10.0.0.0/27)</text>
+    <text x="486" y="344" class="mono" fill="#6EE7B7">• NAT Gateway A + Dedicated Elastic IP (EIP)</text>
+    <text x="486" y="364" class="mono">• Rota de saída independente para AZ A</text>
+    <text x="486" y="384" class="mono">• Evita tráfego cross-AZ pago e SPOF</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="468" y="454" width="490" height="280" rx="12" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.7"/>
+    <text x="486" y="482" class="card-title">Private Subnet A (10.0.0.32/27)</text>
+    <text x="486" y="500" class="card-sub">Descoberta via Data Sources em server/ • Zero Public IP</text>
+    <rect x="486" y="518" width="454" height="196" rx="10" fill="#09111F" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="502" y="542" class="mono" fill="#7DD3FC" font-weight="700">modules/ec2 — ASG Control Plane</text>
+    <text x="502" y="564" class="mono">• AMI: Debian 12 (busca dinâmica via Data Source)</text>
+    <text x="502" y="584" class="mono">• Launch Template: EBS 20 GB + Stop/Term Protection</text>
+    <text x="502" y="604" class="mono">• instance_maintenance_policy: min 100% / max 200%</text>
+    <text x="502" y="624" class="mono">• IAM Role: AmazonSSMManagedInstanceCore</text>
+    <text x="502" y="644" class="mono">• user_data: bootstrap automático do SSM Agent</text>
+    <text x="502" y="664" class="mono" fill="#6EE7B7">• Security Group dedicado ao Control Plane</text>
+    <text x="502" y="684" class="mono" fill="#D8B4FE">• Patch Group vinculado à Baseline Debian</text>
+  </g>
+
+  <!-- AZ us-east-1b -->
+  <rect x="1010" y="254" width="530" height="502" rx="16" fill="#0F172A" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.45" stroke-dasharray="5 5"/>
+  <text x="1030" y="280" class="section-title" fill="#7DD3FC">AVAILABILITY ZONE: us-east-1b</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1030" y="298" width="490" height="114" rx="12" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.6"/>
+    <text x="1048" y="324" class="card-title">Public Subnet B (10.0.0.64/27)</text>
+    <text x="1048" y="344" class="mono" fill="#6EE7B7">• NAT Gateway B + Dedicated Elastic IP (EIP)</text>
+    <text x="1048" y="364" class="mono">• Alta disponibilidade real Multi-AZ</text>
+    <text x="1048" y="384" class="mono">• Se AZ A falhar, AZ B mantém egress ativo</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1030" y="454" width="490" height="280" rx="12" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.7"/>
+    <text x="1048" y="482" class="card-title">Private Subnet B (10.0.0.96/27)</text>
+    <text x="1048" y="500" class="card-sub">Mesmo módulo modules/ec2 reutilizado • Zero Public IP</text>
+    <rect x="1048" y="518" width="454" height="196" rx="10" fill="#09111F" stroke="#10B981" stroke-opacity="0.45"/>
+    <text x="1064" y="542" class="mono" fill="#6EE7B7" font-weight="700">modules/ec2 — ASG Worker Nodes</text>
+    <text x="1064" y="564" class="mono">• Preparado para receber pods Kubernetes (kubeadm)</text>
+    <text x="1064" y="584" class="mono">• Launch Template: version = "$Latest"</text>
+    <text x="1064" y="604" class="mono">• Key Pair gerada via TLS provider (apenas fallback)</text>
+    <text x="1064" y="624" class="mono">• Tags propagadas automaticamente (dynamic "tag")</text>
+    <text x="1064" y="644" class="mono">• Acesso remoto: aws ssm start-session --target &lt;id&gt;</text>
+    <text x="1064" y="664" class="mono" fill="#7DD3FC">• Security Group dedicado aos Workers</text>
+    <text x="1064" y="684" class="mono" fill="#D8B4FE">• Próxima camada: serverless/ 🚧 + ansible/ 📋</text>
+  </g>
+
+  <!-- Animated Connections -->
+  <path d="M 356 200 L 422 200" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-med" marker-end="url(#arrowEmerald)"/>
+  <text x="364" y="188" class="edge-label" fill="#6EE7B7">State</text>
+
+  <path d="M 356 560 L 466 560" fill="none" stroke="#A855F7" stroke-width="2.4" class="flow-fast" marker-end="url(#arrowPurple)"/>
+  <text x="362" y="548" class="edge-label" fill="#D8B4FE">SSM 443</text>
+
+  <path d="M 713 454 L 713 414" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-med" marker-end="url(#arrowCyan)"/>
+  <text x="722" y="438" class="edge-label" fill="#7DD3FC">Egress 0.0.0.0/0</text>
+
+  <path d="M 1275 454 L 1275 414" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-med" marker-end="url(#arrowCyan)"/>
+  <text x="1284" y="438" class="edge-label" fill="#7DD3FC">Egress 0.0.0.0/0</text>
+
+  <path d="M 713 298 L 713 224" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowEmerald)"/>
+  <path d="M 1275 298 L 1275 224" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Footer -->
+  <text x="36" y="822" class="mono" fill="#64748B">TEARDOWN ORDER: serverless/ ➔ server/ ➔ network/ (ordem inversa para não quebrar Data Sources)</text>
+</svg>
