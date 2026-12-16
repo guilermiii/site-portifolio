@@ -14,21 +14,27 @@ describe('PORTFOLIO_DATA Integrity Tests', () => {
       expect(PORTFOLIO_DATA.profile.statusText).toContain('Disponível');
     });
 
-    it('should contain the 4 highlight cards (CEFET, Sistemas, Experiência, 5 Certificações)', () => {
+    it('should contain the 4 standardized highlight cards (CEFET-MG, UNOPAR, 3+ Anos, 5 Certificações)', () => {
       expect(PORTFOLIO_DATA.telemetry).toHaveLength(4);
       const ids = PORTFOLIO_DATA.telemetry.map((t) => t.id);
       expect(ids).toEqual(['cefet', 'unopar', 'experience', 'certifications']);
+      expect(PORTFOLIO_DATA.telemetry[0].sub).not.toContain('1.320');
+      expect(PORTFOLIO_DATA.telemetry[1].value).toBe('UNOPAR');
+      expect(PORTFOLIO_DATA.telemetry[1].label).toBe('Bacharelado em Sistemas de Informação');
+      expect(PORTFOLIO_DATA.telemetry[2].sub).toBe('Ambientes de Missão Crítica em Saúde e Telecom');
+      expect(PORTFOLIO_DATA.telemetry[3].sub).toContain('3x Oracle OCI (Infraestrutura e IA)');
       expect(PORTFOLIO_DATA.telemetry[3].sub).toContain('Magalu Cloud Fundamentos');
     });
   });
 
   describe('Projects (5 curated projects with merged CAP/ACID/BASE study)', () => {
-    it('should have 5 projects including the unified CAP/ACID/BASE study with 2 GitHub repos', () => {
+    it('should have 5 projects including the unified CAP/ACID/BASE study with 2 GitHub repos and canvas diagram', () => {
       expect(PORTFOLIO_DATA.projects).toHaveLength(5);
       const capAcid = PORTFOLIO_DATA.projects.find((p) => p.id === 'cap-acid-base-lab');
       expect(capAcid).toBeDefined();
       expect(capAcid?.githubUrl).toBe('https://github.com/guilermiii/lab-CAP-flash-sale-chaos');
       expect(capAcid?.secondaryGithubUrl).toBe('https://github.com/guilermiii/ACID-lab-mini-ledger');
+      expect(capAcid?.caseStudy.diagramUrl).toBe('/images/cap-acid-base-architecture.svg');
     });
   });
 
@@ -53,15 +59,16 @@ describe('PORTFOLIO_DATA Integrity Tests', () => {
       ]);
     });
 
-    it('should contain key metrics: Zabbix 7 LTS, 70% PC renewal, RPO 24h to 10m, and 24/7 hospital support', () => {
+    it('should contain key metrics: Zabbix 7 LTS, 70% PC renewal & standardization, RPO 24h to 10m, and 24/7 hospital support', () => {
       const allHighlights = unimed?.promotions?.flatMap((p) => p.highlights).join(' ') || '';
 
       expect(allHighlights).toContain('Zabbix 7 LTS');
-      expect(allHighlights).toContain('70% de todo o parque de microcomputadores');
+      expect(allHighlights).toContain('renovação e padronização de 70% de todo o parque de microcomputadores');
       expect(allHighlights).toContain('24 horas para 10 minutos');
       expect(allHighlights).toContain('Veeam Backup & Replication');
       expect(allHighlights).toContain('24/7');
       expect(allHighlights).toContain('140 hospitais');
+      expect(allHighlights).not.toContain('Nginx');
     });
   });
 
@@ -100,6 +107,24 @@ describe('PORTFOLIO_DATA Integrity Tests', () => {
       badges.forEach((b) => {
         expect(b.type).toBe('skill_badge');
       });
+    });
+  });
+
+  describe('Stack & Homelab Integrity', () => {
+    it('should reflect cleaned Stack items and new Homelab tags', () => {
+      const allSkillItems = PORTFOLIO_DATA.skills.flatMap((s) => s.items);
+      expect(allSkillItems).toContain('Kubernetes (EKS/Kubeadm)');
+      expect(allSkillItems).not.toContain('GitLab CI');
+      expect(allSkillItems).not.toContain('Servidores Xeon X99 Bare-Metal');
+      expect(allSkillItems).not.toContain('Toxiproxy / Chaos Eng');
+      expect(allSkillItems).not.toContain('SLO / SLA / SLI');
+      expect(allSkillItems).not.toContain('Post-Mortem');
+      expect(PORTFOLIO_DATA.skills[3].items).toEqual(['Zabbix 7 LTS', 'Prometheus', 'Grafana']);
+
+      expect(PORTFOLIO_DATA.homelab.network).toBe('');
+      expect(PORTFOLIO_DATA.homelab.workloads).toEqual(
+        expect.arrayContaining(['Ansible', 'Floci', 'ArgoCD', 'Jenkins', 'Prometheus', 'Linux'])
+      );
     });
   });
 
