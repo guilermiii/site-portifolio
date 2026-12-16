@@ -3,12 +3,9 @@ import { useState, useEffect } from 'react';
 export function useTheme() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      const saved = localStorage.getItem('theme');
-      if (saved === 'light') return false;
-      if (saved === 'dark') return true;
-      return true; // Dark Mode as default
+      return localStorage.getItem('theme') === 'dark';
     } catch {
-      return true;
+      return false; // Editorial Light as default
     }
   });
 
