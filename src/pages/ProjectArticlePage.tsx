@@ -100,20 +100,20 @@ export default function ProjectArticlePage() {
   if (!article) {
     return (
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-3xl mx-auto text-center space-y-5">
-        <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-editorial-accent/70 border border-editorial-olive/30 text-editorial-olive flex items-center justify-center mx-auto">
           <FileWarning className="w-7 h-7" />
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-editorial-ink">
           {lang === 'en' ? 'Article not found' : 'Artigo não encontrado'}
         </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-editorial-muted">
           {lang === 'en'
             ? 'The technical deep-dive you requested does not exist or has moved.'
             : 'O deep-dive técnico solicitado não foi encontrado ou foi movido.'}
         </p>
         <Link
           to="/#projects"
-          className="min-h-[44px] inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition"
+          className="editorial-btn editorial-btn-primary min-h-[44px] px-5 py-2.5 text-sm font-semibold space-x-2"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{lang === 'en' ? 'Back to Projects' : 'Voltar para Projetos'}</span>
@@ -132,24 +132,33 @@ export default function ProjectArticlePage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Top Back Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            to="/#projects"
-            className="min-h-[40px] inline-flex items-center space-x-2 text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400 transition"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{lang === 'en' ? 'Back to Projects' : 'Voltar para Projetos'}</span>
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              to="/#projects"
+              className="min-h-[40px] inline-flex items-center space-x-2 text-xs sm:text-sm font-mono text-editorial-olive hover:text-editorial-ink transition"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>{lang === 'en' ? 'Back to Projects' : 'Voltar para Projetos'}</span>
+            </Link>
+            <span className="text-editorial-olive/35">•</span>
+            <Link
+              to="/artigos"
+              className="min-h-[40px] inline-flex items-center text-xs sm:text-sm font-mono text-editorial-olive hover:text-editorial-ink transition"
+            >
+              {lang === 'en' ? 'All Articles' : 'Todos os Artigos'}
+            </Link>
+          </div>
 
-          <span className="inline-flex items-center space-x-1.5 text-[11px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+          <span className="inline-flex items-center space-x-1.5 text-[11px] font-mono px-3 py-1 rounded-full bg-editorial-accent/80 text-[#474306] border border-editorial-olive/35 font-semibold">
             <BookOpen className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'TECHNICAL DEEP-DIVE' : 'ARTIGO TÉCNICO • DEEP-DIVE'}</span>
           </span>
         </div>
 
         {/* Article Header */}
-        <header className="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
-          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
-            <span className="text-sky-700 dark:text-sky-400 font-semibold uppercase tracking-wider">
+        <header className="space-y-4 pb-6 border-b border-editorial-olive/20">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-editorial-muted">
+            <span className="text-editorial-olive font-semibold uppercase tracking-wider">
               {article.category}
             </span>
             <span>•</span>
@@ -164,11 +173,11 @@ export default function ProjectArticlePage() {
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-editorial-ink leading-tight">
             {article.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-base sm:text-lg text-editorial-muted leading-relaxed">
             {article.subtitle}
           </p>
 
@@ -177,7 +186,7 @@ export default function ProjectArticlePage() {
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800"
+                className="text-xs font-mono px-2.5 py-1 rounded-full bg-editorial-surface text-editorial-ink border border-editorial-olive/20"
               >
                 {tag}
               </span>
@@ -190,7 +199,7 @@ export default function ProjectArticlePage() {
               href={article.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="min-h-[44px] inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
+              className="editorial-btn editorial-btn-primary min-h-[44px] px-4 py-2 text-xs sm:text-sm font-semibold space-x-2"
             >
               <Github className="w-4 h-4" />
               <span>{article.repoLabel}</span>
@@ -202,9 +211,9 @@ export default function ProjectArticlePage() {
                 href={article.secondaryRepoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="min-h-[44px] inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 transition shadow-sm"
+                className="editorial-btn editorial-btn-secondary min-h-[44px] px-4 py-2 text-xs sm:text-sm font-semibold space-x-2"
               >
-                <Github className="w-4 h-4 text-sky-600 dark:text-sky-400" />
+                <Github className="w-4 h-4" />
                 <span>{article.secondaryRepoLabel}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
@@ -271,13 +280,14 @@ export default function ProjectArticlePage() {
         {/* Markdown Body (every inline image is expandable with zoom) */}
         <div
           className="prose prose-slate dark:prose-invert max-w-none
-            prose-headings:font-bold prose-headings:tracking-tight
-            prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-slate-200 dark:prose-h2:border-slate-800
+            prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-editorial-ink
+            prose-p:text-editorial-muted prose-li:text-editorial-muted prose-strong:text-editorial-ink
+            prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-editorial-olive/20
             prose-h3:text-lg prose-h3:mt-6
-            prose-a:text-emerald-600 dark:prose-a:text-emerald-400 prose-a:no-underline hover:prose-a:underline
-            prose-code:font-mono prose-code:text-emerald-700 dark:prose-code:text-emerald-300 prose-code:bg-slate-100 dark:prose-code:bg-slate-900 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
-            prose-pre:bg-[#070b12] prose-pre:border prose-pre:border-slate-800 prose-pre:rounded-xl prose-pre:text-slate-200
-            prose-table:text-xs sm:prose-table:text-sm prose-th:font-mono prose-th:bg-slate-100 dark:prose-th:bg-slate-900/80"
+            prose-a:text-editorial-ink prose-a:underline prose-a:decoration-editorial-olive/60 hover:prose-a:decoration-editorial-ink
+            prose-code:font-mono prose-code:text-editorial-ink prose-code:bg-editorial-surface prose-code:border prose-code:border-editorial-olive/20 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
+            prose-pre:bg-[#0B0F1E] prose-pre:border prose-pre:border-editorial-olive/25 prose-pre:rounded-xl prose-pre:text-[#FBF8CC]
+            prose-table:text-xs sm:prose-table:text-sm prose-th:font-mono prose-th:bg-editorial-surface prose-th:text-editorial-ink"
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
@@ -391,18 +401,18 @@ export default function ProjectArticlePage() {
         {/* Previous / Next Deep-Dive Navigation */}
         <nav
           aria-label={lang === 'en' ? 'Article navigation' : 'Navegação entre artigos'}
-          className="pt-8 mt-10 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4"
+          className="pt-8 mt-10 border-t border-editorial-olive/20 grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {prevArticle ? (
             <Link
               to={`/projetos/${prevArticle.slug}`}
-              className="group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-emerald-500/40 transition flex flex-col justify-between"
+              className="group p-4 rounded-xl border border-editorial-olive/20 bg-editorial-surface hover:border-editorial-olive/55 transition flex flex-col justify-between"
             >
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 inline-flex items-center space-x-1">
+              <span className="text-[11px] font-mono text-editorial-olive inline-flex items-center space-x-1">
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{lang === 'en' ? 'Previous Deep-Dive' : 'Artigo Anterior'}</span>
               </span>
-              <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 mt-1 transition">
+              <span className="text-sm font-bold text-editorial-ink group-hover:underline mt-1 transition">
                 {prevArticle.title}
               </span>
             </Link>
@@ -413,13 +423,13 @@ export default function ProjectArticlePage() {
           {nextArticle && (
             <Link
               to={`/projetos/${nextArticle.slug}`}
-              className="group p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-emerald-500/40 transition flex flex-col justify-between sm:text-right sm:items-end"
+              className="group p-4 rounded-xl border border-editorial-olive/20 bg-editorial-surface hover:border-editorial-olive/55 transition flex flex-col justify-between sm:text-right sm:items-end"
             >
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 inline-flex items-center space-x-1">
+              <span className="text-[11px] font-mono text-editorial-olive inline-flex items-center space-x-1">
                 <span>{lang === 'en' ? 'Next Deep-Dive' : 'Próximo Artigo'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
-              <span className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 mt-1 transition">
+              <span className="text-sm font-bold text-editorial-ink group-hover:underline mt-1 transition">
                 {nextArticle.title}
               </span>
             </Link>
