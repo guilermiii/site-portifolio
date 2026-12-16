@@ -6,7 +6,7 @@ export default function Experience() {
   const data = getPortfolioData(lang);
 
   return (
-    <section id="experience" className="py-14 sm:py-20">
+    <section id="experience" className="pt-6 sm:pt-10 pb-14 sm:pb-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Giant Editorial Lowercase Display Heading */}
         <div className="space-y-6">

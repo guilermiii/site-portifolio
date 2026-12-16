@@ -58,7 +58,8 @@ export default function Skills() {
 
             <div className="md:col-span-8 space-y-2.5">
               <p className="text-sm text-editorial-muted leading-relaxed">
-                {homelab.hypervisor} ({homelab.hypervisorDetails}) · {homelab.network} — {homelab.purpose}
+                {homelab.hypervisor} ({homelab.hypervisorDetails})
+                {homelab.network ? ` · ${homelab.network}` : ''} — {homelab.purpose}
               </p>
               <div className="flex flex-wrap gap-2">
                 {homelab.workloads.map((wl) => (

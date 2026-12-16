@@ -7,7 +7,7 @@ export default function Hero() {
   const data = getPortfolioData(lang);
 
   return (
-    <section id="overview" className="pt-10 sm:pt-16 pb-16 sm:pb-20">
+    <section id="overview" className="pt-10 sm:pt-14 pb-8 sm:pb-10">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-14 sm:space-y-16">
         {/* Main Editorial Split Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -114,7 +114,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* 4 Highlight Cards: CEFET-MG, Sistemas de Info., 3+ Anos Experiência, 5 Certificações */}
+        {/* 4 Highlight Cards: CEFET-MG, UNOPAR, 3+ Anos, 5 Certificações */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {data.telemetry.map((card) => (
             <div
@@ -124,7 +124,7 @@ export default function Hero() {
               <div className="text-xl sm:text-2xl font-extrabold tracking-tight text-editorial-ink">
                 {card.value}
               </div>
-              <div className="text-sm font-semibold text-editorial-olive">{card.label}</div>
+              {card.label && <div className="text-sm font-semibold text-editorial-olive">{card.label}</div>}
               <p className="text-xs text-editorial-muted leading-relaxed pt-0.5">{card.sub}</p>
             </div>
           ))}

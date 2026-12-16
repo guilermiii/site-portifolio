@@ -5,24 +5,19 @@ import { useLanguage } from '../context/LanguageContext';
 import { getPortfolioData, UI_STRINGS } from '../data/i18n';
 import { cn } from '../utils/cn';
 
-type FilterType = 'all' | 'certification' | 'skill_badge';
+type FilterType = 'certification' | 'skill_badge';
 
 export default function Certifications() {
   const { lang } = useLanguage();
   const t = UI_STRINGS[lang].certifications;
   const data = getPortfolioData(lang);
 
-  const [activeTab, setActiveTab] = useState<FilterType>('all');
+  const [activeTab, setActiveTab] = useState<FilterType>('certification');
 
   const officialCerts = data.certifications.filter((c) => c.type === 'certification');
   const skillBadges = data.certifications.filter((c) => c.type === 'skill_badge');
 
-  const visibleItems: Certification[] =
-    activeTab === 'all'
-      ? data.certifications
-      : activeTab === 'certification'
-        ? officialCerts
-        : skillBadges;
+  const visibleItems: Certification[] = activeTab === 'certification' ? officialCerts : skillBadges;
 
   return (
     <section id="certifications" className="pt-4 pb-16 sm:pb-24">
@@ -52,10 +47,9 @@ export default function Certifications() {
           </a>
         </div>
 
-        {/* Minimalist Editorial Tabs */}
+        {/* Minimalist Editorial Tabs (Default: Official Certifications) */}
         <div role="tablist" aria-label="Filter credentials" className="flex flex-wrap gap-2">
           {[
-            { id: 'all' as const, label: `${t.tabAll} (${data.certifications.length})` },
             { id: 'certification' as const, label: `${t.tabCert} (${officialCerts.length})` },
             { id: 'skill_badge' as const, label: `${t.tabBadge} (${skillBadges.length})` },
           ].map((tab) => {
