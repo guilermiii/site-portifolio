@@ -17,6 +17,9 @@ export interface Project {
   architecture: string[];
   tags: string[];
   githubUrl: string;
+  githubLabel?: string;
+  secondaryGithubUrl?: string;
+  secondaryGithubLabel?: string;
   status: 'Production' | 'Active Lab' | 'Complete' | 'In Progress';
   caseStudy: ProjectCaseStudy;
 }
@@ -136,6 +139,11 @@ export const PORTFOLIO_DATA = {
     avatar: '/images/guilherme-profile.webp',
     avatarFallback: '/images/guilherme-profile.jpg',
     title: 'DevOps Engineer & SRE | Infraestrutura Crítica & On-Premise',
+    heroGreeting: 'Olá, eu sou Guilherme,',
+    heroTitle: 'Pedreiro de .yaml',
+    heroSubtitle: 'Cloud, DevOps & SRE, onpremise',
+    heroDescription:
+      'Foco em IA, Cloud, SRE e Devops com sólida experiência profissional em ambientes de missão crítica na Área da Saúde',
     headline: 'Confiabilidade, Automação IaC e Arquiteturas Híbridas & Cloud Native',
     location: 'Campo Belo – MG (Disponível para atuação presencial ou remota • Mudança e início imediato)',
     status: 'Operational',
@@ -147,7 +155,7 @@ export const PORTFOLIO_DATA = {
     credlyOracle: CREDLY_ORACLE_URL,
     credlyTotalBadges: 13,
     resumePdf: '/docs/curriculo-guilherme.pdf',
-    bio: 'Estudante de Sistemas de Informação (indo para o último período) com experiência prática em infraestrutura on-premise, redes, virtualização e suporte a operações 24/7 na área da saúde e telecomunicações. Em constante evolução em Cloud, DevOps e SRE, aplico no dia a dia e em projetos práticos tecnologias como Linux, Docker, Kubernetes, Terraform e observabilidade.',
+    bio: 'Oi, sou mineiro, estudante de Sistemas de Informação com formação prevista para 06/2027 e técnico em Informática pelo CEFET-MG (01/2023 – 12/2024). Tenho experiência prática em infraestrutura on-premise, atuando na sustentação, escalabilidade e disponibilidade de ambientes de missão crítica na área da saúde. Atualmente, busco uma oportunidade para trabalhar com o ecossistema Cloud Native e/ou Inteligência Artificial.',
   },
 
   homelab: {
@@ -176,28 +184,28 @@ export const PORTFOLIO_DATA = {
 
   telemetry: [
     {
-      id: 'promotions',
-      value: '2 Promoções',
-      label: 'Por mérito na Unimed',
-      sub: 'Evolução consecutiva em 1 ano e 7 meses',
+      id: 'cefet',
+      value: 'CEFET-MG',
+      label: 'Técnico em Informática',
+      sub: '01/2023 – 12/2024 • Concluído (1.320h)',
     },
     {
-      id: 'rpo',
-      value: '24h ➔ 10 min',
-      label: 'Redução real de RPO',
-      sub: 'Veeam Backup & testes semanais de restore',
+      id: 'unopar',
+      value: 'Sistemas de Info.',
+      label: 'Bacharelado — UNOPAR',
+      sub: 'Formação prevista para 06/2027',
     },
     {
       id: 'experience',
       value: '3+ Anos',
       label: 'Operação 24/7 On-Prem',
-      sub: 'Infraestrutura hospitalar e telecomunicações',
+      sub: 'Unimed (2 Promoções • 140+ clínicas) & Stratus Telecom',
     },
     {
-      id: 'badges',
-      value: '13 Badges',
-      label: 'Credenciais no Credly',
-      sub: 'LFCA, Oracle OCI, Google Cloud K8s & Cisco',
+      id: 'certifications',
+      value: '5 Certificações',
+      label: 'LFCA • 3× Oracle • Magalu',
+      sub: 'LFCA, 3× Oracle OCI e Magalu Cloud Fundamentos',
     },
   ] as TelemetryFact[],
 
@@ -398,58 +406,33 @@ export const PORTFOLIO_DATA = {
       },
     },
     {
-      id: 'lab-cap-flash-sale-chaos',
-      title: 'FlashSale Chaos Lab (Teorema CAP)',
+      id: 'cap-acid-base-lab',
+      title: 'Estudo Teorema CAP, ACID & BASE (FlashSale Chaos + Mini Ledger)',
       category: 'distributed',
       categoryLabel: 'Sistemas Distribuídos & SRE',
-      footerLabel: 'Java 21/25 + Toxiproxy Chaos',
+      footerLabel: 'Java 25 • PostgreSQL ACID vs Redis BASE + Toxiproxy',
       description:
-        'Simulador interativo de alta concorrência e Chaos Engineering comparando consistência forte (ACID/CP no PostgreSQL) vs disponibilidade eventual (BASE/AP no Redis) sob falhas reais via Toxiproxy.',
-      metrics: 'Toxiproxy Chaos | Lock Pessimista CP vs Cache AP | Drift Δ',
-      architecture: ['Java 21/25', 'Spring Boot 3.4', 'PostgreSQL', 'Redis', 'Toxiproxy', 'Prometheus'],
-      tags: ['Chaos Engineering', 'SRE', 'CAP Theorem', 'Java', 'Toxiproxy'],
+        'Estudo prático complementar unindo dois laboratórios em Java 25, PostgreSQL 16, Redis e Toxiproxy: comparação empírica entre consistência forte (CP/ACID) e disponibilidade eventual (AP/BASE) sob falhas de rede, junto a um motor bancário append-only com partidas dobradas e prevenção determinística de deadlocks.',
+      metrics: 'Toxiproxy Chaos | CP/ACID vs AP/BASE | 30/30 Testes • Zero Deadlock',
+      architecture: ['Java 25', 'Spring Boot', 'PostgreSQL 16', 'Redis', 'Toxiproxy', 'Prometheus'],
+      tags: ['CAP Theorem', 'ACID & BASE', 'Chaos Engineering', 'PostgreSQL', 'Java 25'],
       githubUrl: 'https://github.com/guilermiii/lab-CAP-flash-sale-chaos',
+      githubLabel: 'FlashSale Chaos (CAP)',
+      secondaryGithubUrl: 'https://github.com/guilermiii/ACID-lab-mini-ledger',
+      secondaryGithubLabel: 'Mini Ledger (ACID)',
       status: 'Active Lab',
       caseStudy: {
         problem:
-          'Demonstrar empiricamente como sistemas distribuídos reagem sob partição de rede e latência extrema — indo muito além do "caminho feliz" de CRUDs convencionais.',
+          'Demonstrar na prática como sistemas distribuídos e transacionais se complementam sob alta concorrência, partições de rede e retentativas HTTP — contrastando consistência forte (ACID/CP) com disponibilidade eventual (BASE/AP) e eliminando double-spending e deadlocks.',
         decisions: [
-          'Fluxo de compra crítico (CP) com lock pessimista a nível de linha no PostgreSQL (SELECT ... FOR UPDATE), falhando rápido com 503 RFC 7807 sob partição para impedir double booking.',
-          'Fluxo de vitrine (AP) lendo exclusivamente do Redis (< 15ms) atualizado via @Async pós-commit, mantendo 200 OK mesmo com o banco principal particionado.',
-          'Injeção controlada de latência, perda de pacotes e corte de links TCP via Toxiproxy + cálculo de Drift Δ em tempo real no dashboard React.',
+          'FlashSale Chaos Lab (CP vs AP): fluxo de compra crítico (CP) com lock pessimista no PostgreSQL (SELECT ... FOR UPDATE) falhando rápido com 503 RFC 7807 sob partição, contra vitrine (AP/BASE) lendo exclusivamente do Redis (< 15ms) com cálculo de Drift Δ sob injeção de falhas via Toxiproxy.',
+          'Mini Ledger Core Banking (ACID): contabilidade por partidas dobradas em tabela append-only (ledger_entries) sem UPDATE/DELETE, garantindo soma algébrica rigorosamente zero e precisão monetária em centavos inteiros (BIGINT).',
+          'Prevenção determinística de deadlocks ordenando IDs de carteiras em ordem ascendente (ORDER BY wallet_id ASC) ao adquirir PESSIMISTIC_WRITE + persistência atômica de Idempotency-Key na mesma transação.',
         ],
         results: [
-          'Zero venda duplicada sob concorrência extrema com Virtual Threads habilitadas.',
-          'Visualização imediata do trade-off CP vs AP com telemetria Micrometer/Prometheus e K8s Probes.',
-          'Ambiente completo reproduzível em 1 comando via Docker Compose em rede isolada.',
-        ],
-      },
-    },
-    {
-      id: 'acid-lab-mini-ledger',
-      title: 'Mini Ledger — Core Banking ACID Engine',
-      category: 'distributed',
-      categoryLabel: 'Sistemas Distribuídos & SRE',
-      footerLabel: 'Double-Entry + Zero Deadlock',
-      description:
-        'Motor transacional bancário de alta resiliência com partidas dobradas append-only, prevenção determinística de deadlocks, idempotência atômica e acurácia monetária em centavos inteiros.',
-      metrics: '30/30 Testes | Zero Double-Spending | Append-Only Ledger',
-      architecture: ['Java 25', 'Spring Boot 4', 'PostgreSQL 16', 'React 18', 'Prometheus', 'Docker Compose'],
-      tags: ['ACID', 'PostgreSQL', 'Distributed Systems', 'Java', 'Idempotency'],
-      githubUrl: 'https://github.com/guilermiii/ACID-lab-mini-ledger',
-      status: 'Active Lab',
-      caseStudy: {
-        problem:
-          'Em sistemas financeiros sob picos simultâneos e retentativas HTTP, condições de corrida causam double spending, deadlocks entre carteiras concorrentes e cobranças duplicadas.',
-        decisions: [
-          'Contabilidade por partidas dobradas (Double-Entry) em tabela append-only (ledger_entries) sem UPDATE/DELETE, garantindo soma algébrica rigorosamente zero.',
-          'Prevenção determinística de deadlocks ordenando sempre os IDs das carteiras em ordem ascendente (ORDER BY wallet_id ASC) ao adquirir PESSIMISTIC_WRITE.',
-          'Persistência atômica de Idempotency-Key na mesma transação do COMMIT e armazenamento monetário em BIGINT (centavos inteiros).',
-        ],
-        results: [
+          'Zero venda duplicada e zero double-spending sob concorrência extrema com Java Virtual Threads.',
           '30/30 testes automatizados (JUnit 5) validando concorrência, idempotência e conciliação contábil.',
-          'Eliminação completa de erros de arredondamento de ponto flutuante e deadlocks cruzados.',
-          'Exposição de métricas Prometheus, Kubernetes Probes e Swagger OpenAPI 3.',
+          'Telemetria completa via Micrometer/Prometheus, Kubernetes Probes e ambientes reproduzíveis via Docker Compose.',
         ],
       },
     },
@@ -503,6 +486,18 @@ export const PORTFOLIO_DATA = {
       skills: ['Autonomous Agents', 'LLM Orchestration', 'Multi-Agent Workflows', 'Tool Integration'],
       type: 'certification',
       badgeLevel: 'Certificação Oficial Associate',
+    },
+    {
+      id: 'magalu-cloud-fundamentos',
+      title: 'Magalu Cloud Fundamentos',
+      issuer: 'Magalu Cloud',
+      code: 'MGC-FUND',
+      date: '2026',
+      validity: 'Credencial Oficial Ativa',
+      credlyUrl: CREDLY_STANDARD_URL,
+      skills: ['Cloud Computing', 'Virtual Machines & VPC', 'Object Storage', 'Cloud Soberana BR', 'IAM'],
+      type: 'certification',
+      badgeLevel: 'Certificação Oficial Fundamentos',
     },
     {
       id: 'gcp-k8s-deploy',
