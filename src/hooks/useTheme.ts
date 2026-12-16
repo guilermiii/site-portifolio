@@ -1,9 +1,14 @@
 import { useState, useEffect } from 'react';
 
+const THEME_STORAGE_KEY = 'editorial_theme_v2';
+
 export function useTheme() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
-      return localStorage.getItem('theme') === 'dark';
+      if (localStorage.getItem('theme') !== null) {
+        localStorage.removeItem('theme');
+      }
+      return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
     } catch {
       return false; // Editorial Light as default
     }
@@ -17,7 +22,7 @@ export function useTheme() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+      localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
     } catch {
       // Ignore storage errors
     }

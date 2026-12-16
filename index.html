@@ -39,16 +39,31 @@
       rel="stylesheet"
     />
 
-    <!-- Anti-FOUC theme bootstrap (Editorial Light default) -->
+    <!-- Anti-FOUC theme bootstrap & scroll-to-top on reload -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('theme');
+          if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+          }
+          var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+          var isReload =
+            (navEntry && navEntry.type === 'reload') ||
+            (performance.navigation && performance.navigation.type === 1);
+          if (isReload && window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          if (localStorage.getItem('theme') !== null) {
+            localStorage.removeItem('theme');
+          }
+          var saved = localStorage.getItem('editorial_theme_v2');
           if (saved === 'dark') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {
-          // Keep Editorial Light default
+          document.documentElement.classList.remove('dark');
         }
       })();
     </script>
