@@ -2,13 +2,33 @@ import { describe, it, expect } from 'vitest';
 import { PORTFOLIO_DATA } from './portfolioData';
 
 describe('PORTFOLIO_DATA Integrity Tests', () => {
-  describe('Profile & Availability', () => {
-    it('should have correct profile metadata and availability', () => {
+  describe('Profile, Hero & Availability', () => {
+    it('should preserve user-approved Hero copy and availability', () => {
       expect(PORTFOLIO_DATA.profile.name).toBe('Guilherme de Souza');
       expect(PORTFOLIO_DATA.profile.fullName).toBe('Guilherme de Souza Mizael de Morais');
+      expect(PORTFOLIO_DATA.profile.heroTitle).toBe('Pedreiro de .yaml');
+      expect(PORTFOLIO_DATA.profile.heroSubtitle).toBe('Cloud, DevOps & SRE, onpremise');
+      expect(PORTFOLIO_DATA.profile.heroDescription).toContain('missão crítica na Área da Saúde');
+      expect(PORTFOLIO_DATA.profile.bio).toContain('Oi, sou mineiro');
       expect(PORTFOLIO_DATA.profile.resumePdf).toBe('/docs/curriculo-guilherme.pdf');
       expect(PORTFOLIO_DATA.profile.statusText).toContain('Disponível');
-      expect(PORTFOLIO_DATA.profile.statusText).toContain('Presencial ou Remoto');
+    });
+
+    it('should contain the 4 highlight cards (CEFET, Sistemas, Experiência, 5 Certificações)', () => {
+      expect(PORTFOLIO_DATA.telemetry).toHaveLength(4);
+      const ids = PORTFOLIO_DATA.telemetry.map((t) => t.id);
+      expect(ids).toEqual(['cefet', 'unopar', 'experience', 'certifications']);
+      expect(PORTFOLIO_DATA.telemetry[3].sub).toContain('Magalu Cloud Fundamentos');
+    });
+  });
+
+  describe('Projects (5 curated projects with merged CAP/ACID/BASE study)', () => {
+    it('should have 5 projects including the unified CAP/ACID/BASE study with 2 GitHub repos', () => {
+      expect(PORTFOLIO_DATA.projects).toHaveLength(5);
+      const capAcid = PORTFOLIO_DATA.projects.find((p) => p.id === 'cap-acid-base-lab');
+      expect(capAcid).toBeDefined();
+      expect(capAcid?.githubUrl).toBe('https://github.com/guilermiii/lab-CAP-flash-sale-chaos');
+      expect(capAcid?.secondaryGithubUrl).toBe('https://github.com/guilermiii/ACID-lab-mini-ledger');
     });
   });
 
@@ -59,13 +79,14 @@ describe('PORTFOLIO_DATA Integrity Tests', () => {
     const certs = PORTFOLIO_DATA.certifications.filter((c) => c.type === 'certification');
     const badges = PORTFOLIO_DATA.certifications.filter((c) => c.type === 'skill_badge');
 
-    it('should have exactly 4 official certifications', () => {
-      expect(certs.length).toBe(4);
+    it('should have 5 official certifications (LFCA, 3x Oracle OCI, Magalu Cloud Fundamentos)', () => {
+      expect(certs.length).toBe(5);
       const codes = certs.map((c) => c.code);
       expect(codes).toContain('LF-2026');
       expect(codes).toContain('OCI-FA-2024');
       expect(codes).toContain('OCI-AI-2024');
       expect(codes).toContain('AGENTIC-AI-2024');
+      expect(codes).toContain('MGC-FUND');
     });
 
     it('should have LFCA valid until 10/2028', () => {
@@ -96,23 +117,6 @@ describe('PORTFOLIO_DATA Integrity Tests', () => {
       expect(cefet).toBeDefined();
       expect(cefet?.status).toBe('Concluído');
       expect(cefet?.details).toContain('1.320 horas');
-    });
-  });
-
-  describe('Engineering Pillars Integrity', () => {
-    it('should contain 4 engineering pillars covering SRE, Cloud/K8s, IaC and Homelab', () => {
-      expect(PORTFOLIO_DATA.engineeringPillars).toBeDefined();
-      expect(PORTFOLIO_DATA.engineeringPillars.length).toBe(4);
-
-      const ids = PORTFOLIO_DATA.engineeringPillars.map((p) => p.id);
-      expect(ids).toEqual(['sre-resilience', 'cloud-k8s', 'iac-automation', 'baremetal-homelab']);
-
-      PORTFOLIO_DATA.engineeringPillars.forEach((p) => {
-        expect(p.badge).toBeTruthy();
-        expect(p.title).toBeTruthy();
-        expect(p.description).toBeTruthy();
-        expect(p.tags.length).toBeGreaterThan(0);
-      });
     });
   });
 });

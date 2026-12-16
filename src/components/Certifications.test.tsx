@@ -4,20 +4,21 @@ import Certifications from './Certifications';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 describe('Certifications Component', () => {
-  it('renders section title and Credly badge link', () => {
+  it('renders section title and Credly profile link', () => {
     render(<Certifications />);
 
     expect(screen.getByText(/Certificações Oficiais & Skill Badges/i)).toBeInTheDocument();
     expect(screen.getByText(/Ver Perfil Completo no Credly/i)).toBeInTheDocument();
   });
 
-  it('renders the 4 official certifications', () => {
+  it('renders all 5 official certifications including Magalu Cloud Fundamentos', () => {
     render(<Certifications />);
 
     expect(screen.getByText(/LFCA: Linux Foundation Certified IT Associate/i)).toBeInTheDocument();
     expect(screen.getByText(/Oracle Cloud Infrastructure Certified Foundations Associate/i)).toBeInTheDocument();
     expect(screen.getByText(/Oracle Cloud Infrastructure Certified AI Foundations Associate/i)).toBeInTheDocument();
     expect(screen.getByText(/Oracle Agentic AI Foundations Associate/i)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: /Magalu Cloud Fundamentos/i })).toBeInTheDocument();
   });
 
   it('renders Google Cloud and Cisco skill badges', () => {
