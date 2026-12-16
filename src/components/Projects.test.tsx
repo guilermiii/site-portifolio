@@ -5,7 +5,7 @@ import Projects from './Projects';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 describe('Projects Component', () => {
-  it('renders all 5 projects with Artigo Disponível badges and Ler Artigo links for the 4 featured repositories', () => {
+  it('renders all 5 projects with Artigo Disponível badges and Ler Artigo links for all 5 featured repositories', () => {
     render(
       <MemoryRouter>
         <Projects />
@@ -17,15 +17,16 @@ describe('Projects Component', () => {
     });
 
     const articleAvailableBadges = screen.getAllByText(/Artigo Disponível/i);
-    expect(articleAvailableBadges).toHaveLength(4);
+    expect(articleAvailableBadges).toHaveLength(5);
 
     const readArticleLinks = screen.getAllByRole('link', { name: /Ler Artigo/i });
-    expect(readArticleLinks).toHaveLength(4);
+    expect(readArticleLinks).toHaveLength(5);
     expect(readArticleLinks.map((el) => el.getAttribute('href'))).toEqual([
       '/projetos/eks-express',
       '/projetos/iac-oci',
       '/projetos/monitoring-always-free-oci',
       '/projetos/nsse-iac',
+      '/projetos/cap-acid-base-lab',
     ]);
   });
 
