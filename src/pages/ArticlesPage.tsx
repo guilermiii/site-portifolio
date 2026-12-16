@@ -42,13 +42,13 @@ export default function ArticlesPage() {
                 {article.diagramUrl && (
                   <Link
                     to={`/projetos/${article.slug}`}
-                    className="block aspect-[16/10] w-full rounded-xl overflow-hidden border border-editorial-olive/20 bg-[#111827] p-3 sm:p-4 transition group-hover:border-editorial-olive/50"
+                    className="block aspect-[16/10] w-full rounded-xl overflow-hidden border border-editorial-olive/20 bg-[#FDFCF8] p-2 sm:p-2.5 transition group-hover:border-editorial-olive/50"
                   >
                     <img
                       src={article.diagramUrl}
                       alt={article.diagramAlt ?? article.title}
                       loading="lazy"
-                      className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                      className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.015]"
                     />
                   </Link>
                 )}

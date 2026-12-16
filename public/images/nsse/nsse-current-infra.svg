@@ -1,184 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 860" width="1600" height="860" role="img" aria-label="NSSE Currently Implemented Infrastructure and SSM Patching">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Infraestrutura atualmente implementada no NSSE (Stacks 01 a 03)">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="50%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#090D18"/>
-    </linearGradient>
-    <radialGradient id="glowEmerald" cx="25%" cy="25%" r="45%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowSky" cx="75%" cy="65%" r="45%">
-      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="cardDark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#131C31" stop-opacity="0.94"/>
-      <stop offset="100%" stop-color="#0D1424" stop-opacity="0.98"/>
-    </linearGradient>
-    <linearGradient id="cardEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E2524" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#0A1720" stop-opacity="0.98"/>
-    </linearGradient>
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#1E293B" opacity="0.75"/>
+      <circle cx="2" cy="2" r="1.05" fill="#DFDCD2"/>
     </pattern>
-    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#34D399"/>
-    </marker>
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38BDF8"/>
-    </marker>
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A855F7"/>
-    </marker>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
   </defs>
 
   <style>
-    .title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; fill: #F8FAFC; }
-    .subtitle { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 400; fill: #94A3B8; }
-    .section-title { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 700; font-size: 12px; }
-    .card-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; fill: #F1F5F9; font-size: 14px; }
-    .card-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 400; fill: #94A3B8; font-size: 11.5px; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; fill: #CBD5E1; }
-    .edge-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 10.5px; }
-    .flow-fast { stroke-dasharray: 7 6; animation: dashFlow 1.4s linear infinite; }
-    .flow-med { stroke-dasharray: 8 7; animation: dashFlow 2.2s linear infinite; }
-    @keyframes dashFlow { from { stroke-dashoffset: 26; } to { stroke-dashoffset: 0; } }
-    @media (prefers-reduced-motion: reduce) { .flow-fast, .flow-med { animation: none; } }
+    .h1 { font-family: 'Segoe Print', 'Comic Sans MS', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 27px; fill: #1E293B; }
+    .h2 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 15px; fill: #64748B; }
+    .pill { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 13.5px; }
+    .node-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 17px; fill: #1E293B; }
+    .node-title-sm { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 15px; fill: #1E293B; }
+    .node-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 13.5px; fill: #475569; }
+    .edge { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 12.5px; fill: #475569; }
   </style>
 
-  <rect width="1600" height="860" fill="url(#bgGrad)"/>
-  <rect width="1600" height="860" fill="url(#dotGrid)"/>
-  <rect width="1600" height="860" fill="url(#glowEmerald)"/>
-  <rect width="1600" height="860" fill="url(#glowSky)"/>
+  <rect width="1280" height="800" fill="#FDFCF8"/>
+  <rect width="1280" height="800" fill="url(#dotGrid)"/>
 
-  <text x="36" y="42" class="title" font-size="22">NSSE — O Que Já Está Codificado Hoje (Stacks 01–03 + Patching SSM)</text>
-  <text x="36" y="64" class="subtitle" font-size="13">Backend S3 Nativo (use_lockfile) • VPC Multi-AZ (2 NAT GWs) • EC2 Privadas Zero-Trust • SSM Patch Manager + S3 Audit Logs</text>
-
-  <!-- Stack 01: Backend -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="106" width="320" height="230" rx="16" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.75"/>
-    <text x="56" y="136" class="section-title" fill="#34D399">STACK 01 • backend/ ✅</text>
-    <text x="56" y="160" class="card-title">Remote State S3 + STS</text>
-    <text x="56" y="178" class="card-sub">Terraform &gt; 1.11 • AWS Provider ~&gt; 6.0</text>
-    <rect x="56" y="196" width="280" height="120" rx="10" fill="#09111F" stroke="#10B981" stroke-opacity="0.4"/>
-    <text x="70" y="218" class="mono" fill="#6EE7B7">use_lockfile = true (No DynamoDB)</text>
-    <text x="70" y="238" class="mono">encrypt      = true</text>
-    <text x="70" y="258" class="mono">assume_role  + external_id</text>
-    <text x="70" y="278" class="mono">States isolados por domínio:</text>
-    <text x="70" y="298" class="mono" fill="#7DD3FC">main | network | server | serverless</text>
-  </g>
-
-  <!-- Stack 03b: SSM Patching & Audit -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="382" width="320" height="398" rx="16" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.75"/>
-    <text x="56" y="412" class="section-title" fill="#D8B4FE">SSM ZERO-TRUST &amp; PATCHING ✅</text>
-    <text x="56" y="436" class="card-title">AWS Systems Manager</text>
-    <text x="56" y="454" class="card-sub">Outbound HTTPS 443 • Zero Port 22</text>
-
-    <rect x="56" y="472" width="280" height="96" rx="10" fill="#0F172A" stroke="#A855F7" stroke-opacity="0.45"/>
-    <text x="70" y="494" class="mono" fill="#D8B4FE" font-weight="700">DebianProductionBaseLine</text>
-    <text x="70" y="514" class="mono">• dynamic "approval_rule"</text>
-    <text x="70" y="532" class="mono">• security-only (no non-sec)</text>
-    <text x="70" y="550" class="mono" fill="#6EE7B7">• approve_after_days (quarentena)</text>
-
-    <rect x="56" y="582" width="280" height="82" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
-    <text x="70" y="604" class="mono" fill="#7DD3FC" font-weight="700">State Manager Association</text>
-    <text x="70" y="624" class="mono">• Doc: AWS-RunPatchBaseline</text>
-    <text x="70" y="644" class="mono">• max_concurrency=1 | max_errors=0</text>
-
-    <rect x="56" y="678" width="280" height="82" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.5"/>
-    <text x="70" y="700" class="mono" fill="#FCD34D" font-weight="700">S3 Bucket: logs-bucket-nsse</text>
-    <text x="70" y="720" class="mono">• Policy: s3:PutObject ONLY</text>
-    <text x="70" y="740" class="mono">• Principal: instance_role</text>
-  </g>
-
-  <!-- Stack 02 & 03: VPC Multi-AZ -->
-  <rect x="424" y="106" width="1140" height="674" rx="22" fill="#0B1422" fill-opacity="0.78" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
-  <text x="448" y="134" class="section-title" fill="#38BDF8">STACK 02 (network/ ✅) &amp; STACK 03 (server/ ✅) — VPC 10.0.0.0/24 MULTI-AZ</text>
-
-  <!-- IGW -->
-  <g filter="url(#shadow)">
-    <rect x="448" y="156" width="1092" height="66" rx="12" fill="url(#cardEmerald)" stroke="#10B981" stroke-opacity="0.7"/>
-    <text x="468" y="184" class="card-title">Internet Gateway (IGW) — Roteador de Borda da VPC</text>
-    <text x="468" y="204" class="mono" fill="#6EE7B7">Public Route Table: 0.0.0.0/0 ➔ IGW • Cada subnet /27 = 32 IPs (5 reservados AWS = 27 utilizáveis)</text>
-  </g>
-
-  <!-- AZ us-east-1a -->
-  <rect x="448" y="254" width="530" height="502" rx="16" fill="#0F172A" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.45" stroke-dasharray="5 5"/>
-  <text x="468" y="280" class="section-title" fill="#7DD3FC">AVAILABILITY ZONE: us-east-1a</text>
-
-  <g filter="url(#shadow)">
-    <rect x="468" y="298" width="490" height="114" rx="12" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.6"/>
-    <text x="486" y="324" class="card-title">Public Subnet A (10.0.0.0/27)</text>
-    <text x="486" y="344" class="mono" fill="#6EE7B7">• NAT Gateway A + Dedicated Elastic IP (EIP)</text>
-    <text x="486" y="364" class="mono">• Rota de saída independente para AZ A</text>
-    <text x="486" y="384" class="mono">• Evita tráfego cross-AZ pago e SPOF</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="468" y="454" width="490" height="280" rx="12" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.7"/>
-    <text x="486" y="482" class="card-title">Private Subnet A (10.0.0.32/27)</text>
-    <text x="486" y="500" class="card-sub">Descoberta via Data Sources em server/ • Zero Public IP</text>
-    <rect x="486" y="518" width="454" height="196" rx="10" fill="#09111F" stroke="#38BDF8" stroke-opacity="0.45"/>
-    <text x="502" y="542" class="mono" fill="#7DD3FC" font-weight="700">modules/ec2 — ASG Control Plane</text>
-    <text x="502" y="564" class="mono">• AMI: Debian 12 (busca dinâmica via Data Source)</text>
-    <text x="502" y="584" class="mono">• Launch Template: EBS 20 GB + Stop/Term Protection</text>
-    <text x="502" y="604" class="mono">• instance_maintenance_policy: min 100% / max 200%</text>
-    <text x="502" y="624" class="mono">• IAM Role: AmazonSSMManagedInstanceCore</text>
-    <text x="502" y="644" class="mono">• user_data: bootstrap automático do SSM Agent</text>
-    <text x="502" y="664" class="mono" fill="#6EE7B7">• Security Group dedicado ao Control Plane</text>
-    <text x="502" y="684" class="mono" fill="#D8B4FE">• Patch Group vinculado à Baseline Debian</text>
-  </g>
-
-  <!-- AZ us-east-1b -->
-  <rect x="1010" y="254" width="530" height="502" rx="16" fill="#0F172A" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.45" stroke-dasharray="5 5"/>
-  <text x="1030" y="280" class="section-title" fill="#7DD3FC">AVAILABILITY ZONE: us-east-1b</text>
-
-  <g filter="url(#shadow)">
-    <rect x="1030" y="298" width="490" height="114" rx="12" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.6"/>
-    <text x="1048" y="324" class="card-title">Public Subnet B (10.0.0.64/27)</text>
-    <text x="1048" y="344" class="mono" fill="#6EE7B7">• NAT Gateway B + Dedicated Elastic IP (EIP)</text>
-    <text x="1048" y="364" class="mono">• Alta disponibilidade real Multi-AZ</text>
-    <text x="1048" y="384" class="mono">• Se AZ A falhar, AZ B mantém egress ativo</text>
-  </g>
-
-  <g filter="url(#shadow)">
-    <rect x="1030" y="454" width="490" height="280" rx="12" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.7"/>
-    <text x="1048" y="482" class="card-title">Private Subnet B (10.0.0.96/27)</text>
-    <text x="1048" y="500" class="card-sub">Mesmo módulo modules/ec2 reutilizado • Zero Public IP</text>
-    <rect x="1048" y="518" width="454" height="196" rx="10" fill="#09111F" stroke="#10B981" stroke-opacity="0.45"/>
-    <text x="1064" y="542" class="mono" fill="#6EE7B7" font-weight="700">modules/ec2 — ASG Worker Nodes</text>
-    <text x="1064" y="564" class="mono">• Preparado para receber pods Kubernetes (kubeadm)</text>
-    <text x="1064" y="584" class="mono">• Launch Template: version = "$Latest"</text>
-    <text x="1064" y="604" class="mono">• Key Pair gerada via TLS provider (apenas fallback)</text>
-    <text x="1064" y="624" class="mono">• Tags propagadas automaticamente (dynamic "tag")</text>
-    <text x="1064" y="644" class="mono">• Acesso remoto: aws ssm start-session --target &lt;id&gt;</text>
-    <text x="1064" y="664" class="mono" fill="#7DD3FC">• Security Group dedicado aos Workers</text>
-    <text x="1064" y="684" class="mono" fill="#D8B4FE">• Próxima camada: serverless/ 🚧 + ansible/ 📋</text>
-  </g>
-
-  <!-- Animated Connections -->
-  <path d="M 356 200 L 422 200" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-med" marker-end="url(#arrowEmerald)"/>
-  <text x="364" y="188" class="edge-label" fill="#6EE7B7">State</text>
-
-  <path d="M 356 560 L 466 560" fill="none" stroke="#A855F7" stroke-width="2.4" class="flow-fast" marker-end="url(#arrowPurple)"/>
-  <text x="362" y="548" class="edge-label" fill="#D8B4FE">SSM 443</text>
-
-  <path d="M 713 454 L 713 414" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-med" marker-end="url(#arrowCyan)"/>
-  <text x="722" y="438" class="edge-label" fill="#7DD3FC">Egress 0.0.0.0/0</text>
-
-  <path d="M 1275 454 L 1275 414" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-med" marker-end="url(#arrowCyan)"/>
-  <text x="1284" y="438" class="edge-label" fill="#7DD3FC">Egress 0.0.0.0/0</text>
-
-  <path d="M 713 298 L 713 224" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowEmerald)"/>
-  <path d="M 1275 298 L 1275 224" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowEmerald)"/>
-
-  <!-- Footer -->
-  <text x="36" y="822" class="mono" fill="#64748B">TEARDOWN ORDER: serverless/ ➔ server/ ➔ network/ (ordem inversa para não quebrar Data Sources)</text>
+  <text x="56" y="62" class="h1">NSSE IaC — Infraestrutura Atual (Stacks 01–03)</text>
+  <text x="56" y="92" class="h2">Camadas já codificadas manualmente em Terraform &gt; 1.11 com acesso Zero-Trust via AWS SSM e Patching Debian</text>
+  <path d="M 55.8 69.9 C 164.5 69.5, 273.0 69.8, 366.0 69.0" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="55.7" y="167.3" width="336" height="444" rx="18" fill="#EDE9FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 74.8 167.0 Q 224.0 167.9, 374.7 167.7 Q 392.8 168.1, 391.7 186.6 Q 391.7 389.5, 391.4 594.8 Q 392.3 612.1, 373.6 612.5 Q 224.4 612.7, 74.6 612.0 Q 55.7 612.6, 56.8 593.4 Q 56.0 389.6, 55.4 185.6 Q 55.3 167.5, 73.5 169.1" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.5 168.8 Q 224.0 168.6, 374.1 167.3 Q 392.6 168.6, 391.3 185.3 Q 392.8 390.0, 391.9 594.6 Q 392.6 612.5, 374.1 611.8 Q 224.5 611.3, 74.5 612.8 Q 56.3 612.6, 55.2 593.9 Q 56.7 389.8, 55.7 186.2 Q 56.4 167.7, 73.9 167.4" fill="none" stroke="#7C3AED" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="73.9" y="152.6" width="186" height="32" rx="16" fill="#DDD6FE" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_152_186_32_809"><rect x="74" y="152" width="186" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_74_152_186_32_809)"><line x1="42.0" y1="188.0" x2="66.0" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="53.5" y1="188.0" x2="76.5" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="63.6" y1="188.0" x2="88.4" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="74.2" y1="188.0" x2="99.8" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="85.6" y1="188.0" x2="110.4" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="97.5" y1="188.0" x2="120.5" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="107.9" y1="188.0" x2="132.1" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="118.9" y1="188.0" x2="143.1" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="130.6" y1="188.0" x2="153.4" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="141.3" y1="188.0" x2="164.7" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="152.0" y1="188.0" x2="176.0" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="162.1" y1="188.0" x2="187.9" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="173.1" y1="188.0" x2="198.9" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="184.0" y1="188.0" x2="210.0" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="195.1" y1="188.0" x2="220.9" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="206.5" y1="188.0" x2="231.5" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="217.9" y1="188.0" x2="242.1" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="229.1" y1="188.0" x2="252.9" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="239.4" y1="188.0" x2="264.6" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="252.0" y1="188.0" x2="274.0" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="261.5" y1="188.0" x2="286.5" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="273.2" y1="188.0" x2="296.8" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="283.3" y1="188.0" x2="308.7" y2="148.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 90.0 151.9 Q 166.9 151.0, 244.6 152.1 Q 260.0 151.6, 260.5 167.8 Q 259.5 168.3, 260.2 167.7 Q 259.5 183.7, 243.7 184.5 Q 166.8 184.2, 90.6 184.2 Q 74.0 184.2, 74.6 168.4 Q 75.0 167.8, 73.8 168.2 Q 73.7 152.4, 89.5 151.4" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 90.3 152.1 Q 167.0 152.4, 244.1 151.8 Q 260.2 152.2, 260.2 167.8 Q 259.9 167.7, 260.1 167.7 Q 259.6 184.3, 244.5 183.6 Q 166.9 184.3, 90.4 183.5 Q 73.8 183.8, 73.5 168.4 Q 73.3 168.2, 74.1 167.7 Q 73.8 152.2, 89.9 152.2" fill="none" stroke="#7C3AED" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="167" y="173" text-anchor="middle" class="pill" fill="#5B21B6">Stack 01 • backend/</text>
+  <rect x="80.4" y="223.2" width="288" height="122" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 93.3 224.1 Q 224.1 223.3, 353.7 224.7 Q 368.4 223.9, 368.4 237.7 Q 368.4 284.6, 368.6 332.0 Q 368.1 346.4, 354.1 345.3 Q 224.2 345.4, 93.6 345.4 Q 80.2 346.2, 80.0 332.2 Q 79.4 285.4, 80.9 237.5 Q 80.0 223.6, 94.6 223.7" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 93.9 224.3 Q 223.6 224.9, 354.1 223.7 Q 368.4 224.5, 368.6 238.5 Q 368.3 285.0, 367.7 331.5 Q 367.8 345.8, 353.6 346.4 Q 223.6 346.9, 93.9 346.2 Q 80.1 346.3, 80.5 332.4 Q 79.2 284.7, 80.5 238.0 Q 80.0 224.4, 93.6 223.5" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="224" y="272" text-anchor="middle" class="node-title">S3 Remote State</text>
+  <text x="224" y="298" text-anchor="middle" class="node-sub">use_lockfile = true</text>
+  <text x="224" y="320" text-anchor="middle" class="node-sub">State locking nativo sem DynamoDB</text>
+  <path d="M 223.5 348.5 C 223.8 369.0, 223.7 390.0, 224.0 408.0" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 224.3 348.4 C 224.4 369.0, 224.6 390.0, 224.1 408.2" fill="none" stroke="#475569" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 224.3 407.7 C 221.3 403.7, 219.5 400.1, 218.2 396.9" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 223.8 407.7 C 225.6 404.1, 227.9 400.2, 230.2 396.2" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="80.6" y="414.0" width="288" height="122" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 94.4 414.1 Q 223.7 413.9, 354.0 413.3 Q 368.0 413.5, 368.4 428.7 Q 368.6 474.7, 368.0 521.2 Q 367.4 535.7, 353.7 536.0 Q 223.7 534.8, 93.8 536.5 Q 80.5 536.0, 79.3 522.3 Q 78.9 475.5, 79.2 427.8 Q 79.4 414.2, 94.1 413.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 93.9 414.6 Q 223.9 413.3, 353.8 413.4 Q 367.9 414.0, 368.7 427.6 Q 368.9 475.3, 367.5 521.5 Q 367.8 536.1, 353.4 536.7 Q 223.6 535.2, 93.6 536.3 Q 79.8 536.5, 80.1 522.5 Q 79.6 474.7, 79.5 428.0 Q 80.3 413.6, 94.2 413.4" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="224" y="462" text-anchor="middle" class="node-title">STS AssumeRole</text>
+  <text x="224" y="488" text-anchor="middle" class="node-sub">Isolamento por external_id</text>
+  <text x="224" y="510" text-anchor="middle" class="node-sub">1 state independente por camada</text>
+  <rect x="452.3" y="167.8" width="360" height="444" rx="18" fill="#E0F2FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 469.1 167.4 Q 631.4 168.1, 794.3 167.8 Q 811.8 167.9, 811.2 185.3 Q 812.3 390.1, 812.6 593.5 Q 812.2 612.4, 794.1 612.0 Q 632.4 612.0, 470.1 612.3 Q 452.0 612.7, 451.4 594.2 Q 451.7 390.5, 452.1 185.5 Q 452.0 168.3, 469.9 168.0" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 469.6 168.7 Q 632.3 167.3, 794.1 168.7 Q 812.2 167.4, 811.7 185.8 Q 811.2 390.0, 811.2 593.8 Q 812.1 611.7, 793.9 611.7 Q 631.9 611.8, 470.3 611.9 Q 451.9 612.4, 451.6 594.4 Q 451.0 389.7, 451.5 186.5 Q 451.6 168.6, 470.6 168.1" fill="none" stroke="#0284C7" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="470.4" y="152.8" width="190" height="32" rx="16" fill="#BAE6FD" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_470_152_190_32_767"><rect x="470" y="152" width="190" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_470_152_190_32_767)"><line x1="437.5" y1="188.0" x2="462.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="448.3" y1="188.0" x2="473.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="459.0" y1="188.0" x2="485.0" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="470.5" y1="188.0" x2="495.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="481.4" y1="188.0" x2="506.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="493.6" y1="188.0" x2="516.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="504.8" y1="188.0" x2="527.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="515.9" y1="188.0" x2="538.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="526.6" y1="188.0" x2="549.4" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="537.1" y1="188.0" x2="560.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="547.5" y1="188.0" x2="572.5" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="559.7" y1="188.0" x2="582.3" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="569.4" y1="188.0" x2="594.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="580.2" y1="188.0" x2="605.8" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="591.4" y1="188.0" x2="616.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="602.1" y1="188.0" x2="627.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="614.3" y1="188.0" x2="637.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="624.4" y1="188.0" x2="649.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="635.4" y1="188.0" x2="660.6" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="646.9" y1="188.0" x2="671.1" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="658.8" y1="188.0" x2="681.2" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="668.2" y1="188.0" x2="693.8" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="680.1" y1="188.0" x2="703.9" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="690.3" y1="188.0" x2="715.7" y2="148.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 486.1 152.2 Q 564.8 151.4, 644.4 151.5 Q 660.2 152.1, 660.5 168.4 Q 660.7 167.7, 659.3 167.5 Q 659.8 183.5, 643.6 184.5 Q 565.0 183.6, 485.4 184.7 Q 469.5 184.4, 469.5 167.8 Q 469.9 167.8, 469.7 167.4 Q 469.7 152.5, 486.4 152.4" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 485.5 152.5 Q 565.1 151.6, 643.7 152.5 Q 660.0 151.8, 659.8 167.5 Q 660.7 168.1, 659.6 168.2 Q 659.8 184.3, 643.9 184.5 Q 565.2 183.8, 486.3 184.5 Q 470.0 184.0, 469.7 168.4 Q 469.5 168.0, 470.2 167.7 Q 470.1 151.7, 485.5 151.6" fill="none" stroke="#0284C7" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="565" y="173" text-anchor="middle" class="pill" fill="#0369A1">Stack 02 • network/</text>
+  <rect x="475.9" y="224.4" width="312" height="102" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 490.5 224.4 Q 632.4 223.8, 773.9 223.1 Q 787.5 224.0, 788.6 237.8 Q 787.5 274.4, 788.7 312.0 Q 788.0 325.9, 773.5 325.7 Q 631.9 325.6, 489.3 325.9 Q 476.3 326.3, 475.7 311.8 Q 476.7 275.5, 475.2 238.7 Q 475.7 223.5, 490.7 223.3" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 490.1 223.7 Q 632.3 224.9, 773.8 224.3 Q 788.1 224.4, 787.8 238.3 Q 788.7 275.0, 787.4 311.8 Q 788.2 326.4, 774.2 326.7 Q 631.8 326.5, 490.3 325.4 Q 476.2 325.8, 476.0 311.8 Q 475.2 275.3, 476.6 238.3 Q 476.2 223.7, 489.4 224.4" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="632" y="266" text-anchor="middle" class="node-title">VPC 10.0.0.0/24 Multi-AZ</text>
+  <text x="632" y="292" text-anchor="middle" class="node-sub">us-east-1a &amp; us-east-1b (4 subnets /27)</text>
+  <rect x="476.2" y="349.2" width="312" height="104" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 489.5 349.3 Q 632.1 349.8, 773.3 349.9 Q 788.5 349.5, 787.7 364.6 Q 789.1 402.2, 787.7 440.4 Q 787.5 453.7, 774.0 453.7 Q 632.3 453.6, 489.3 453.3 Q 476.3 454.3, 475.2 440.2 Q 475.0 402.4, 475.2 363.2 Q 476.4 350.1, 489.3 350.8" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 490.6 349.5 Q 632.0 350.8, 773.7 350.5 Q 788.2 349.7, 787.7 363.7 Q 787.4 401.9, 788.4 440.0 Q 788.0 453.7, 773.6 454.5 Q 631.7 453.2, 490.4 454.2 Q 475.5 454.4, 475.6 439.9 Q 475.0 402.3, 476.3 363.6 Q 475.8 350.0, 490.6 350.2" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="632" y="392" text-anchor="middle" class="node-title-sm">Subnets Públicas + IGW</text>
+  <text x="632" y="418" text-anchor="middle" class="node-sub">2 NAT Gateways (1 por AZ, sem SPOF)</text>
+  <rect x="475.9" y="477.5" width="312" height="104" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 490.3 477.6 Q 632.6 478.5, 773.3 478.3 Q 788.2 478.3, 788.1 492.7 Q 786.7 529.4, 788.6 567.4 Q 788.6 582.2, 774.6 581.2 Q 631.6 581.0, 490.6 582.0 Q 476.5 581.6, 475.8 567.6 Q 475.9 529.8, 475.3 491.2 Q 476.7 477.3, 489.9 477.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 489.5 477.4 Q 631.7 477.6, 774.0 477.4 Q 787.7 478.2, 787.8 492.0 Q 787.4 529.9, 788.6 567.5 Q 787.5 582.0, 773.5 581.5 Q 632.1 582.9, 490.2 582.2 Q 475.9 582.2, 475.6 568.4 Q 476.0 530.1, 475.9 492.1 Q 475.5 477.6, 489.5 477.8" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="632" y="520" text-anchor="middle" class="node-title-sm">Subnets Privadas (/27)</text>
+  <text x="632" y="546" text-anchor="middle" class="node-sub">27 IPs úteis por subnet • Saída via NAT</text>
+  <rect x="872.7" y="167.8" width="352" height="444" rx="18" fill="#DCFCE7" fill-opacity="0.58" stroke="none"/>
+  <path d="M 890.2 167.0 Q 1048.1 168.4, 1206.5 168.3 Q 1224.0 168.5, 1225.1 186.7 Q 1223.4 390.3, 1223.2 593.2 Q 1224.2 611.6, 1205.2 612.0 Q 1047.8 611.3, 890.3 612.4 Q 871.3 612.8, 872.8 593.1 Q 872.6 389.6, 871.8 186.8 Q 872.1 168.6, 890.9 169.0" fill="none" stroke="#16A34A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 889.5 168.3 Q 1048.2 167.8, 1206.3 167.6 Q 1223.5 168.1, 1223.9 186.7 Q 1224.5 390.4, 1224.5 594.1 Q 1223.7 612.6, 1206.1 611.9 Q 1047.8 612.8, 889.5 612.8 Q 871.4 612.2, 871.4 594.7 Q 871.7 390.5, 871.9 185.3 Q 871.7 168.5, 890.0 167.6" fill="none" stroke="#16A34A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="889.4" y="152.2" width="180" height="32" rx="16" fill="#BBF7D0" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_890_152_180_32_987"><rect x="890" y="152" width="180" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_890_152_180_32_987)"><line x1="857.6" y1="188.0" x2="882.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="869.6" y1="188.0" x2="892.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="880.5" y1="188.0" x2="903.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="890.8" y1="188.0" x2="915.2" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="902.3" y1="188.0" x2="925.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="912.2" y1="188.0" x2="937.8" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="923.2" y1="188.0" x2="948.8" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="934.2" y1="188.0" x2="959.8" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="945.8" y1="188.0" x2="970.2" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="956.5" y1="188.0" x2="981.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="967.7" y1="188.0" x2="992.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="978.3" y1="188.0" x2="1003.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="990.3" y1="188.0" x2="1013.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1000.9" y1="188.0" x2="1025.1" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1012.3" y1="188.0" x2="1035.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1023.4" y1="188.0" x2="1046.6" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1033.5" y1="188.0" x2="1058.5" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1044.4" y1="188.0" x2="1069.6" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1055.7" y1="188.0" x2="1080.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1067.4" y1="188.0" x2="1090.6" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1077.3" y1="188.0" x2="1102.7" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1089.6" y1="188.0" x2="1112.4" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1100.7" y1="188.0" x2="1123.3" y2="148.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 905.5 151.8 Q 979.7 152.4, 1053.6 152.0 Q 1069.8 152.5, 1070.4 168.0 Q 1070.7 168.3, 1070.5 168.3 Q 1070.4 184.0, 1053.7 184.4 Q 980.4 184.5, 905.9 183.7 Q 890.1 184.2, 890.5 167.7 Q 889.0 168.2, 890.5 168.2 Q 889.5 151.5, 905.5 151.5" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 905.5 152.1 Q 980.0 151.6, 1054.0 151.5 Q 1069.8 152.3, 1070.5 167.8 Q 1070.8 167.9, 1070.5 168.2 Q 1069.7 183.8, 1054.1 183.5 Q 979.7 183.3, 906.2 184.4 Q 890.1 184.2, 889.5 168.5 Q 889.3 167.7, 889.6 168.2 Q 890.4 152.1, 905.8 151.7" fill="none" stroke="#16A34A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="980" y="173" text-anchor="middle" class="pill" fill="#166534">Stack 03 • server/</text>
+  <rect x="895.3" y="223.6" width="304" height="108" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 910.2 224.1 Q 1047.5 223.8, 1186.2 223.7 Q 1200.5 224.4, 1200.6 237.7 Q 1200.1 278.4, 1199.3 317.4 Q 1199.3 332.2, 1185.8 331.9 Q 1047.9 332.0, 910.7 331.6 Q 896.6 331.6, 896.6 317.4 Q 896.7 277.9, 896.9 237.5 Q 896.6 223.7, 909.3 223.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 910.4 224.6 Q 1048.2 224.1, 1185.8 224.0 Q 1199.6 223.5, 1200.1 237.5 Q 1200.1 278.4, 1199.5 318.5 Q 1200.4 332.5, 1186.2 332.2 Q 1048.4 332.4, 909.9 332.0 Q 895.9 332.2, 895.4 317.8 Q 896.4 278.1, 896.5 237.8 Q 895.8 224.2, 910.1 223.6" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1048" y="268" text-anchor="middle" class="node-title">EC2 Debian + ASG</text>
+  <text x="1048" y="294" text-anchor="middle" class="node-sub">Control Plane &amp; Workers (módulo ec2)</text>
+  <rect x="895.3" y="354.1" width="304" height="104" rx="14" fill="#F0FDF4" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_896_354_304_104_206"><rect x="896" y="354" width="304" height="104" rx="14"/></clipPath>
+  <g clip-path="url(#clip_896_354_304_104_206)"><line x1="791.3" y1="462.0" x2="870.7" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="803.4" y1="462.0" x2="880.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="813.5" y1="462.0" x2="892.5" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="825.0" y1="462.0" x2="903.0" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="836.4" y1="462.0" x2="913.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="846.4" y1="462.0" x2="925.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="857.3" y1="462.0" x2="936.7" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="868.2" y1="462.0" x2="947.8" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="880.8" y1="462.0" x2="957.2" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="891.9" y1="462.0" x2="968.1" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="902.5" y1="462.0" x2="979.5" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="912.6" y1="462.0" x2="991.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="923.6" y1="462.0" x2="1002.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="935.1" y1="462.0" x2="1012.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="946.0" y1="462.0" x2="1024.0" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="957.0" y1="462.0" x2="1035.0" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="967.3" y1="462.0" x2="1046.7" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="979.6" y1="462.0" x2="1056.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="990.6" y1="462.0" x2="1067.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1001.4" y1="462.0" x2="1078.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1011.6" y1="462.0" x2="1090.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1022.5" y1="462.0" x2="1101.5" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1034.3" y1="462.0" x2="1111.7" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1045.7" y1="462.0" x2="1122.3" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1055.1" y1="462.0" x2="1134.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1067.0" y1="462.0" x2="1145.0" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1077.9" y1="462.0" x2="1156.1" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1089.8" y1="462.0" x2="1166.2" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1099.1" y1="462.0" x2="1178.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1112.0" y1="462.0" x2="1188.0" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1122.1" y1="462.0" x2="1199.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1133.6" y1="462.0" x2="1210.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1144.6" y1="462.0" x2="1221.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1154.4" y1="462.0" x2="1233.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1165.8" y1="462.0" x2="1244.2" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1176.1" y1="462.0" x2="1255.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1188.5" y1="462.0" x2="1265.5" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1199.8" y1="462.0" x2="1276.2" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1210.1" y1="462.0" x2="1287.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1221.4" y1="462.0" x2="1298.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1231.6" y1="462.0" x2="1310.4" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1242.4" y1="462.0" x2="1321.6" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1253.1" y1="462.0" x2="1332.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1265.5" y1="462.0" x2="1342.5" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1276.0" y1="462.0" x2="1354.0" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1286.1" y1="462.0" x2="1365.9" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1297.3" y1="462.0" x2="1376.7" y2="350.0" stroke="#86EFAC" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 909.7 353.3 Q 1048.3 355.2, 1186.1 353.7 Q 1200.1 353.8, 1199.6 368.1 Q 1198.9 406.1, 1200.6 443.3 Q 1200.6 458.4, 1185.4 457.2 Q 1048.4 457.5, 909.9 458.6 Q 896.1 457.5, 895.2 444.7 Q 895.5 406.0, 895.4 368.6 Q 895.4 353.4, 910.5 354.0" fill="none" stroke="#15803D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 909.6 353.4 Q 1048.3 355.0, 1185.6 353.7 Q 1199.5 353.6, 1200.4 367.9 Q 1200.8 405.6, 1200.5 443.7 Q 1199.9 458.3, 1185.9 458.3 Q 1047.8 458.5, 910.2 458.0 Q 896.2 457.5, 895.4 444.1 Q 896.4 405.7, 896.1 367.7 Q 896.2 354.4, 909.5 353.9" fill="none" stroke="#15803D" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1048" y="396" text-anchor="middle" class="node-title-sm">AWS SSM Session Manager</text>
+  <text x="1048" y="422" text-anchor="middle" class="node-sub">Acesso Zero-Trust HTTPS 443 (sem SSH 22)</text>
+  <rect x="896.7" y="479.8" width="304" height="102" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 909.9 480.4 Q 1047.5 478.8, 1186.5 479.5 Q 1200.2 480.2, 1200.8 493.6 Q 1198.8 531.6, 1200.4 568.5 Q 1200.4 581.6, 1186.7 582.3 Q 1048.6 582.8, 910.7 581.6 Q 895.9 581.8, 896.6 568.6 Q 897.0 531.0, 895.3 493.6 Q 896.4 479.8, 909.4 480.7" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 909.6 480.5 Q 1047.9 479.4, 1185.7 480.1 Q 1200.4 480.1, 1199.7 494.5 Q 1199.3 530.8, 1200.0 568.1 Q 1200.1 582.4, 1186.4 581.6 Q 1047.7 581.5, 909.7 581.4 Q 896.4 581.9, 896.0 568.2 Q 895.1 530.9, 895.5 494.1 Q 895.5 480.1, 910.0 479.6" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1048" y="522" text-anchor="middle" class="node-title-sm">SSM Patch Baseline</text>
+  <text x="1048" y="548" text-anchor="middle" class="node-sub">Segurança Debian + logs S3 (PutObject)</text>
+  <rect x="55.8" y="664.4" width="1168" height="92" rx="18" fill="#FEF9C3" fill-opacity="0.58" stroke="none"/>
+  <path d="M 74.7 664.2 Q 640.3 664.1, 1206.7 663.6 Q 1224.3 663.2, 1223.6 681.2 Q 1223.6 710.7, 1223.1 738.5 Q 1223.8 756.0, 1206.3 756.9 Q 639.6 755.9, 73.4 756.1 Q 55.8 756.5, 55.4 738.5 Q 55.3 710.0, 56.7 682.1 Q 56.7 664.0, 73.4 664.8" fill="none" stroke="#CA8A04" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.3 664.2 Q 640.3 663.9, 1205.9 663.8 Q 1224.5 664.0, 1224.4 681.5 Q 1223.4 710.0, 1223.7 738.4 Q 1224.2 755.7, 1205.8 756.6 Q 639.7 757.2, 73.6 755.2 Q 56.5 755.7, 56.8 738.0 Q 55.9 709.9, 55.9 681.5 Q 56.4 664.2, 74.2 664.5" fill="none" stroke="#CA8A04" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="73.5" y="650.7" width="232" height="30" rx="15" fill="#FDE68A" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_650_232_30_571"><rect x="74" y="650" width="232" height="30" rx="15"/></clipPath>
+  <g clip-path="url(#clip_74_650_232_30_571)"><line x1="44.3" y1="684.0" x2="66.2" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="55.9" y1="684.0" x2="76.6" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="66.0" y1="684.0" x2="88.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="77.4" y1="684.0" x2="99.1" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="88.2" y1="684.0" x2="110.3" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="98.9" y1="684.0" x2="121.6" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="110.2" y1="684.0" x2="132.3" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="121.0" y1="684.0" x2="143.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="131.4" y1="684.0" x2="155.1" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="143.0" y1="684.0" x2="165.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="154.0" y1="684.0" x2="176.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="164.4" y1="684.0" x2="188.1" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="176.6" y1="684.0" x2="197.9" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="186.3" y1="684.0" x2="210.2" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="197.7" y1="684.0" x2="220.8" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="208.0" y1="684.0" x2="232.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="219.9" y1="684.0" x2="242.6" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="230.9" y1="684.0" x2="253.6" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="241.1" y1="684.0" x2="265.4" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="252.6" y1="684.0" x2="275.9" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="265.0" y1="684.0" x2="285.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="275.8" y1="684.0" x2="296.7" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="286.0" y1="684.0" x2="308.5" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="296.8" y1="684.0" x2="319.7" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="308.3" y1="684.0" x2="330.2" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="318.2" y1="684.0" x2="342.3" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="330.1" y1="684.0" x2="352.4" y2="646.0" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 89.5 650.1 Q 190.0 649.3, 291.1 650.6 Q 306.5 650.5, 305.8 665.1 Q 305.8 665.4, 305.7 664.7 Q 305.5 680.0, 290.9 680.0 Q 189.9 679.9, 89.2 679.5 Q 73.8 680.1, 73.9 664.9 Q 74.3 664.6, 74.1 664.4 Q 73.8 649.9, 89.1 650.3" fill="none" stroke="#CA8A04" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 89.3 650.2 Q 189.7 650.3, 290.5 649.7 Q 306.4 649.7, 305.7 665.0 Q 306.3 665.0, 305.8 665.2 Q 306.1 679.7, 291.0 680.4 Q 190.1 680.3, 89.2 679.6 Q 74.2 679.8, 73.8 664.7 Q 73.9 665.2, 73.8 665.2 Q 73.6 649.9, 88.6 650.0" fill="none" stroke="#CA8A04" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="190" y="670" text-anchor="middle" class="pill" fill="#854D0E">Boas Práticas Aplicadas</text>
+  <text x="640" y="722" text-anchor="middle" class="node-sub">Sem Bastion Host   ·   Sem porta 22 aberta   ·   ASG min_healthy 100%   ·   Patching com janela de carência</text>
+  <path d="M 392.2 376.5 C 410.9 376.8, 429.8 375.4, 446.2 376.5" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 391.9 376.0 C 410.9 376.3, 429.8 376.0, 445.9 376.1" fill="none" stroke="#475569" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 446.4 375.9 C 442.1 378.0, 437.9 380.6, 434.8 382.0" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 446.2 376.1 C 442.2 373.8, 437.8 371.9, 434.8 370.0" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 811.7 376.6 C 830.9 376.7, 849.8 376.2, 866.1 375.9" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 811.6 375.7 C 830.9 376.1, 849.8 376.2, 865.9 376.3" fill="none" stroke="#475569" stroke-width="1.72" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 865.8 375.8 C 862.3 378.6, 858.3 379.6, 854.8 382.3" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 865.7 375.8 C 861.9 373.3, 858.3 371.7, 854.4 369.7" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
 </svg>

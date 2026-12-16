@@ -20,49 +20,6 @@ import { cn } from '../utils/cn';
 
 type ProjectFilter = 'all' | Project['category'];
 
-/** Clean editorial light-mode visual schematic for the unified CAP / ACID & BASE lab */
-function CapAcidBasePreview() {
-  return (
-    <div className="w-full h-full flex flex-col justify-between p-5 sm:p-6 bg-editorial-surface">
-      <div className="flex items-center justify-between text-[11px] font-mono text-editorial-olive/80">
-        <span>DISTRIBUTED SYSTEMS LAB</span>
-        <span>CP/ACID ⇄ AP/BASE</span>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2.5 sm:gap-3 my-auto py-4">
-        <div className="rounded-lg border border-editorial-olive/25 bg-editorial-canvas/70 p-3 text-center space-y-1">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-olive">
-            CP • ACID
-          </div>
-          <div className="text-xs sm:text-sm font-bold text-editorial-ink">PostgreSQL</div>
-          <div className="text-[10px] font-mono text-editorial-muted">Lock + Ledger</div>
-        </div>
-
-        <div className="rounded-lg border border-editorial-olive/35 bg-editorial-accent/70 p-3 text-center space-y-1 flex flex-col justify-center">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#474306]">
-            Chaos Faults
-          </div>
-          <div className="text-xs sm:text-sm font-bold text-[#03045E]">Toxiproxy</div>
-          <div className="text-[10px] font-mono text-[#474306]">Latency &amp; Split</div>
-        </div>
-
-        <div className="rounded-lg border border-editorial-olive/25 bg-editorial-canvas/70 p-3 text-center space-y-1">
-          <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-editorial-olive">
-            AP • BASE
-          </div>
-          <div className="text-xs sm:text-sm font-bold text-editorial-ink">Redis Cache</div>
-          <div className="text-[10px] font-mono text-editorial-muted">&lt; 15ms • Drift Δ</div>
-        </div>
-      </div>
-
-      <div className="flex items-center justify-between text-[11px] font-mono text-editorial-muted border-t border-editorial-olive/15 pt-2.5">
-        <span>Java 25 • Virtual Threads</span>
-        <span className="font-semibold text-editorial-olive">30/30 JUnit • Zero Deadlock</span>
-      </div>
-    </div>
-  );
-}
-
 export default function Projects() {
   const { lang } = useLanguage();
   const t = UI_STRINGS[lang].projects;
@@ -146,22 +103,20 @@ export default function Projects() {
                 )}
               >
                 <div className="space-y-4">
-                  {/* Editorial Diagram / Visual Frame (Warm Ivory Border, Real Architecture SVGs) */}
-                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-editorial-olive/20 bg-editorial-surface transition group-hover:border-editorial-olive/45">
-                    {project.caseStudy.diagramUrl ? (
-                      <div className="w-full h-full p-3 sm:p-4 bg-[#111827] flex items-center justify-center relative">
+                  {/* Editorial Diagram / Visual Frame (Warm Paper Excalidraw Canvas) */}
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-editorial-olive/20 bg-[#FDFCF8] transition group-hover:border-editorial-olive/45">
+                    {project.caseStudy.diagramUrl && (
+                      <div className="w-full h-full p-2 sm:p-2.5 bg-[#FDFCF8] flex items-center justify-center relative">
                         <img
                           src={project.caseStudy.diagramUrl}
                           alt={project.caseStudy.diagramAlt ?? project.title}
                           loading="lazy"
-                          className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.02]"
+                          className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.015]"
                         />
-                        <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/65 text-[#FBF8CC] font-mono text-[10px] tracking-wide border border-white/15">
+                        <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#FDFCF8]/95 text-[#474306] font-mono text-[10px] font-semibold tracking-wide border border-[#474306]/25 shadow-sm">
                           {project.status}
                         </span>
                       </div>
-                    ) : (
-                      <CapAcidBasePreview />
                     )}
                   </div>
 
@@ -308,7 +263,7 @@ export default function Projects() {
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
-                <div className="rounded-xl border border-editorial-olive/20 bg-[#111827] p-3 overflow-hidden">
+                <div className="rounded-xl border border-editorial-olive/20 bg-[#FDFCF8] p-2.5 overflow-hidden">
                   <img
                     src={selectedProject.caseStudy.diagramUrl}
                     alt={selectedProject.caseStudy.diagramAlt ?? selectedProject.title}

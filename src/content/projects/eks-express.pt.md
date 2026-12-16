@@ -11,7 +11,7 @@ repoUrl: https://github.com/guilermiii/eks-express
 repoLabel: Repositório eks-express
 secondaryRepoUrl: https://github.com/guilermiii/estudo-ai
 secondaryRepoLabel: Repositório estudo-ai
-diagramUrl: https://raw.githubusercontent.com/guilermiii/eks-express/main/docs/img/architecture.svg
+diagramUrl: /images/projects/eks-express-architecture.svg
 diagramAlt: Diagrama de arquitetura do EKS Express com VPC Multi-AZ, Amazon EKS, Karpenter, WAFv2 e AMP/AMG
 tags: AWS, Amazon EKS, Terraform Modular, Karpenter v1, AWS WAFv2, Floci, Antigravity CLI
 ---

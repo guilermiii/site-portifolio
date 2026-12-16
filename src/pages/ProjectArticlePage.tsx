@@ -223,9 +223,9 @@ export default function ProjectArticlePage() {
 
         {/* Top Architecture Diagram (Clickable with Zoom) */}
         {article.diagramUrl && (
-          <figure className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-4 space-y-2.5 shadow-lg">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 px-1">
-              <span>{lang === 'en' ? 'Architecture Diagram' : 'Diagrama de Arquitetura'}</span>
+          <figure className="rounded-2xl border border-editorial-olive/25 bg-[#FDFCF8] p-3 sm:p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#474306] px-1">
+              <span className="font-semibold">{lang === 'en' ? 'Architecture Diagram' : 'Diagrama de Arquitetura'}</span>
               <div className="flex items-center space-x-3">
                 <button
                   type="button"
@@ -238,7 +238,7 @@ export default function ProjectArticlePage() {
                       },
                     ])
                   }
-                  className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition"
+                  className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-[#F5EE84]/75 hover:bg-[#F5EE84] text-[#474306] border border-[#474306]/30 font-semibold transition"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Expand & Zoom' : 'Expandir & Zoom'}</span>
@@ -247,7 +247,7 @@ export default function ProjectArticlePage() {
                   href={article.diagramUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center space-x-1 text-slate-400 hover:text-white transition"
+                  className="inline-flex items-center space-x-1 text-[#03045E] hover:underline transition"
                 >
                   <span>{lang === 'en' ? 'New tab' : 'Nova aba'}</span>
                   <ExternalLink className="w-3 h-3" />
@@ -271,7 +271,7 @@ export default function ProjectArticlePage() {
               <img
                 src={article.diagramUrl}
                 alt={article.diagramAlt ?? article.title}
-                className="w-full h-auto rounded-xl bg-slate-950 group-hover:opacity-95 transition"
+                className="w-full h-auto rounded-xl bg-[#FDFCF8] group-hover:opacity-95 transition"
               />
             </button>
           </figure>
@@ -296,9 +296,9 @@ export default function ProjectArticlePage() {
                 if (!src) return null;
                 const label = alt || article.title;
                 return (
-                  <span className="not-prose block my-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-3 sm:p-4 shadow-lg">
-                    <span className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400 mb-2.5 px-1">
-                      <span className="truncate">{label}</span>
+                  <span className="not-prose block my-6 rounded-2xl border border-editorial-olive/25 bg-[#FDFCF8] p-3 sm:p-4">
+                    <span className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#474306] mb-2.5 px-1">
+                      <span className="truncate font-medium">{label}</span>
                       <button
                         type="button"
                         onClick={() =>
@@ -310,7 +310,7 @@ export default function ProjectArticlePage() {
                             },
                           ])
                         }
-                        className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition shrink-0"
+                        className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-[#F5EE84]/75 hover:bg-[#F5EE84] text-[#474306] border border-[#474306]/30 font-semibold transition shrink-0"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
                         <span>{lang === 'en' ? 'Expand & Zoom' : 'Expandir & Zoom'}</span>
@@ -330,7 +330,7 @@ export default function ProjectArticlePage() {
                       aria-label={`${lang === 'en' ? 'Expand image' : 'Expandir imagem'}: ${label}`}
                       className="block w-full overflow-hidden rounded-xl cursor-zoom-in"
                     >
-                      <img src={src} alt={label} loading="lazy" className="w-full h-auto rounded-xl bg-slate-950" />
+                      <img src={src} alt={label} loading="lazy" className="w-full h-auto rounded-xl bg-[#FDFCF8]" />
                     </button>
                   </span>
                 );
