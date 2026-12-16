@@ -9,7 +9,7 @@ readingTime: 5 min
 date: 2026-12
 repoUrl: https://github.com/guilermiii/iac-oci
 repoLabel: Repositório iac-oci
-diagramUrl: https://raw.githubusercontent.com/guilermiii/iac-oci/main/assets/architecture-dark-2026.svg
+diagramUrl: /images/projects/iac-oci-architecture.svg
 diagramAlt: Arquitetura OCI Always Free 2026 com OKE Basic Cluster ARM64, x86-vpn com WireGuard e NFSv4 e GitOps OIDC
 tags: Oracle Cloud OCI, OKE ARM64, Terraform, OIDC Keyless, WireGuard VPN, Ingress-Nginx, NFSv4
 ---

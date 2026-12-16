@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Layers,
   Github,
   ExternalLink,
-  Activity,
-  Server,
+  ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Cpu,
   Target,
+  Activity,
   FileText,
 } from 'lucide-react';
 import type { Project } from '../data/portfolioData';
@@ -17,7 +16,6 @@ import { FEATURED_ARTICLE_SLUGS } from '../data/articles';
 import { useLanguage } from '../context/LanguageContext';
 import { getPortfolioData, UI_STRINGS } from '../data/i18n';
 import { Modal } from './ui/Modal';
-import { SectionHeader } from './ui/SectionHeader';
 import { cn } from '../utils/cn';
 
 type ProjectFilter = 'all' | Project['category'];
@@ -43,18 +41,23 @@ export default function Projects() {
   const selectedProject = selectedProjectId ? data.projects.find((p) => p.id === selectedProjectId) ?? null : null;
 
   return (
-    <section id="projects" className="py-16 border-t border-slate-200 dark:border-slate-800/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge={t.badge}
-          title={t.title}
-          description={t.description}
-          icon={<Layers className="w-3.5 h-3.5" />}
-          action={
+    <section id="projects" className="py-14 sm:py-20">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
+        {/* Giant Editorial Display Header + Subtle Filter Tabs */}
+        <div className="space-y-6">
+          <h2 className="text-5xl sm:text-7xl lg:text-[84px] font-extrabold tracking-tight text-editorial-display dark:text-editorial-accent/90 leading-none select-none">
+            {t.title}
+          </h2>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <p className="text-base sm:text-xl text-editorial-ink leading-relaxed max-w-3xl">
+              {t.description}
+            </p>
+
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/70 dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl"
+              className="flex flex-wrap items-center gap-1.5"
             >
               {filters.map((filter) => {
                 const isActive = activeFilter === filter.id;
@@ -71,10 +74,10 @@ export default function Projects() {
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(filter.id)}
                     className={cn(
-                      'min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-mono transition',
+                      'min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-mono transition border',
                       isActive
-                        ? 'bg-emerald-500 text-slate-950 font-bold shadow-sm'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-editorial-accent text-[#474306] border-editorial-olive/60 font-bold'
+                        : 'bg-editorial-surface/60 text-editorial-muted border-editorial-olive/20 hover:border-editorial-olive/50 hover:text-editorial-ink'
                     )}
                   >
                     {filter.label} ({count})
@@ -82,112 +85,144 @@ export default function Projects() {
                 );
               })}
             </div>
-          }
-        />
+          </div>
+        </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* 2-Column Editorial Case Study Grid (No Heavy Blue Boxes!) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
           {filteredProjects.map((project: Project) => {
-            const visibleStack = project.architecture.slice(0, 4);
-            const remainingCount = project.architecture.length - visibleStack.length;
             const hasFullArticle = FEATURED_ARTICLE_SLUGS.has(project.id);
+            const isMergedWide = filteredProjects.length % 2 === 1 && project.id === filteredProjects[filteredProjects.length - 1].id;
 
             return (
               <article
                 key={project.id}
-                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all p-6 flex flex-col justify-between group shadow-sm hover:shadow-md"
+                className={cn(
+                  'group flex flex-col justify-between space-y-4',
+                  isMergedWide && 'md:col-span-2 md:max-w-2xl'
+                )}
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-sky-700 dark:text-sky-400 font-semibold">
-                      {project.categoryLabel}
-                    </span>
-                    <span
-                      className={cn(
-                        'text-[10px] font-mono px-2 py-0.5 rounded-full border shrink-0',
-                        project.status === 'Production' || project.status === 'Complete'
-                          ? 'bg-emerald-500/10 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
-                          : project.status === 'In Progress'
-                            ? 'bg-sky-500/10 dark:bg-sky-950/60 text-sky-700 dark:text-sky-400 border-sky-500/30'
-                            : 'bg-amber-500/10 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border-amber-500/30'
-                      )}
-                    >
-                      {project.status}
-                    </span>
+                <div className="space-y-4">
+                  {/* Editorial Diagram / Visual Frame (Warm Paper Excalidraw Canvas) */}
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden border border-editorial-olive/20 bg-[#FDFCF8] transition group-hover:border-editorial-olive/45">
+                    {project.caseStudy.diagramUrl && (
+                      <div className="w-full h-full p-2 sm:p-2.5 bg-[#FDFCF8] flex items-center justify-center relative">
+                        <img
+                          src={project.caseStudy.diagramUrl}
+                          alt={project.caseStudy.diagramAlt ?? project.title}
+                          loading="lazy"
+                          className="w-full h-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-[1.015]"
+                        />
+                        <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#FDFCF8]/95 text-[#474306] font-mono text-[10px] font-semibold tracking-wide border border-[#474306]/25 shadow-sm">
+                          {project.status}
+                        </span>
+                      </div>
+                    )}
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition leading-snug">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {project.metrics && (
-                    <div className="mt-3.5 p-2.5 rounded-xl bg-slate-50 dark:bg-black/40 border border-slate-200 dark:border-slate-800/80 text-[11px] font-mono text-emerald-700 dark:text-emerald-300 flex items-center space-x-2">
-                      <Activity className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                      <span className="truncate">{project.metrics}</span>
-                    </div>
-                  )}
-
-                  <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80">
-                    <div className="flex flex-wrap gap-1.5">
-                      {visibleStack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/60"
+                  {/* Article Available Pill + Italic Meta (Matching Guilherme's Figma Layout) */}
+                  <div className="space-y-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {hasFullArticle && (
+                        <Link
+                          to={`/projetos/${project.id}`}
+                          className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-editorial-accent/80 hover:bg-editorial-accent border border-editorial-olive/45 text-[#474306] font-mono text-[11px] font-bold uppercase tracking-wider transition"
                         >
-                          {tech}
+                          <FileText className="w-3 h-3" />
+                          <span>{t.articleAvailable}</span>
+                        </Link>
+                      )}
+                      <span className="text-xs sm:text-sm italic text-editorial-olive">
+                        {project.categoryLabel} • {project.status}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-bold text-editorial-ink leading-snug">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm sm:text-[15px] text-editorial-muted leading-relaxed">
+                      {project.description}
+                    </p>
+
+                    {project.metrics && (
+                      <p className="font-mono text-xs text-editorial-olive font-medium pt-0.5">
+                        {project.metrics}
+                      </p>
+                    )}
+
+                    {/* Subtle Editorial Stack Tags */}
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {project.tags.slice(0, 5).map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-2.5 py-0.5 rounded-full text-[11px] font-mono text-editorial-ink bg-editorial-surface border border-editorial-olive/20"
+                        >
+                          {tag}
                         </span>
                       ))}
-                      {remainingCount > 0 && (
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
-                          +{remainingCount}
-                        </span>
-                      )}
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800/80 space-y-3">
-                  <div className="flex items-center space-x-1.5 text-[11px] text-slate-500 dark:text-slate-400 font-mono">
-                    <Server className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <span className="truncate">{project.footerLabel}</span>
-                  </div>
+                {/* Action Row */}
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  {hasFullArticle ? (
+                    <Link
+                      to={`/projetos/${project.id}`}
+                      className="editorial-btn editorial-btn-primary min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold space-x-1.5"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>{t.readArticle}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProjectId(project.id)}
+                      className="editorial-btn editorial-btn-primary min-h-[42px] px-4 py-2 text-xs sm:text-sm font-semibold space-x-1.5"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>{t.viewCaseStudy}</span>
+                    </button>
+                  )}
 
-                  <div className="flex items-center gap-2">
-                    {hasFullArticle ? (
-                      <Link
-                        to={`/projetos/${project.id}`}
-                        className="flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>{lang === 'en' ? 'Read Deep-Dive' : 'Ler Artigo Completo'}</span>
-                      </Link>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProjectId(project.id)}
-                        className="flex-1 min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-500 text-white dark:text-slate-100 hover:text-white dark:hover:text-slate-950 transition"
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>{t.viewCaseStudy}</span>
-                      </button>
-                    )}
+                  {hasFullArticle && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedProjectId(project.id)}
+                      className="min-h-[42px] inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md border border-editorial-olive/25 bg-editorial-surface hover:border-editorial-olive/55 text-xs font-medium text-editorial-ink transition"
+                    >
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>{t.viewCaseStudy}</span>
+                    </button>
+                  )}
 
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`GitHub: ${project.githubLabel ?? project.title}`}
+                    className="min-h-[42px] inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md border border-editorial-olive/25 bg-editorial-surface hover:border-editorial-ink/50 text-xs font-mono font-medium text-editorial-ink transition"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>{project.githubLabel ?? 'GitHub'}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+
+                  {project.secondaryGithubUrl && project.secondaryGithubLabel && (
                     <a
-                      href={project.githubUrl}
+                      href={project.secondaryGithubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`GitHub repository: ${project.title}`}
-                      className="min-h-[42px] inline-flex items-center justify-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-mono font-semibold bg-emerald-500/10 hover:bg-emerald-500 text-emerald-700 dark:text-emerald-400 hover:text-slate-950 border border-emerald-500/30 transition"
+                      aria-label={`GitHub: ${project.secondaryGithubLabel}`}
+                      className="min-h-[42px] inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-md border border-editorial-olive/25 bg-editorial-surface hover:border-editorial-ink/50 text-xs font-mono font-medium text-editorial-ink transition"
                     >
                       <Github className="w-3.5 h-3.5" />
-                      <span>GitHub</span>
+                      <span>{project.secondaryGithubLabel}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
-                  </div>
+                  )}
                 </div>
               </article>
             );
@@ -204,33 +239,31 @@ export default function Projects() {
       >
         {selectedProject && (
           <>
-            <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-4 space-y-1.5">
-              <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+            <div className="rounded-xl border border-editorial-olive/20 bg-editorial-canvas/60 p-4 space-y-1.5">
+              <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-editorial-olive">
                 <Target className="w-4 h-4" />
                 <span>{t.modalProblem}</span>
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {selectedProject.caseStudy.problem}
-              </p>
+              <p className="text-sm text-editorial-ink leading-relaxed">{selectedProject.caseStudy.problem}</p>
             </div>
 
             {selectedProject.caseStudy.diagramUrl && (
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-editorial-olive">
                     {t.modalDiagram}
                   </h4>
                   <a
                     href={selectedProject.caseStudy.diagramUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center space-x-1 text-xs font-mono text-emerald-600 dark:text-emerald-400 hover:underline"
+                    className="inline-flex items-center space-x-1 text-xs font-mono text-editorial-ink hover:underline"
                   >
                     <span>{t.modalOpenFull}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 </div>
-                <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-950 p-3 overflow-hidden">
+                <div className="rounded-xl border border-editorial-olive/20 bg-[#FDFCF8] p-2.5 overflow-hidden">
                   <img
                     src={selectedProject.caseStudy.diagramUrl}
                     alt={selectedProject.caseStudy.diagramAlt ?? selectedProject.title}
@@ -242,14 +275,14 @@ export default function Projects() {
             )}
 
             <div className="space-y-2.5">
-              <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
+              <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-editorial-olive">
                 <Cpu className="w-4 h-4" />
                 <span>{t.modalDecisions}</span>
               </div>
               <ul className="space-y-2">
                 {selectedProject.caseStudy.decisions.map((decision, idx) => (
-                  <li key={idx} className="flex items-start space-x-2.5 text-sm text-slate-700 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start space-x-2.5 text-sm text-editorial-ink">
+                    <CheckCircle2 className="w-4 h-4 text-editorial-olive shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{decision}</span>
                   </li>
                 ))}
@@ -257,27 +290,27 @@ export default function Projects() {
             </div>
 
             <div className="space-y-2.5">
-              <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <div className="flex items-center space-x-2 text-xs font-mono font-bold uppercase tracking-wider text-editorial-emerald dark:text-editorial-accent">
                 <Activity className="w-4 h-4" />
                 <span>{t.modalResults}</span>
               </div>
               <ul className="space-y-2">
                 {selectedProject.caseStudy.results.map((result, idx) => (
-                  <li key={idx} className="flex items-start space-x-2.5 text-sm text-slate-700 dark:text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start space-x-2.5 text-sm text-editorial-ink">
+                    <CheckCircle2 className="w-4 h-4 text-editorial-emerald dark:text-editorial-accent shrink-0 mt-0.5" />
                     <span className="leading-relaxed">{result}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-              <div className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">{t.modalStack}</div>
+            <div className="pt-3 border-t border-editorial-olive/15 space-y-2">
+              <div className="text-xs font-mono font-semibold text-editorial-muted">{t.modalStack}</div>
               <div className="flex flex-wrap gap-1.5">
                 {selectedProject.architecture.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700"
+                    className="text-xs font-mono px-2.5 py-1 rounded-full bg-editorial-canvas/80 text-editorial-ink border border-editorial-olive/20"
                   >
                     {tech}
                   </span>
@@ -285,20 +318,32 @@ export default function Projects() {
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                {selectedProject.footerLabel}
-              </span>
-              <a
-                href={selectedProject.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="min-h-[44px] inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shadow-sm"
-              >
-                <Github className="w-4 h-4" />
-                <span>{t.modalGithub}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+            <div className="pt-3 border-t border-editorial-olive/15 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-mono text-editorial-muted">{selectedProject.footerLabel}</span>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={selectedProject.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="editorial-btn editorial-btn-primary min-h-[44px] px-5 py-2 text-xs sm:text-sm font-semibold space-x-2"
+                >
+                  <Github className="w-4 h-4" />
+                  <span>{selectedProject.githubLabel ?? t.modalGithub}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                {selectedProject.secondaryGithubUrl && selectedProject.secondaryGithubLabel && (
+                  <a
+                    href={selectedProject.secondaryGithubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-btn editorial-btn-secondary min-h-[44px] px-5 py-2 text-xs sm:text-sm font-semibold space-x-2"
+                  >
+                    <Github className="w-4 h-4" />
+                    <span>{selectedProject.secondaryGithubLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
           </>
         )}

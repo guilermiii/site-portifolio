@@ -33,7 +33,7 @@ export function Modal({ open, onClose, title, subtitle, children, className }: M
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#03045E]/65 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -41,19 +41,19 @@ export function Modal({ open, onClose, title, subtitle, children, className }: M
     >
       <div
         className={cn(
-          'relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden',
+          'relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl border border-editorial-olive/30 bg-editorial-surface shadow-2xl overflow-hidden',
           className
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60">
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-editorial-olive/15 bg-editorial-canvas/60">
           <div className="min-w-0">
             {subtitle && (
-              <p className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-editorial-olive font-semibold">
                 {subtitle}
               </p>
             )}
-            <h3 id="modal-title" className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">
+            <h3 id="modal-title" className="text-lg sm:text-xl font-bold text-editorial-ink mt-0.5">
               {title}
             </h3>
           </div>
@@ -61,7 +61,7 @@ export function Modal({ open, onClose, title, subtitle, children, className }: M
             type="button"
             onClick={onClose}
             aria-label="Fechar janela"
-            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl border border-editorial-olive/25 bg-editorial-surface text-editorial-ink hover:border-editorial-olive transition shrink-0"
           >
             <X className="w-5 h-5" />
           </button>

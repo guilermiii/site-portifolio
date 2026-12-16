@@ -1,13 +1,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Hero from '../components/Hero';
-import Projects from '../components/Projects';
 import Experience from '../components/Experience';
+import Projects from '../components/Projects';
 import Skills from '../components/Skills';
 import Certifications from '../components/Certifications';
-import PipelineViewer from '../components/PipelineViewer';
-import InteractiveTerminal from '../components/InteractiveTerminal';
-import ContactSection from '../components/ContactSection';
 
 export default function HomePage() {
   const { hash } = useLocation();
@@ -24,13 +21,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Projects />
       <Experience />
+      <Projects />
       <Skills />
       <Certifications />
-      <PipelineViewer />
-      <InteractiveTerminal />
-      <ContactSection />
     </>
   );
 }

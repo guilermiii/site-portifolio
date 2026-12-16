@@ -63,6 +63,27 @@ describe('ProjectArticlePage', () => {
     expect(screen.getByText('125%')).toBeInTheDocument();
   });
 
+  it('renders the CAP, ACID & BASE study article with both GitHub repositories and editorial code blocks', () => {
+    render(
+      <MemoryRouter initialEntries={['/projetos/cap-acid-base-lab']}>
+        <Routes>
+          <Route path="/projetos/:slug" element={<ProjectArticlePage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('heading', { level: 1, name: /Estudo Teorema CAP, ACID & BASE/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /FlashSale Chaos \(CAP\)/i })).toHaveAttribute(
+      'href',
+      'https://github.com/guilermiii/lab-CAP-flash-sale-chaos'
+    );
+    expect(screen.getByRole('link', { name: /Mini Ledger \(ACID\)/i })).toHaveAttribute(
+      'href',
+      'https://github.com/guilermiii/ACID-lab-mini-ledger'
+    );
+    expect(screen.getAllByRole('button', { name: /Copiar trecho de código/i }).length).toBeGreaterThanOrEqual(2);
+  });
+
   it('renders a friendly not-found state for unknown slugs', () => {
     render(
       <MemoryRouter initialEntries={['/projetos/slug-inexistente']}>

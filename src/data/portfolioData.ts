@@ -17,6 +17,9 @@ export interface Project {
   architecture: string[];
   tags: string[];
   githubUrl: string;
+  githubLabel?: string;
+  secondaryGithubUrl?: string;
+  secondaryGithubLabel?: string;
   status: 'Production' | 'Active Lab' | 'Complete' | 'In Progress';
   caseStudy: ProjectCaseStudy;
 }
@@ -136,6 +139,11 @@ export const PORTFOLIO_DATA = {
     avatar: '/images/guilherme-profile.webp',
     avatarFallback: '/images/guilherme-profile.jpg',
     title: 'DevOps Engineer & SRE | Infraestrutura Crítica & On-Premise',
+    heroGreeting: 'Olá, eu sou Guilherme,',
+    heroTitle: 'Pedreiro de .yaml',
+    heroSubtitle: 'Cloud, DevOps & SRE, onpremise',
+    heroDescription:
+      'Foco em IA, Cloud, SRE e Devops com sólida experiência profissional em ambientes de missão crítica na Área da Saúde',
     headline: 'Confiabilidade, Automação IaC e Arquiteturas Híbridas & Cloud Native',
     location: 'Campo Belo – MG (Disponível para atuação presencial ou remota • Mudança e início imediato)',
     status: 'Operational',
@@ -147,7 +155,7 @@ export const PORTFOLIO_DATA = {
     credlyOracle: CREDLY_ORACLE_URL,
     credlyTotalBadges: 13,
     resumePdf: '/docs/curriculo-guilherme.pdf',
-    bio: 'Estudante de Sistemas de Informação (indo para o último período) com experiência prática em infraestrutura on-premise, redes, virtualização e suporte a operações 24/7 na área da saúde e telecomunicações. Em constante evolução em Cloud, DevOps e SRE, aplico no dia a dia e em projetos práticos tecnologias como Linux, Docker, Kubernetes, Terraform e observabilidade.',
+    bio: 'Oi, sou mineiro, estudante de Sistemas de Informação com formação prevista para 06/2027 e técnico em Informática pelo CEFET-MG (01/2023 – 12/2024). Tenho experiência prática em infraestrutura on-premise, atuando na sustentação, escalabilidade e disponibilidade de ambientes de missão crítica na área da saúde. Atualmente, busco uma oportunidade para trabalhar com o ecossistema Cloud Native e/ou Inteligência Artificial.',
   },
 
   homelab: {
@@ -159,7 +167,7 @@ export const PORTFOLIO_DATA = {
     ramDetails: 'Quad-Channel Registered',
     hypervisor: 'Proxmox VE 8.x',
     hypervisorDetails: 'Kernel 6.8 PVE • KVM & LXC',
-    network: 'MikroTik RouterOS Virtualizado + UniFi APs',
+    network: '',
     focusTitle: 'Stress & Resiliência',
     focusDetails: 'Chaos Engineering & Kubeadm',
     workloads: [
@@ -169,6 +177,12 @@ export const PORTFOLIO_DATA = {
       'Windows Server & GLPI',
       'Docker & Retro-Games-Server',
       'Laboratório de Chaos Engineering & Resiliência',
+      'Ansible',
+      'Floci',
+      'ArgoCD',
+      'Jenkins',
+      'Prometheus',
+      'Linux',
     ],
     purpose:
       'Hobby e laboratório avançado de engenharia de confiabilidade, testes práticos sob estresse e validação de arquiteturas antes de deploy em nuvem.',
@@ -176,28 +190,28 @@ export const PORTFOLIO_DATA = {
 
   telemetry: [
     {
-      id: 'promotions',
-      value: '2 Promoções',
-      label: 'Por mérito na Unimed',
-      sub: 'Evolução consecutiva em 1 ano e 7 meses',
+      id: 'cefet',
+      value: 'CEFET-MG',
+      label: 'Técnico em Informática',
+      sub: '01/2023 – 12/2024 • Concluído',
     },
     {
-      id: 'rpo',
-      value: '24h ➔ 10 min',
-      label: 'Redução real de RPO',
-      sub: 'Veeam Backup & testes semanais de restore',
+      id: 'unopar',
+      value: 'UNOPAR',
+      label: 'Bacharelado em Sistemas de Informação',
+      sub: 'Previsão de conclusão: 06/2027',
     },
     {
       id: 'experience',
       value: '3+ Anos',
-      label: 'Operação 24/7 On-Prem',
-      sub: 'Infraestrutura hospitalar e telecomunicações',
+      label: '',
+      sub: 'Ambientes de Missão Crítica em Saúde e Telecom',
     },
     {
-      id: 'badges',
-      value: '13 Badges',
-      label: 'Credenciais no Credly',
-      sub: 'LFCA, Oracle OCI, Google Cloud K8s & Cisco',
+      id: 'certifications',
+      value: '5 Certificações',
+      label: 'LFCA • 3x Oracle OCI • Magalu',
+      sub: 'LFCA, 3x Oracle OCI (Infraestrutura e IA) e Magalu Cloud Fundamentos',
     },
   ] as TelemetryFact[],
 
@@ -303,7 +317,7 @@ export const PORTFOLIO_DATA = {
           'Topologia de rede e arquitetura documentadas em diagramas interativos (draw.io + SVG).',
           'Zero acoplamento entre infraestrutura base AWS e add-ons in-cluster.',
         ],
-        diagramUrl: 'https://raw.githubusercontent.com/guilermiii/eks-express/main/docs/img/architecture.svg',
+        diagramUrl: '/images/projects/eks-express-architecture.svg',
         diagramAlt: 'Diagrama de arquitetura do EKS Express com VPC Multi-AZ, Amazon EKS, Karpenter, WAFv2 e AMP/AMG',
       },
     },
@@ -333,7 +347,7 @@ export const PORTFOLIO_DATA = {
           'CI/CD seguro sem credenciais permanentes e state de add-ons desacoplado da infra raiz.',
           'Persistência compartilhada privada via NFSv4 restrita por NSG e iptables à subnet dos workers.',
         ],
-        diagramUrl: 'https://raw.githubusercontent.com/guilermiii/iac-oci/main/assets/architecture-dark-2026.svg',
+        diagramUrl: '/images/projects/iac-oci-architecture.svg',
         diagramAlt: 'Diagrama de arquitetura OCI Always Free 2026 com OKE Basic Cluster ARM64, WireGuard VPN e NFSv4',
       },
     },
@@ -364,7 +378,7 @@ export const PORTFOLIO_DATA = {
           'Detecção automática de Boot/Block Volumes desvinculados e IPs reservados ociosos.',
         ],
         diagramUrl: '/images/monitoring-always-free-oci-architecture.svg',
-        diagramAlt: 'Diagrama animado de arquitetura do OCI Always Free Monitor com FastAPI, Redis 7, React 18, Prometheus e OCI APIs',
+        diagramAlt: 'Diagrama de arquitetura do OCI Always Free Monitor com FastAPI, Redis 7, React 18, Prometheus e OCI APIs',
       },
     },
     {
@@ -394,63 +408,41 @@ export const PORTFOLIO_DATA = {
           '4 diagramas SVG documentando arquitetura final alvo, estado atual, pipeline de provisionamento e fluxo de patching.',
         ],
         diagramUrl: '/images/nsse/nsse-target-architecture.svg',
-        diagramAlt: 'Diagrama animado da arquitetura final alvo do NSSE na AWS com 5 fluxos end-to-end',
+        diagramAlt: 'Diagrama da arquitetura final alvo do NSSE na AWS com Borda, Kubernetes kubeadm, Bancos e Mensageria',
       },
     },
     {
-      id: 'lab-cap-flash-sale-chaos',
-      title: 'FlashSale Chaos Lab (Teorema CAP)',
+      id: 'cap-acid-base-lab',
+      title: 'Estudo Teorema CAP, ACID & BASE (FlashSale Chaos + Mini Ledger)',
       category: 'distributed',
       categoryLabel: 'Sistemas Distribuídos & SRE',
-      footerLabel: 'Java 21/25 + Toxiproxy Chaos',
+      footerLabel: 'Java 25 • PostgreSQL ACID vs Redis BASE + Toxiproxy',
       description:
-        'Simulador interativo de alta concorrência e Chaos Engineering comparando consistência forte (ACID/CP no PostgreSQL) vs disponibilidade eventual (BASE/AP no Redis) sob falhas reais via Toxiproxy.',
-      metrics: 'Toxiproxy Chaos | Lock Pessimista CP vs Cache AP | Drift Δ',
-      architecture: ['Java 21/25', 'Spring Boot 3.4', 'PostgreSQL', 'Redis', 'Toxiproxy', 'Prometheus'],
-      tags: ['Chaos Engineering', 'SRE', 'CAP Theorem', 'Java', 'Toxiproxy'],
+        'Estudo prático complementar unindo dois laboratórios em Java 25, PostgreSQL 16, Redis e Toxiproxy: comparação empírica entre consistência forte (CP/ACID) e disponibilidade eventual (AP/BASE) sob falhas de rede, junto a um motor bancário append-only com partidas dobradas e prevenção determinística de deadlocks.',
+      metrics: 'Toxiproxy Chaos | CP/ACID vs AP/BASE | 30/30 Testes • Zero Deadlock',
+      architecture: ['Java 25', 'Spring Boot', 'PostgreSQL 16', 'Redis', 'Toxiproxy', 'Prometheus'],
+      tags: ['CAP Theorem', 'ACID & BASE', 'Chaos Engineering', 'PostgreSQL', 'Java 25'],
       githubUrl: 'https://github.com/guilermiii/lab-CAP-flash-sale-chaos',
+      githubLabel: 'FlashSale Chaos (CAP)',
+      secondaryGithubUrl: 'https://github.com/guilermiii/ACID-lab-mini-ledger',
+      secondaryGithubLabel: 'Mini Ledger (ACID)',
       status: 'Active Lab',
       caseStudy: {
         problem:
-          'Demonstrar empiricamente como sistemas distribuídos reagem sob partição de rede e latência extrema — indo muito além do "caminho feliz" de CRUDs convencionais.',
+          'Demonstrar na prática como sistemas distribuídos e transacionais se complementam sob alta concorrência, partições de rede e retentativas HTTP — contrastando consistência forte (ACID/CP) com disponibilidade eventual (BASE/AP) e eliminando double-spending e deadlocks.',
         decisions: [
-          'Fluxo de compra crítico (CP) com lock pessimista a nível de linha no PostgreSQL (SELECT ... FOR UPDATE), falhando rápido com 503 RFC 7807 sob partição para impedir double booking.',
-          'Fluxo de vitrine (AP) lendo exclusivamente do Redis (< 15ms) atualizado via @Async pós-commit, mantendo 200 OK mesmo com o banco principal particionado.',
-          'Injeção controlada de latência, perda de pacotes e corte de links TCP via Toxiproxy + cálculo de Drift Δ em tempo real no dashboard React.',
+          'FlashSale Chaos Lab (CP vs AP): fluxo de compra crítico (CP) com lock pessimista no PostgreSQL (SELECT ... FOR UPDATE) falhando rápido com 503 RFC 7807 sob partição, contra vitrine (AP/BASE) lendo exclusivamente do Redis (< 15ms) com cálculo de Drift Δ sob injeção de falhas via Toxiproxy.',
+          'Mini Ledger Core Banking (ACID): contabilidade por partidas dobradas em tabela append-only (ledger_entries) sem UPDATE/DELETE, garantindo soma algébrica rigorosamente zero e precisão monetária em centavos inteiros (BIGINT).',
+          'Prevenção determinística de deadlocks ordenando IDs de carteiras em ordem ascendente (ORDER BY wallet_id ASC) ao adquirir PESSIMISTIC_WRITE + persistência atômica de Idempotency-Key na mesma transação.',
         ],
         results: [
-          'Zero venda duplicada sob concorrência extrema com Virtual Threads habilitadas.',
-          'Visualização imediata do trade-off CP vs AP com telemetria Micrometer/Prometheus e K8s Probes.',
-          'Ambiente completo reproduzível em 1 comando via Docker Compose em rede isolada.',
-        ],
-      },
-    },
-    {
-      id: 'acid-lab-mini-ledger',
-      title: 'Mini Ledger — Core Banking ACID Engine',
-      category: 'distributed',
-      categoryLabel: 'Sistemas Distribuídos & SRE',
-      footerLabel: 'Double-Entry + Zero Deadlock',
-      description:
-        'Motor transacional bancário de alta resiliência com partidas dobradas append-only, prevenção determinística de deadlocks, idempotência atômica e acurácia monetária em centavos inteiros.',
-      metrics: '30/30 Testes | Zero Double-Spending | Append-Only Ledger',
-      architecture: ['Java 25', 'Spring Boot 4', 'PostgreSQL 16', 'React 18', 'Prometheus', 'Docker Compose'],
-      tags: ['ACID', 'PostgreSQL', 'Distributed Systems', 'Java', 'Idempotency'],
-      githubUrl: 'https://github.com/guilermiii/ACID-lab-mini-ledger',
-      status: 'Active Lab',
-      caseStudy: {
-        problem:
-          'Em sistemas financeiros sob picos simultâneos e retentativas HTTP, condições de corrida causam double spending, deadlocks entre carteiras concorrentes e cobranças duplicadas.',
-        decisions: [
-          'Contabilidade por partidas dobradas (Double-Entry) em tabela append-only (ledger_entries) sem UPDATE/DELETE, garantindo soma algébrica rigorosamente zero.',
-          'Prevenção determinística de deadlocks ordenando sempre os IDs das carteiras em ordem ascendente (ORDER BY wallet_id ASC) ao adquirir PESSIMISTIC_WRITE.',
-          'Persistência atômica de Idempotency-Key na mesma transação do COMMIT e armazenamento monetário em BIGINT (centavos inteiros).',
-        ],
-        results: [
+          'Zero venda duplicada e zero double-spending sob concorrência extrema com Java Virtual Threads.',
           '30/30 testes automatizados (JUnit 5) validando concorrência, idempotência e conciliação contábil.',
-          'Eliminação completa de erros de arredondamento de ponto flutuante e deadlocks cruzados.',
-          'Exposição de métricas Prometheus, Kubernetes Probes e Swagger OpenAPI 3.',
+          'Telemetria completa via Micrometer/Prometheus, Kubernetes Probes e ambientes reproduzíveis via Docker Compose.',
         ],
+        diagramUrl: '/images/cap-acid-base-architecture.svg',
+        diagramAlt:
+          'Diagrama de arquitetura do Estudo Teorema CAP, ACID & BASE com Java 25, Toxiproxy, PostgreSQL 16 (CP/ACID) e Redis (AP/BASE)',
       },
     },
   ] as Project[],
@@ -503,6 +495,18 @@ export const PORTFOLIO_DATA = {
       skills: ['Autonomous Agents', 'LLM Orchestration', 'Multi-Agent Workflows', 'Tool Integration'],
       type: 'certification',
       badgeLevel: 'Certificação Oficial Associate',
+    },
+    {
+      id: 'magalu-cloud-fundamentos',
+      title: 'Magalu Cloud Fundamentos',
+      issuer: 'Magalu Cloud',
+      code: 'MGC-FUND',
+      date: '2026',
+      validity: 'Credencial Oficial Ativa',
+      credlyUrl: CREDLY_STANDARD_URL,
+      skills: ['Cloud Computing', 'Virtual Machines & VPC', 'Object Storage', 'Cloud Soberana BR', 'IAM'],
+      type: 'certification',
+      badgeLevel: 'Certificação Oficial Fundamentos',
     },
     {
       id: 'gcp-k8s-deploy',
@@ -580,11 +584,12 @@ export const PORTFOLIO_DATA = {
           period: '04/2026 – 25/08/2026',
           badge: '2ª Promoção por Mérito (Abril)',
           badgeType: 'promotion',
-          summary: 'Telemetria avançada, otimização de computação em servidores, gestão de ativos/fornecedores e governança.',
+          summary:
+            'Otimização de recursos em servidores virtualizados, gestão de ativos e fornecedores, licenciamento e governança de TI.',
           highlights: [
             'Implantação e customização da stack de monitoramento Zabbix 7 LTS para telemetria em tempo real de servidores, switches e serviços críticos.',
             'Otimização avançada de máquinas virtuais e alocação dinâmica de recursos computacionais nos clusters de virtualização.',
-            'Planejamento, homologação e liderança técnica no projeto de renovação de 70% de todo o parque de microcomputadores da Unimed.',
+            'Planejamento, homologação e liderança técnica no projeto de renovação e padronização de 70% de todo o parque de microcomputadores da Unimed.',
             'Auditoria técnica, conformidade e otimização de licenciamento Microsoft em escala corporativa.',
             'Gerenciamento técnico de parceiros estratégicos, fornecedores de tecnologia, controle de SLAs e apoio consultivo à DPO em conformidade LGPD.',
             'Sustentação ininterrupta 24/7 de sistemas hospitalares e APIs on-premises para mais de 140 hospitais, clínicas, laboratórios e médicos credenciados.',
@@ -601,7 +606,9 @@ export const PORTFOLIO_DATA = {
             'Implantação e gestão corporativa do Veeam Backup & Replication em todos os servidores críticos com testes semanais de restore e runbooks.',
             'Migração e modernização de servidores legados VMware para clusters virtualizados Proxmox VE e Hyper-V de alta disponibilidade.',
             'Projeto, especificação e execução de cabeamento estruturado, switches gerenciados L2/L3 com VLANs e Wi-Fi corporativo UniFi no novo Centro Médico Unimed.',
-            'Criação e administração de túneis VPN IPsec site-to-site e client-to-site com MikroTik RouterOS, Proxy Reverso Nginx e proteção EDR/XDR.',
+            'Criação e administração de túneis VPN IPsec site-to-site e client-to-site com MikroTik RouterOS.',
+            'Implantação e administração de proxy-reverso para publicação segura de sistemas e APIs internas.',
+            'Implantação e gestão de proteção de endpoints com solução EDR/XDR no parque corporativo.',
           ],
         },
         {
@@ -627,7 +634,7 @@ export const PORTFOLIO_DATA = {
         'UniFi Enterprise',
         'Switches L2/L3 Gerenciados',
         'VLANs',
-        'Proxy Reverso Nginx',
+        'Proxy-Reverso',
         'GLPI / ITIL',
         'Microsoft 365',
         'EDR/XDR',
@@ -640,13 +647,14 @@ export const PORTFOLIO_DATA = {
       role: 'Analista de Telecomunicações Interno',
       period: '03/2023 – 12/2024 • 1 ano 10 meses',
       location: 'Campo Belo – MG',
-      highlight: 'Suporte corporativo L2/L3 para redes de transporte metropolitano e infraestrutura óptica de alta densidade.',
+      highlight:
+        'Primeira experiência em telecomunicações, atuando no suporte técnico interno e diagnóstico remoto de redes de fibra óptica e rádio.',
       achievements: [
-        'Suporte técnico corporativo avançado L2/L3 para redes metropolitanas, corporativas e domésticas em conexões de fibra óptica e rádio.',
-        'Suporte consultivo e diagnóstico a equipes externas de campo em redes EPON e GPON, tratamento de looping de rede, atenuação óptica, expansão de sinal e hotspots.',
-        'Atuação direta em contingência e incidentes críticos de infraestrutura óptica (rompimentos de enlaces e falhas de transmissão), garantindo cumprimento de SLAs contratuais de transporte de dados.',
+        'Atendimento e diagnóstico remoto para clientes residenciais e corporativos em conexões de fibra óptica (EPON/GPON) e rádio.',
+        'Apoio técnico às equipes externas de campo na identificação de falhas como atenuação óptica, looping de rede, queda de sinal e configuração de roteadores e hotspots.',
+        'Acompanhamento de incidentes e rompimentos de fibra, acionando a equipe de campo e apoiando a normalização dentro dos prazos de atendimento.',
       ],
-      techStack: ['Redes EPON / GPON', 'Switches L2/L3', 'Roteamento IP', 'Fibra Óptica', 'QoS & SLA', 'Diagnóstico L2/L3', 'Telecom'],
+      techStack: ['Redes EPON / GPON', 'Fibra Óptica', 'Roteamento IP', 'Diagnóstico de Redes', 'Suporte Técnico', 'Telecom'],
     },
   ] as Experience[],
 
@@ -674,27 +682,27 @@ export const PORTFOLIO_DATA = {
   skills: [
     {
       category: 'Cloud & Virtualização',
-      items: ['Amazon Web Services (AWS)', 'Oracle Cloud (OCI)', 'Google Cloud (GCP)', 'Proxmox VE', 'VMware ESXi', 'Hyper-V'],
+      items: ['Amazon Web Services (AWS)', 'Oracle Cloud (OCI)', 'Google Cloud (GCP)', 'Floci', 'Proxmox VE', 'VMware ESXi', 'Hyper-V'],
     },
     {
       category: 'Contêineres & Orquestração',
-      items: ['Kubernetes (EKS/OKE/GKE/Kubeadm)', 'Karpenter', 'Docker & Buildx', 'Docker Compose', 'Podman', 'Helm'],
+      items: ['Kubernetes (EKS/Kubeadm)', 'Karpenter', 'Docker & Buildx', 'Docker Compose', 'Podman', 'Helm'],
     },
     {
       category: 'IaC & Automação CI/CD',
-      items: ['Terraform', 'OIDC Keyless CI/CD', 'Ansible', 'GitHub Actions', 'GitLab CI', 'Shell Script / Bash', 'Python'],
+      items: ['Terraform', 'OIDC Keyless CI/CD', 'Ansible', 'ArgoCD', 'Jenkins', 'GitHub Actions', 'Shell Script / Bash', 'Python'],
     },
     {
       category: 'Observabilidade & Confiabilidade',
-      items: ['Zabbix 7 LTS', 'Prometheus & AMP', 'Grafana & AMG', 'Toxiproxy / Chaos Eng', 'SLO / SLA / SLI', 'Post-Mortem'],
+      items: ['Zabbix 7 LTS', 'Prometheus', 'Grafana'],
     },
     {
       category: 'Redes & Segurança',
-      items: ['MikroTik RouterOS', 'UniFi Enterprise', 'AWS WAFv2', 'VPN IPsec / WireGuard', 'VLAN & Subnetting', 'Nginx Reverse Proxy', 'EDR/XDR'],
+      items: ['MikroTik RouterOS', 'UniFi Enterprise', 'AWS WAFv2', 'VPN IPsec / WireGuard', 'VLAN & Subnetting', 'Proxy-Reverso', 'EDR/XDR'],
     },
     {
       category: 'Bare-Metal & Governança',
-      items: ['Servidores Xeon X99 Bare-Metal', 'Veeam Backup & Replication', 'Governança ITIL', 'GLPI Service Desk', 'Microsoft 365', 'LGPD'],
+      items: ['Linux', 'Veeam Backup & Replication', 'Governança ITIL', 'GLPI Service Desk', 'Microsoft 365', 'LGPD'],
     },
   ],
 

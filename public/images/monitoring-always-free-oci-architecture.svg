@@ -1,341 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" role="img" aria-label="OCI Always Free Monitor Architecture Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Arquitetura Monitoring Always Free OCI">
   <defs>
-    <!-- Canvas & Card Gradients -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="50%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#090D18"/>
-    </linearGradient>
-
-    <radialGradient id="glowPurple" cx="15%" cy="18%" r="40%">
-      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="glowBlue" cx="52%" cy="62%" r="45%">
-      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="glowEmerald" cx="84%" cy="28%" r="38%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
-    </radialGradient>
-
-    <linearGradient id="cardDark" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#131C31" stop-opacity="0.93"/>
-      <stop offset="100%" stop-color="#0D1424" stop-opacity="0.97"/>
-    </linearGradient>
-
-    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#132240" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#0E172A" stop-opacity="0.98"/>
-    </linearGradient>
-
-    <linearGradient id="cardEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E2424" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#0B1722" stop-opacity="0.98"/>
-    </linearGradient>
-
-    <linearGradient id="cardRed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#2A1219" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#170C14" stop-opacity="0.98"/>
-    </linearGradient>
-
-    <linearGradient id="ociBadge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#EA580C"/>
-      <stop offset="100%" stop-color="#DC2626"/>
-    </linearGradient>
-
-    <!-- Dot Grid Pattern -->
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#1E293B" opacity="0.75"/>
+      <circle cx="2" cy="2" r="1.05" fill="#DFDCD2"/>
     </pattern>
-
-    <!-- Arrowhead Markers -->
-    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#A855F7"/>
-    </marker>
-    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38BDF8"/>
-    </marker>
-    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#34D399"/>
-    </marker>
-    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#F59E0B"/>
-    </marker>
-    <marker id="arrowRose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#FB7185"/>
-    </marker>
-
-    <!-- Soft Drop Shadow -->
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
-    </filter>
   </defs>
 
   <style>
-    .title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; font-weight: 700; fill: #F8FAFC; }
-    .subtitle { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; font-weight: 400; fill: #94A3B8; }
-    .section-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; font-weight: 600; fill: #E2E8F0; font-size: 14px; }
-    .card-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; font-weight: 600; fill: #F1F5F9; font-size: 14px; }
-    .card-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; font-weight: 400; fill: #94A3B8; font-size: 11.5px; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; fill: #CBD5E1; }
-    .pill-text { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 10.5px; }
-    .edge-label { font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 600; font-size: 10.5px; }
-
-    .flow-fast { stroke-dasharray: 7 6; animation: dashFlow 1.4s linear infinite; }
-    .flow-med { stroke-dasharray: 8 7; animation: dashFlow 2.2s linear infinite; }
-    .flow-slow { stroke-dasharray: 6 6; animation: dashFlow 3.0s linear infinite; }
-    .pulse-dot { animation: pulseOpacity 2s ease-in-out infinite; }
-
-    @keyframes dashFlow {
-      from { stroke-dashoffset: 26; }
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes pulseOpacity {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .flow-fast, .flow-med, .flow-slow, .pulse-dot { animation: none; }
-    }
+    .h1 { font-family: 'Segoe Print', 'Comic Sans MS', 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 27px; fill: #1E293B; }
+    .h2 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 15px; fill: #64748B; }
+    .pill { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 13.5px; }
+    .node-title { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 17px; fill: #1E293B; }
+    .node-title-sm { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 15px; fill: #1E293B; }
+    .node-sub { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 13.5px; fill: #475569; }
+    .edge { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; font-weight: 600; font-size: 12.5px; fill: #475569; }
   </style>
 
-  <!-- Background Canvas -->
-  <rect width="1600" height="940" fill="url(#bgGrad)"/>
-  <rect width="1600" height="940" fill="url(#dotGrid)"/>
-  <rect width="1600" height="940" fill="url(#glowPurple)"/>
-  <rect width="1600" height="940" fill="url(#glowBlue)"/>
-  <rect width="1600" height="940" fill="url(#glowEmerald)"/>
+  <rect width="1280" height="800" fill="#FDFCF8"/>
+  <rect width="1280" height="800" fill="url(#dotGrid)"/>
 
-  <!-- ==================== TOP HEADER ==================== -->
-  <text x="36" y="42" class="title" font-size="22">OCI Always Free Monitor — Architecture &amp; Observability</text>
-  <text x="36" y="64" class="subtitle" font-size="13">Stale-While-Revalidate (&lt; 3ms Redis) • Privacy Mode &amp; JWT HttpOnly • Orphan Detector • Prometheus &amp; K8s Probes</text>
-
-  <!-- Header Status Pills -->
-  <g transform="translate(1016, 26)">
-    <rect x="0" y="0" width="174" height="28" rx="14" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-width="1"/>
-    <circle cx="15" cy="14" r="4" fill="#34D399" class="pulse-dot"/>
-    <text x="27" y="18" class="pill-text" fill="#6EE7B7">Cache Read: &lt; 3ms</text>
-
-    <rect x="186" y="0" width="176" height="28" rx="14" fill="#1E3A8A" fill-opacity="0.55" stroke="#3B82F6" stroke-width="1"/>
-    <circle cx="201" cy="14" r="4" fill="#60A5FA"/>
-    <text x="213" y="18" class="pill-text" fill="#93C5FD">Pytest: 53 Passed</text>
-
-    <rect x="374" y="0" width="174" height="28" rx="14" fill="#4C1D95" fill-opacity="0.55" stroke="#8B5CF6" stroke-width="1"/>
-    <circle cx="389" cy="14" r="4" fill="#C084FC"/>
-    <text x="401" y="18" class="pill-text" fill="#DDD6FE">Privacy Mode: ON</text>
-  </g>
-
-  <!-- ==================== LEFT COLUMN: CLIENTS & K8S OBSERVABILITY ==================== -->
-  <!-- Card 1: Frontend React 18 SPA -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="112" width="320" height="240" rx="16" fill="url(#cardBlue)" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.3"/>
-    <text x="56" y="142" class="card-title" fill="#E0F2FE">Frontend Dashboard (React 18)</text>
-    <text x="56" y="160" class="card-sub">Tailwind CSS + Lucide • Served by Nginx</text>
-
-    <rect x="56" y="176" width="280" height="32" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
-    <text x="68" y="196" class="mono" fill="#7DD3FC">Header: API Quota Widget + Sync Btn</text>
-
-    <rect x="56" y="216" width="280" height="32" rx="8" fill="#0F172A" stroke="#10B981" stroke-opacity="0.45"/>
-    <text x="68" y="236" class="mono" fill="#6EE7B7">Alerts: Orphan Volumes &amp; Idle IPs</text>
-
-    <rect x="56" y="256" width="280" height="32" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.45"/>
-    <text x="68" y="276" class="mono" fill="#FCD34D">Burn-Rate: 1500h OCPU + 10 TB Egress</text>
-
-    <rect x="56" y="296" width="280" height="38" rx="8" fill="#1E1B4B" fill-opacity="0.7" stroke="#A855F7" stroke-opacity="0.5"/>
-    <text x="68" y="313" class="mono" fill="#E9D5FF">9 Tabs • 19-Resource Catalog (2026)</text>
-    <text x="68" y="327" class="mono" fill="#C4B5FD" font-size="10">Privacy Mode (Masked OCIDs/IPs) + Admin JWT</text>
-  </g>
-
-  <!-- Card 2: Prometheus Server -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="396" width="320" height="175" rx="16" fill="url(#cardDark)" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="1.3"/>
-    <text x="56" y="426" class="card-title">Prometheus Server</text>
-    <text x="56" y="444" class="card-sub">OpenMetrics / Scrape every 30s</text>
-    <rect x="56" y="460" width="280" height="92" rx="10" fill="#0B1120" stroke="#F59E0B" stroke-opacity="0.35"/>
-    <text x="68" y="481" class="mono" fill="#FCD34D">GET /metrics (prometheus-client)</text>
-    <text x="68" y="500" class="mono">• http_requests_total &amp; duration</text>
-    <text x="68" y="518" class="mono">• oci_storage_orphan_wasted_gb</text>
-    <text x="68" y="536" class="mono">• oci_compute_ampere_* &amp; api_calls</text>
-  </g>
-
-  <!-- Card 3: Kubernetes Kubelet Probes -->
-  <g filter="url(#shadow)">
-    <rect x="36" y="616" width="320" height="205" rx="16" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.7" stroke-width="1.3"/>
-    <text x="56" y="646" class="card-title">Kubernetes Kubelet &amp; Pod Security</text>
-    <text x="56" y="664" class="card-sub">Non-Root 1000:1000 • Restricted PSS</text>
-
-    <rect x="56" y="680" width="280" height="34" rx="8" fill="#1E1B4B" fill-opacity="0.55" stroke="#A855F7" stroke-opacity="0.45"/>
-    <text x="68" y="701" class="mono" fill="#E9D5FF">GET /livez    ➔ Event Loop Alive (200)</text>
-
-    <rect x="56" y="722" width="280" height="34" rx="8" fill="#1E1B4B" fill-opacity="0.55" stroke="#38BDF8" stroke-opacity="0.45"/>
-    <text x="68" y="743" class="mono" fill="#BAE6FD">GET /readyz   ➔ Redis + OCI Config</text>
-
-    <rect x="56" y="764" width="280" height="34" rx="8" fill="#1E1B4B" fill-opacity="0.55" stroke="#34D399" stroke-opacity="0.45"/>
-    <text x="68" y="785" class="mono" fill="#A7F3D0">GET /startupz ➔ Lifespan Ready (200)</text>
-  </g>
-
-  <!-- ==================== CENTER CONTAINER: DOCKER / K8S STACK ==================== -->
-  <rect x="430" y="102" width="580" height="752" rx="22" fill="#0C1324" fill-opacity="0.72" stroke="#1E293B" stroke-width="1.6" stroke-dasharray="6 5"/>
-  <text x="454" y="130" class="section-title" fill="#94A3B8">APPLICATION STACK • DOCKER COMPOSE / KUBERNETES</text>
-
-  <!-- Nginx Reverse Proxy -->
-  <g filter="url(#shadow)">
-    <rect x="458" y="150" width="524" height="104" rx="14" fill="url(#cardEmerald)" stroke="#10B981" stroke-opacity="0.75" stroke-width="1.3"/>
-    <text x="480" y="180" class="card-title">Nginx Alpine Reverse Proxy (:3000 ➔ :80)</text>
-    <text x="480" y="198" class="card-sub">Serves React SPA static bundle &amp; proxies API without CORS issues</text>
-    <rect x="480" y="212" width="480" height="28" rx="7" fill="#064E3B" fill-opacity="0.5" stroke="#10B981" stroke-opacity="0.45"/>
-    <text x="494" y="230" class="mono" fill="#6EE7B7">Routes: / (SPA) • /api/v1/* • /metrics • /livez • /readyz • /startupz</text>
-  </g>
-
-  <!-- FastAPI Backend -->
-  <g filter="url(#shadow)">
-    <rect x="458" y="294" width="524" height="296" rx="16" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="1.4"/>
-    <text x="480" y="324" class="card-title">FastAPI Backend (Python 3.11+ Alpine • Uvicorn)</text>
-    <text x="480" y="342" class="card-sub">Pydantic v2 OpenAPI (/docs &amp; /redoc) • Async Collector &amp; Auth Guard</text>
-
-    <!-- Sub-boxes inside FastAPI -->
-    <rect x="480" y="360" width="232" height="96" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
-    <text x="494" y="382" class="mono" fill="#7DD3FC" font-weight="700">REST API Routers</text>
-    <text x="494" y="401" class="mono">/api/v1/summary</text>
-    <text x="494" y="418" class="mono">/api/v1/refresh (Admin)</text>
-    <text x="494" y="435" class="mono">/api/v1/auth/login</text>
-
-    <rect x="728" y="360" width="232" height="96" rx="10" fill="#0F172A" stroke="#A855F7" stroke-opacity="0.45"/>
-    <text x="742" y="382" class="mono" fill="#D8B4FE" font-weight="700">Security &amp; Privacy</text>
-    <text x="742" y="401" class="mono">• Privacy Anonymizer</text>
-    <text x="742" y="418" class="mono">• JWT HttpOnly Cookie</text>
-    <text x="742" y="435" class="mono">• Brute-Force + Rate Limit</text>
-
-    <rect x="480" y="472" width="232" height="98" rx="10" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.45"/>
-    <text x="494" y="494" class="mono" fill="#FCD34D" font-weight="700">Observability Router</text>
-    <text x="494" y="513" class="mono">• GET /metrics (Prom)</text>
-    <text x="494" y="530" class="mono">• /livez /readyz /startupz</text>
-    <text x="494" y="547" class="mono">• 20+ Custom OCI Gauges</text>
-
-    <rect x="728" y="472" width="232" height="98" rx="10" fill="#0F172A" stroke="#10B981" stroke-opacity="0.55"/>
-    <text x="742" y="494" class="mono" fill="#6EE7B7" font-weight="700">Async Background Worker</text>
-    <text x="742" y="513" class="mono">• Runs every 10 min</text>
-    <text x="742" y="530" class="mono">• Recursive Compartments</text>
-    <text x="742" y="547" class="mono">• Counts every SDK call</text>
-  </g>
-
-  <!-- Redis 7 Cache -->
-  <g filter="url(#shadow)">
-    <rect x="458" y="644" width="524" height="184" rx="16" fill="url(#cardRed)" stroke="#FB7185" stroke-opacity="0.75" stroke-width="1.4"/>
-    <text x="480" y="674" class="card-title" fill="#FFE4E6">Redis 7 Alpine (In-Memory Cache &amp; Quota Store)</text>
-    <text x="480" y="692" class="card-sub">Volatile ultra-fast storage (--save &quot;&quot;) • Stale-While-Revalidate Pattern</text>
-
-    <rect x="480" y="710" width="232" height="98" rx="10" fill="#180D14" stroke="#FB7185" stroke-opacity="0.45"/>
-    <text x="494" y="732" class="mono" fill="#FDA4AF" font-weight="700">Inventory Snapshots</text>
-    <text x="494" y="751" class="mono">• Sub-3ms REST reads</text>
-    <text x="494" y="768" class="mono">• Zero OCI latency on UI</text>
-    <text x="494" y="785" class="mono">• Burn-rate precomputed</text>
-
-    <rect x="728" y="710" width="232" height="98" rx="10" fill="#180D14" stroke="#F59E0B" stroke-opacity="0.45"/>
-    <text x="742" y="732" class="mono" fill="#FCD34D" font-weight="700">API Quota &amp; Rate Limit</text>
-    <text x="742" y="751" class="mono">• Daily UTC Counter (48h)</text>
-    <text x="742" y="768" class="mono">• Safe / Warn / Danger</text>
-    <text x="742" y="785" class="mono">• Adaptive IP Rate Limit</text>
-  </g>
-
-  <!-- ==================== RIGHT COLUMN: ORACLE CLOUD INFRASTRUCTURE ==================== -->
-  <rect x="1090" y="102" width="474" height="752" rx="22" fill="#131018" fill-opacity="0.78" stroke="#EA580C" stroke-opacity="0.6" stroke-width="1.5"/>
-  <rect x="1114" y="118" width="168" height="26" rx="13" fill="url(#ociBadge)"/>
-  <text x="1128" y="135" class="pill-text" fill="#FFFFFF">ORACLE CLOUD (OCI)</text>
-  <text x="1294" y="135" class="mono" fill="#FDBA74">Always Free Tenancy</text>
-
-  <!-- OCI Card 1: Compute & Kubernetes -->
-  <g filter="url(#shadow)">
-    <rect x="1114" y="166" width="426" height="148" rx="14" fill="url(#cardDark)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="194" class="card-title">1. Compute &amp; Kubernetes (2026)</text>
-    <text x="1134" y="213" class="card-sub">Ampere A1, AMD Micro, OKE Basic &amp; OCIR</text>
-    <text x="1134" y="238" class="mono" fill="#7DD3FC">• ARM64: 2 OCPUs / 12 GB (1,500 OCPU-h/mo)</text>
-    <text x="1134" y="258" class="mono" fill="#CBD5E1">• AMD Micro: up to 2 VMs (1/8 OCPU / 1 GB)</text>
-    <text x="1134" y="278" class="mono" fill="#CBD5E1">• OKE BASIC_CLUSTER ($0) + OCIR (500 MB)</text>
-    <text x="1134" y="298" class="mono" fill="#6EE7B7">• Linear Burn-Rate Projection (OCPU + Egress)</text>
-  </g>
-
-  <!-- OCI Card 2: Storage -->
-  <g filter="url(#shadow)">
-    <rect x="1114" y="334" width="426" height="156" rx="14" fill="url(#cardDark)" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="362" class="card-title">2. Storage &amp; Backups APIs</text>
-    <text x="1134" y="381" class="card-sub">Recursive scan across all active compartments</text>
-    <text x="1134" y="406" class="mono" fill="#6EE7B7">• Boot + Block Volumes: 200 GB (10 VPU)</text>
-    <text x="1134" y="426" class="mono" fill="#FCA5A5">• Orphan Detector: Unattached volumes (GB)</text>
-    <text x="1134" y="446" class="mono" fill="#CBD5E1">• Volume Backups: up to 5 free snapshots</text>
-    <text x="1134" y="466" class="mono" fill="#CBD5E1">• Object Storage: 20 GB (Std + Infreq + Arch)</text>
-  </g>
-
-  <!-- OCI Card 3: Networking -->
-  <g filter="url(#shadow)">
-    <rect x="1114" y="510" width="426" height="164" rx="14" fill="url(#cardDark)" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="538" class="card-title">3. Networking &amp; Connectivity APIs</text>
-    <text x="1134" y="557" class="card-sub">VCNs, Public IPs, LBs, Bastion, VPN &amp; Egress</text>
-    <text x="1134" y="582" class="mono" fill="#FCD34D">• 2x VCNs (IGW/NAT/SGW) + 10 TB/mo Egress</text>
-    <text x="1134" y="602" class="mono" fill="#FCA5A5">• 1 Reserved IP + Ephemeral + Idle IP Alert</text>
-    <text x="1134" y="622" class="mono" fill="#CBD5E1">• 1 Flexible LB (10 Mbps) + 1 Network LB</text>
-    <text x="1134" y="642" class="mono" fill="#CBD5E1">• 2x OCI Bastion + 50x Site-to-Site VPN IPsec</text>
-  </g>
-
-  <!-- OCI Card 4: Databases & Security -->
-  <g filter="url(#shadow)">
-    <rect x="1114" y="694" width="426" height="136" rx="14" fill="url(#cardDark)" stroke="#A855F7" stroke-opacity="0.55" stroke-width="1.2"/>
-    <text x="1134" y="722" class="card-title">4. Databases, Security &amp; ONS APIs</text>
-    <text x="1134" y="741" class="card-sub">Autonomous, NoSQL, MySQL, Vault &amp; Certs</text>
-    <text x="1134" y="766" class="mono" fill="#D8B4FE">• 2x Autonomous (40 GB) • 3x NoSQL (75 GB)</text>
-    <text x="1134" y="786" class="mono" fill="#CBD5E1">• 1x MySQL HeatWave (50 GB + 50 GB bkp)</text>
-    <text x="1134" y="806" class="mono" fill="#CBD5E1">• Vault (150 secrets) • 5 CAs • 500M ONS</text>
-  </g>
-
-  <!-- ==================== ANIMATED FLOW CONNECTIONS ==================== -->
-  <!-- React SPA <-> Nginx -->
-  <path d="M 356 202 L 456 202" fill="none" stroke="#38BDF8" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowCyan)"/>
-  <text x="366" y="191" class="edge-label" fill="#7DD3FC">HTTPS / REST</text>
-
-  <!-- Nginx -> FastAPI -->
-  <path d="M 720 254 L 720 292" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowEmerald)"/>
-  <text x="732" y="278" class="edge-label" fill="#6EE7B7">Proxy /api/ &amp; /metrics</text>
-
-  <!-- Prometheus -> FastAPI Observability -->
-  <path d="M 356 485 L 456 485" fill="none" stroke="#F59E0B" stroke-width="2.2" class="flow-med" marker-end="url(#arrowAmber)"/>
-  <text x="362" y="474" class="edge-label" fill="#FCD34D">Scrape /metrics</text>
-
-  <!-- Kubelet -> FastAPI Probes -->
-  <path d="M 356 718 L 404 718 L 404 540 L 456 540" fill="none" stroke="#A855F7" stroke-width="2.2" class="flow-med" marker-end="url(#arrowPurple)"/>
-  <text x="364" y="707" class="edge-label" fill="#D8B4FE">K8s Probes</text>
-
-  <!-- FastAPI <-> Redis (Sub-3ms Read / Write) -->
-  <path d="M 600 590 L 600 642" fill="none" stroke="#FB7185" stroke-width="2.2" class="flow-fast" marker-end="url(#arrowRose)"/>
-  <text x="488" y="622" class="edge-label" fill="#FDA4AF">Read &lt; 3ms</text>
-
-  <path d="M 840 590 L 840 642" fill="none" stroke="#34D399" stroke-width="2.2" class="flow-med" marker-end="url(#arrowEmerald)"/>
-  <text x="852" y="622" class="edge-label" fill="#6EE7B7">Save Snapshot + Quota</text>
-
-  <!-- Async Worker -> OCI APIs -->
-  <path d="M 982 520 L 1088 520" fill="none" stroke="#34D399" stroke-width="2.4" class="flow-slow" marker-end="url(#arrowEmerald)"/>
-  <text x="994" y="508" class="edge-label" fill="#6EE7B7">OCI SDK</text>
-  <text x="994" y="538" class="edge-label" fill="#94A3B8">10m Scan</text>
-
-  <!-- Footer Legend -->
-  <g transform="translate(36, 888)">
-    <text x="0" y="16" class="mono" fill="#64748B">ARCHITECTURE LEGEND:</text>
-    <line x1="168" y1="12" x2="210" y2="12" stroke="#38BDF8" stroke-width="2.2" class="flow-fast"/>
-    <text x="220" y="16" class="mono" fill="#94A3B8">HTTP / REST (&lt;3ms)</text>
-
-    <line x1="382" y1="12" x2="424" y2="12" stroke="#34D399" stroke-width="2.2" class="flow-med"/>
-    <text x="434" y="16" class="mono" fill="#94A3B8">Async OCI Collector &amp; Cache Sync</text>
-
-    <line x1="696" y1="12" x2="738" y2="12" stroke="#F59E0B" stroke-width="2.2" class="flow-med"/>
-    <text x="748" y="16" class="mono" fill="#94A3B8">Prometheus Scrape</text>
-
-    <line x1="910" y1="12" x2="952" y2="12" stroke="#A855F7" stroke-width="2.2" class="flow-med"/>
-    <text x="962" y="16" class="mono" fill="#94A3B8">Kubernetes Lifecycle Probes</text>
-
-    <line x1="1186" y1="12" x2="1228" y2="12" stroke="#FB7185" stroke-width="2.2" class="flow-fast"/>
-    <text x="1238" y="16" class="mono" fill="#94A3B8">Redis In-Memory State</text>
-  </g>
+  <text x="56" y="62" class="h1">Monitoring Always Free OCI</text>
+  <text x="56" y="92" class="h2">Auditoria de cotas e detecção de recursos órfãos na Oracle Cloud com cache Redis (&lt; 3ms)</text>
+  <path d="M 55.8 69.7 C 147.0 70.0, 238.0 69.6, 315.5 68.9" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="55.8" y="173.2" width="268" height="408" rx="18" fill="#E0F2FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 74.8 174.2 Q 190.1 175.0, 306.9 173.0 Q 323.7 174.1, 323.6 192.9 Q 323.2 377.9, 324.0 564.8 Q 323.9 581.3, 306.5 581.8 Q 189.8 582.4, 73.7 583.1 Q 56.1 581.8, 55.5 563.1 Q 56.7 378.2, 56.1 191.6 Q 55.8 174.5, 73.4 174.6" fill="none" stroke="#0284C7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.0 174.3 Q 190.2 172.9, 306.3 174.0 Q 324.5 173.6, 324.7 191.6 Q 323.7 378.5, 324.5 564.2 Q 324.3 582.0, 306.4 582.0 Q 190.4 582.9, 73.4 582.6 Q 56.1 582.2, 56.3 564.2 Q 56.2 378.1, 55.5 192.5 Q 55.4 174.4, 74.3 173.9" fill="none" stroke="#0284C7" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="73.6" y="157.3" width="148" height="32" rx="16" fill="#BAE6FD" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_158_148_32_942"><rect x="74" y="158" width="148" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_74_158_148_32_942)"><line x1="42.4" y1="194.0" x2="65.6" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="52.9" y1="194.0" x2="77.1" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="63.9" y1="194.0" x2="88.1" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="74.2" y1="194.0" x2="99.8" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="86.4" y1="194.0" x2="109.6" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="96.7" y1="194.0" x2="121.3" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="108.3" y1="194.0" x2="131.7" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="118.4" y1="194.0" x2="143.6" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="129.7" y1="194.0" x2="154.3" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="141.2" y1="194.0" x2="164.8" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="152.6" y1="194.0" x2="175.4" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="163.5" y1="194.0" x2="186.5" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="174.9" y1="194.0" x2="197.1" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="184.7" y1="194.0" x2="209.3" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="195.9" y1="194.0" x2="220.1" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="207.0" y1="194.0" x2="231.0" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="217.4" y1="194.0" x2="242.6" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="228.5" y1="194.0" x2="253.5" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="239.1" y1="194.0" x2="264.9" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="251.4" y1="194.0" x2="274.6" y2="154.0" stroke="#38BDF8" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 89.6 158.1 Q 147.6 158.8, 205.7 158.3 Q 222.0 157.6, 222.0 173.4 Q 222.6 174.3, 222.2 173.9 Q 222.0 190.2, 206.1 189.5 Q 148.2 190.9, 90.3 190.6 Q 73.5 189.5, 74.3 173.6 Q 73.2 174.4, 74.4 173.7 Q 74.1 157.9, 89.4 158.4" fill="none" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 90.1 157.8 Q 148.0 157.9, 206.4 158.1 Q 221.9 157.6, 221.9 174.2 Q 222.1 174.2, 222.3 174.3 Q 222.0 190.1, 205.7 190.5 Q 148.0 190.4, 89.9 189.5 Q 73.9 189.7, 74.4 174.0 Q 74.6 174.3, 74.4 173.9 Q 73.6 157.7, 89.6 158.2" fill="none" stroke="#0284C7" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="148" y="179" text-anchor="middle" class="pill" fill="#0369A1">Interface Web</text>
+  <rect x="79.4" y="232.6" width="220" height="124" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 94.1 232.5 Q 189.9 232.9, 285.6 231.1 Q 300.6 232.2, 300.7 246.2 Q 299.9 294.0, 299.7 341.7 Q 299.9 355.9, 285.3 356.6 Q 190.2 356.5, 94.2 355.4 Q 79.6 355.4, 80.6 342.4 Q 80.6 294.6, 79.3 245.8 Q 79.6 231.3, 93.4 231.5" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 94.2 232.3 Q 189.8 231.8, 285.8 232.5 Q 300.3 231.6, 300.2 246.4 Q 300.9 294.3, 299.7 342.3 Q 300.2 356.2, 286.2 355.7 Q 190.2 357.0, 94.0 356.0 Q 80.0 355.5, 80.3 342.3 Q 79.9 294.2, 80.0 245.5 Q 79.6 231.6, 93.6 232.1" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="190" y="280" text-anchor="middle" class="node-title">Dashboard React 18</text>
+  <text x="190" y="306" text-anchor="middle" class="node-sub">Burn-rate &amp; 19 recursos</text>
+  <text x="190" y="328" text-anchor="middle" class="node-sub">Privacy Mode (OCIDs ocultos)</text>
+  <path d="M 190.0 357.6 C 189.9 379.0, 189.1 400.0, 189.8 417.6" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 189.6 357.6 C 190.8 379.0, 189.6 400.0, 190.0 418.1" fill="none" stroke="#475569" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 190.0 418.3 C 187.6 413.6, 186.0 410.3, 183.7 406.4" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 190.1 417.8 C 192.5 413.9, 194.7 409.7, 196.0 406.6" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="79.8" y="424.0" width="220" height="108" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 94.5 424.2 Q 189.5 423.6, 286.1 424.6 Q 300.6 423.4, 300.8 438.2 Q 300.3 478.3, 299.7 518.5 Q 299.4 532.0, 286.0 531.8 Q 189.9 531.8, 93.6 532.2 Q 80.6 532.5, 79.1 518.3 Q 81.2 477.8, 79.1 438.0 Q 80.5 424.6, 93.9 424.8" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 93.5 424.2 Q 189.9 424.8, 286.1 424.6 Q 300.3 423.8, 299.4 438.1 Q 299.9 478.4, 300.4 517.5 Q 300.2 531.8, 285.9 532.5 Q 190.0 532.1, 94.2 532.2 Q 80.2 532.1, 79.7 518.0 Q 80.8 477.7, 80.7 438.5 Q 80.3 424.1, 94.3 424.0" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="190" y="470" text-anchor="middle" class="node-title">Proxy-Reverso</text>
+  <text x="190" y="496" text-anchor="middle" class="node-sub">Roteamento /api e SPA</text>
+  <rect x="401.8" y="174.0" width="444" height="408" rx="18" fill="#EDE9FE" fill-opacity="0.58" stroke="none"/>
+  <path d="M 420.4 173.5 Q 623.5 175.0, 828.4 174.8 Q 845.5 173.9, 845.0 191.8 Q 845.8 377.4, 845.1 563.4 Q 846.7 581.4, 828.5 582.5 Q 623.4 580.9, 420.6 581.5 Q 402.5 581.5, 401.3 564.8 Q 400.8 378.2, 401.4 191.3 Q 401.6 173.7, 420.6 174.6" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 420.3 173.6 Q 624.3 173.2, 828.3 174.7 Q 845.9 174.2, 845.5 191.9 Q 846.9 378.5, 846.8 564.0 Q 845.9 581.9, 828.0 581.5 Q 624.3 581.1, 420.3 582.8 Q 401.7 581.6, 401.2 563.9 Q 401.0 377.8, 401.8 192.7 Q 402.6 174.4, 420.7 174.6" fill="none" stroke="#7C3AED" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="420.2" y="157.7" width="200" height="32" rx="16" fill="#DDD6FE" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_420_158_200_32_532"><rect x="420" y="158" width="200" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_420_158_200_32_532)"><line x1="388.1" y1="194.0" x2="411.9" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="399.2" y1="194.0" x2="422.8" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="410.7" y1="194.0" x2="433.3" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="421.4" y1="194.0" x2="444.6" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="431.3" y1="194.0" x2="456.7" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="442.9" y1="194.0" x2="467.1" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="453.4" y1="194.0" x2="478.6" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="465.3" y1="194.0" x2="488.7" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="475.5" y1="194.0" x2="500.5" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="486.9" y1="194.0" x2="511.1" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="497.8" y1="194.0" x2="522.2" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="508.4" y1="194.0" x2="533.6" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="519.4" y1="194.0" x2="544.6" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="530.7" y1="194.0" x2="555.3" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="542.7" y1="194.0" x2="565.3" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="552.9" y1="194.0" x2="577.1" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="563.9" y1="194.0" x2="588.1" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="574.7" y1="194.0" x2="599.3" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="586.8" y1="194.0" x2="609.2" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="597.0" y1="194.0" x2="621.0" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="608.2" y1="194.0" x2="631.8" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="619.8" y1="194.0" x2="642.2" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="629.5" y1="194.0" x2="654.5" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="641.0" y1="194.0" x2="665.0" y2="154.0" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 436.1 157.8 Q 519.9 157.7, 603.5 158.3 Q 620.3 158.5, 620.0 174.2 Q 621.0 174.0, 620.7 174.6 Q 620.0 189.9, 604.5 189.4 Q 520.0 189.6, 436.6 190.2 Q 419.8 189.8, 419.5 174.3 Q 420.0 174.3, 420.3 173.7 Q 420.3 157.6, 436.3 157.5" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 435.9 157.6 Q 520.1 157.5, 604.4 158.3 Q 619.7 158.3, 619.6 173.6 Q 619.4 174.1, 619.6 174.1 Q 619.8 189.8, 604.3 190.5 Q 520.2 190.2, 435.6 190.5 Q 419.9 189.7, 420.3 174.3 Q 420.1 174.3, 419.7 173.7 Q 420.0 157.9, 435.8 157.5" fill="none" stroke="#7C3AED" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="520" y="179" text-anchor="middle" class="pill" fill="#5B21B6">Backend &amp; Cache Rápido</text>
+  <rect x="430.5" y="232.1" width="388" height="120" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 444.1 232.6 Q 623.8 232.7, 804.5 231.4 Q 818.3 232.2, 817.5 245.6 Q 817.9 292.3, 818.0 338.6 Q 818.7 351.8, 803.8 351.2 Q 623.7 352.0, 443.6 351.3 Q 430.6 351.3, 429.9 338.4 Q 428.8 292.4, 430.3 245.2 Q 430.3 231.8, 444.8 231.1" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 444.5 232.2 Q 623.6 231.2, 803.5 232.4 Q 818.1 231.5, 818.4 246.1 Q 817.9 292.1, 818.4 337.9 Q 817.6 351.6, 804.0 352.0 Q 623.6 352.2, 443.9 351.9 Q 430.0 352.2, 430.4 337.7 Q 429.3 292.0, 429.9 245.9 Q 430.0 232.3, 443.6 232.6" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="624" y="278" text-anchor="middle" class="node-title">FastAPI (Python)</text>
+  <text x="624" y="304" text-anchor="middle" class="node-sub">REST tipado (Pydantic v2) • JWT HttpOnly</text>
+  <text x="624" y="328" text-anchor="middle" class="node-sub">53 testes automatizados (Pytest)</text>
+  <path d="M 561.6 354.5 C 561.3 376.4, 562.7 398.8, 562.4 418.0" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 562.1 354.0 C 561.9 376.4, 561.3 398.8, 561.6 417.7" fill="none" stroke="#475569" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 562.3 417.7 C 559.9 414.3, 557.4 409.9, 556.4 406.4" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 562.1 417.7 C 564.6 414.0, 565.6 410.1, 567.6 406.1" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 685.6 417.7 C 685.8 395.6, 686.5 373.2, 686.0 354.0" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 686.2 417.9 C 685.7 395.6, 685.9 373.2, 686.0 353.9" fill="none" stroke="#475569" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 686.1 354.4 C 687.6 357.9, 689.5 362.1, 691.9 365.7" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 685.7 354.0 C 684.0 358.4, 682.0 362.3, 679.8 365.9" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="584.6" y="373.2" width="80" height="24" rx="8" fill="#FDFCF8" fill-opacity="1" stroke="none"/>
+  <path d="M 591.8 373.9 Q 623.7 374.6, 655.9 373.5 Q 664.0 374.1, 663.6 382.0 Q 663.4 385.7, 663.6 389.9 Q 664.2 398.3, 655.9 397.9 Q 624.3 398.7, 591.9 398.5 Q 583.7 397.7, 584.0 389.7 Q 584.3 385.7, 584.5 382.5 Q 584.2 373.7, 591.9 374.5" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 591.8 374.0 Q 623.8 373.9, 656.3 373.8 Q 664.3 373.9, 663.8 381.7 Q 663.8 386.0, 663.6 389.7 Q 663.8 397.8, 656.0 398.3 Q 623.8 397.5, 591.8 397.8 Q 584.1 398.2, 583.8 389.8 Q 583.9 386.2, 584.4 382.0 Q 584.0 374.0, 591.7 373.8" fill="none" stroke="#94A3B8" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="624" y="390" text-anchor="middle" class="edge">&lt; 3ms</text>
+  <rect x="429.4" y="423.6" width="388" height="108" rx="14" fill="#FFF7ED" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_430_424_388_108_827"><rect x="430" y="424" width="388" height="108" rx="14"/></clipPath>
+  <g clip-path="url(#clip_430_424_388_108_827)"><line x1="322.9" y1="536.0" x2="402.1" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="332.2" y1="536.0" x2="414.8" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="343.1" y1="536.0" x2="425.9" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="355.3" y1="536.0" x2="435.7" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="365.0" y1="536.0" x2="448.0" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="377.8" y1="536.0" x2="457.2" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="388.4" y1="536.0" x2="468.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="399.9" y1="536.0" x2="479.1" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="410.9" y1="536.0" x2="490.1" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="420.4" y1="536.0" x2="502.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="431.1" y1="536.0" x2="513.9" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="442.4" y1="536.0" x2="524.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="454.7" y1="536.0" x2="534.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="464.6" y1="536.0" x2="546.4" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="475.3" y1="536.0" x2="557.7" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="487.0" y1="536.0" x2="568.0" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="497.2" y1="536.0" x2="579.8" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="510.0" y1="536.0" x2="589.0" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="520.1" y1="536.0" x2="600.9" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="531.0" y1="536.0" x2="612.0" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="542.1" y1="536.0" x2="622.9" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="552.2" y1="536.0" x2="634.8" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="563.5" y1="536.0" x2="645.5" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="574.7" y1="536.0" x2="656.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="585.6" y1="536.0" x2="667.4" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="597.7" y1="536.0" x2="677.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="607.7" y1="536.0" x2="689.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="619.7" y1="536.0" x2="699.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="629.7" y1="536.0" x2="711.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="641.5" y1="536.0" x2="721.5" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="652.4" y1="536.0" x2="732.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="662.3" y1="536.0" x2="744.7" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="674.2" y1="536.0" x2="754.8" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="684.4" y1="536.0" x2="766.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="695.5" y1="536.0" x2="777.5" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="706.4" y1="536.0" x2="788.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="717.8" y1="536.0" x2="799.2" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="729.4" y1="536.0" x2="809.6" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="740.7" y1="536.0" x2="820.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="750.3" y1="536.0" x2="832.7" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="761.9" y1="536.0" x2="843.1" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="773.8" y1="536.0" x2="853.2" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="784.8" y1="536.0" x2="864.2" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="795.9" y1="536.0" x2="875.1" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="806.7" y1="536.0" x2="886.3" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="817.6" y1="536.0" x2="897.4" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="827.1" y1="536.0" x2="909.9" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="838.3" y1="536.0" x2="920.7" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="849.5" y1="536.0" x2="931.5" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="860.0" y1="536.0" x2="943.0" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="871.6" y1="536.0" x2="953.4" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="882.9" y1="536.0" x2="964.1" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="893.5" y1="536.0" x2="975.5" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="906.0" y1="536.0" x2="985.0" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="915.5" y1="536.0" x2="997.5" y2="420.0" stroke="#FDBA74" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 443.3 423.7 Q 624.2 423.4, 804.0 424.6 Q 818.1 424.4, 817.1 438.3 Q 818.3 478.1, 817.4 518.3 Q 817.9 532.5, 803.6 532.1 Q 624.2 531.1, 443.6 531.9 Q 430.6 531.6, 429.8 517.7 Q 430.0 477.7, 430.4 437.8 Q 429.8 423.6, 443.9 424.2" fill="none" stroke="#C2410C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 443.6 424.3 Q 624.3 424.4, 804.2 423.4 Q 818.1 423.7, 818.6 438.0 Q 818.7 478.4, 818.0 517.5 Q 817.8 532.0, 803.8 532.3 Q 624.1 531.5, 444.4 531.6 Q 429.6 532.2, 429.6 517.9 Q 430.0 477.8, 430.2 437.8 Q 430.3 424.3, 444.0 424.5" fill="none" stroke="#C2410C" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="624" y="468" text-anchor="middle" class="node-title">Redis 7 (Stale-While-Revalidate)</text>
+  <text x="624" y="494" text-anchor="middle" class="node-sub">Cache em memória + rate limit &amp; cota diária</text>
+  <rect x="924.0" y="174.1" width="300" height="408" rx="18" fill="#FFEDD5" fill-opacity="0.58" stroke="none"/>
+  <path d="M 941.9 174.4 Q 1074.4 172.7, 1206.8 173.1 Q 1224.5 173.3, 1224.8 192.8 Q 1224.4 378.1, 1225.1 563.7 Q 1223.5 582.1, 1205.1 582.9 Q 1074.6 581.1, 941.1 581.6 Q 923.2 581.7, 924.0 564.7 Q 923.0 377.5, 923.3 191.3 Q 924.4 173.5, 941.7 174.4" fill="none" stroke="#EA580C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 942.5 174.5 Q 1074.4 173.5, 1205.7 173.7 Q 1224.5 173.7, 1224.6 192.7 Q 1224.1 378.0, 1223.9 564.1 Q 1223.6 582.5, 1206.4 581.8 Q 1074.0 581.7, 942.5 581.7 Q 924.6 581.8, 924.8 563.6 Q 923.3 378.2, 923.9 192.4 Q 923.8 174.1, 942.5 173.7" fill="none" stroke="#EA580C" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="941.9" y="158.0" width="170" height="32" rx="16" fill="#FED7AA" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_942_158_170_32_619"><rect x="942" y="158" width="170" height="32" rx="16"/></clipPath>
+  <g clip-path="url(#clip_942_158_170_32_619)"><line x1="909.8" y1="194.0" x2="934.2" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="921.6" y1="194.0" x2="944.4" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="931.3" y1="194.0" x2="956.7" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="943.7" y1="194.0" x2="966.3" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="953.8" y1="194.0" x2="978.2" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="964.8" y1="194.0" x2="989.2" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="975.4" y1="194.0" x2="1000.6" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="987.6" y1="194.0" x2="1010.4" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="997.1" y1="194.0" x2="1022.9" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1009.8" y1="194.0" x2="1032.2" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1020.2" y1="194.0" x2="1043.8" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1031.3" y1="194.0" x2="1054.7" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1042.4" y1="194.0" x2="1065.6" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1052.7" y1="194.0" x2="1077.3" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1064.5" y1="194.0" x2="1087.5" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1075.3" y1="194.0" x2="1098.7" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1085.9" y1="194.0" x2="1110.1" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1096.4" y1="194.0" x2="1121.6" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1108.2" y1="194.0" x2="1131.8" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1119.0" y1="194.0" x2="1143.0" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1130.4" y1="194.0" x2="1153.6" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="1140.0" y1="194.0" x2="1166.0" y2="154.0" stroke="#FB923C" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 958.4 157.7 Q 1027.4 158.7, 1096.1 158.3 Q 1111.5 158.2, 1111.8 174.6 Q 1112.7 173.9, 1111.9 173.7 Q 1112.4 189.6, 1095.6 190.5 Q 1027.0 189.9, 958.2 190.6 Q 941.7 189.8, 941.5 174.5 Q 942.4 174.3, 941.3 174.1 Q 942.3 158.1, 957.5 157.7" fill="none" stroke="#EA580C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 957.6 157.7 Q 1027.2 158.7, 1095.8 157.9 Q 1111.6 157.6, 1111.5 174.5 Q 1112.6 174.3, 1112.5 174.0 Q 1112.2 190.0, 1095.6 190.3 Q 1026.7 190.0, 958.2 190.3 Q 942.3 190.1, 942.6 173.6 Q 942.2 173.7, 941.5 174.4 Q 941.7 157.9, 958.2 158.1" fill="none" stroke="#EA580C" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1027" y="179" text-anchor="middle" class="pill" fill="#9A3412">Oracle Cloud (OCI)</text>
+  <rect x="947.4" y="231.9" width="252" height="118" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 961.2 232.3 Q 1073.5 232.1, 1185.5 232.4 Q 1200.3 231.5, 1199.5 245.8 Q 1200.5 291.3, 1200.3 335.4 Q 1200.6 349.6, 1185.3 349.7 Q 1074.0 350.8, 962.1 349.4 Q 948.4 349.8, 948.5 336.2 Q 949.0 290.8, 948.8 246.3 Q 948.1 232.0, 962.5 232.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 961.8 232.3 Q 1074.0 231.7, 1185.7 231.4 Q 1200.1 231.9, 1199.4 245.6 Q 1199.4 291.0, 1199.9 336.4 Q 1199.7 350.5, 1185.5 350.3 Q 1074.3 351.0, 961.6 349.4 Q 947.6 349.8, 948.7 335.7 Q 948.5 291.3, 948.6 245.7 Q 947.6 232.5, 962.6 232.1" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1074" y="280" text-anchor="middle" class="node-title">Worker Assíncrono</text>
+  <text x="1074" y="306" text-anchor="middle" class="node-sub">Coleta periódica em background</text>
+  <path d="M 1074.3 352.2 C 1074.4 375.1, 1073.0 398.2, 1074.4 418.1" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 1073.7 351.9 C 1073.3 375.1, 1074.5 398.2, 1074.2 417.9" fill="none" stroke="#475569" stroke-width="1.56" stroke-linecap="round" stroke-linejoin="round" opacity="0.50"/>
+  <path d="M 1073.8 418.2 C 1072.3 414.2, 1070.2 410.3, 1068.1 406.3" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 1074.1 417.8 C 1076.2 414.2, 1078.5 410.0, 1080.2 406.2" fill="none" stroke="#475569" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="948.8" y="424.2" width="252" height="108" rx="14" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 961.3 423.5 Q 1074.2 425.0, 1186.1 424.6 Q 1199.6 423.8, 1199.2 437.9 Q 1198.9 478.0, 1200.6 517.9 Q 1200.0 531.5, 1186.5 532.8 Q 1074.0 531.3, 961.3 532.7 Q 948.3 532.3, 947.8 518.6 Q 946.8 477.8, 948.6 437.3 Q 948.0 424.4, 962.2 424.6" fill="none" stroke="#334155" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 961.8 423.7 Q 1073.6 423.2, 1185.8 423.5 Q 1199.6 424.2, 1200.7 438.5 Q 1199.4 477.8, 1199.7 517.6 Q 1199.9 531.9, 1186.2 532.5 Q 1074.1 533.0, 961.5 532.2 Q 948.0 532.5, 948.5 518.4 Q 948.6 477.9, 947.7 438.5 Q 948.2 424.4, 961.7 424.2" fill="none" stroke="#334155" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1074" y="468" text-anchor="middle" class="node-title">OCI Always Free APIs</text>
+  <text x="1074" y="494" text-anchor="middle" class="node-sub">Compute, Volumes órfãos &amp; IPs</text>
+  <rect x="56.7" y="646.8" width="1168" height="104" rx="18" fill="#DCFCE7" fill-opacity="0.6" stroke="none"/>
+  <path d="M 74.5 647.0 Q 640.5 644.9, 1206.1 646.7 Q 1223.9 645.5, 1223.8 663.8 Q 1223.9 698.5, 1223.1 732.7 Q 1224.2 750.2, 1206.5 750.1 Q 640.2 748.7, 74.6 749.3 Q 55.2 749.8, 56.0 732.8 Q 54.5 697.8, 55.7 664.2 Q 56.8 645.4, 73.8 646.3" fill="none" stroke="#16A34A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 74.7 645.2 Q 640.0 644.9, 1205.8 646.2 Q 1223.7 645.8, 1223.6 663.5 Q 1223.6 698.0, 1223.6 732.4 Q 1223.8 750.6, 1206.3 750.6 Q 639.6 749.4, 73.6 750.5 Q 55.7 750.1, 56.5 731.5 Q 55.9 697.7, 56.4 664.4 Q 55.6 646.0, 74.2 645.9" fill="none" stroke="#16A34A" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <rect x="74.6" y="631.3" width="224" height="30" rx="15" fill="#BBF7D0" fill-opacity="1" stroke="none"/>
+  <clipPath id="clip_74_632_224_30_198"><rect x="74" y="632" width="224" height="30" rx="15"/></clipPath>
+  <g clip-path="url(#clip_74_632_224_30_198)"><line x1="43.9" y1="666.0" x2="66.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="56.0" y1="666.0" x2="76.5" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="66.8" y1="666.0" x2="87.7" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="76.5" y1="666.0" x2="100.0" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="87.6" y1="666.0" x2="110.9" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="99.3" y1="666.0" x2="121.2" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="109.8" y1="666.0" x2="132.7" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="120.3" y1="666.0" x2="144.2" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="131.9" y1="666.0" x2="154.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="142.6" y1="666.0" x2="165.9" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="154.2" y1="666.0" x2="176.3" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="165.0" y1="666.0" x2="187.5" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="175.5" y1="666.0" x2="199.0" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="186.9" y1="666.0" x2="209.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="198.0" y1="666.0" x2="220.5" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="208.8" y1="666.0" x2="231.7" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="220.9" y1="666.0" x2="241.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="230.9" y1="666.0" x2="253.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="242.8" y1="666.0" x2="263.7" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="253.6" y1="666.0" x2="274.9" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="263.0" y1="666.0" x2="287.5" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="275.5" y1="666.0" x2="297.0" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="286.4" y1="666.0" x2="308.1" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="298.0" y1="666.0" x2="318.5" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="307.9" y1="666.0" x2="330.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/><line x1="319.9" y1="666.0" x2="340.6" y2="628.0" stroke="#4ADE80" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/></g>
+  <path d="M 88.9 632.2 Q 185.6 632.0, 282.8 631.6 Q 297.9 631.6, 297.7 646.5 Q 298.3 647.2, 297.8 647.4 Q 297.9 661.7, 283.0 662.0 Q 186.1 662.4, 89.3 661.4 Q 74.3 662.5, 74.3 647.6 Q 74.4 646.7, 74.6 646.8 Q 73.7 632.3, 88.8 632.3" fill="none" stroke="#16A34A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 89.2 631.5 Q 186.3 631.6, 283.1 631.7 Q 297.7 632.0, 297.9 646.8 Q 298.0 646.8, 297.7 646.7 Q 298.3 661.9, 283.1 662.4 Q 186.3 661.3, 89.1 662.0 Q 74.1 662.2, 73.5 647.5 Q 74.0 646.8, 74.3 647.2 Q 74.4 632.2, 89.2 631.8" fill="none" stroke="#16A34A" stroke-width="1.17" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="186" y="652" text-anchor="middle" class="pill" fill="#166534">Observabilidade &amp; Saúde</text>
+  <rect x="79.5" y="678.5" width="356" height="52" rx="11" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 91.4 677.4 Q 257.7 678.4, 424.4 678.5 Q 436.0 678.6, 436.2 689.1 Q 435.2 703.8, 435.2 719.6 Q 435.7 730.4, 425.3 729.8 Q 257.5 729.1, 90.5 729.8 Q 79.6 730.2, 80.0 718.5 Q 79.7 703.6, 79.3 688.7 Q 80.4 677.5, 91.1 677.4" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 91.2 677.4 Q 258.1 677.8, 424.7 678.4 Q 435.7 677.9, 436.0 688.7 Q 435.7 704.0, 435.6 719.2 Q 435.7 730.0, 425.1 730.4 Q 258.3 729.8, 90.7 730.1 Q 80.3 730.2, 80.0 719.2 Q 79.5 703.9, 79.5 688.8 Q 79.7 678.3, 90.7 677.5" fill="none" stroke="#475569" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="258" y="709" text-anchor="middle" class="node-sub"><tspan font-weight="700" fill="#1E293B">Prometheus:</tspan> exportação /metrics</text>
+  <rect x="461.6" y="677.6" width="356" height="52" rx="11" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 472.5 678.2 Q 639.9 677.3, 807.2 678.6 Q 818.2 678.3, 817.9 689.2 Q 817.5 703.8, 818.2 719.1 Q 817.7 729.9, 807.3 729.4 Q 640.1 730.2, 473.1 729.4 Q 461.7 730.2, 461.6 719.4 Q 462.4 703.6, 462.4 688.8 Q 461.5 678.6, 473.6 677.8" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 472.8 677.5 Q 639.8 678.4, 807.5 678.6 Q 817.5 678.3, 818.3 688.6 Q 817.3 704.1, 817.8 718.6 Q 818.0 729.9, 806.6 730.4 Q 640.1 729.6, 473.0 730.1 Q 461.9 729.8, 461.6 719.2 Q 461.5 703.8, 461.8 688.8 Q 462.2 677.8, 472.8 677.8" fill="none" stroke="#475569" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="640" y="709" text-anchor="middle" class="node-sub"><tspan font-weight="700" fill="#1E293B">K8s Probes:</tspan> /livez • /readyz • /startupz</text>
+  <rect x="844.0" y="677.7" width="356" height="52" rx="11" fill="#FFFFFF" fill-opacity="1" stroke="none"/>
+  <path d="M 854.6 678.8 Q 1022.3 679.1, 1188.5 677.4 Q 1199.7 677.6, 1199.3 688.8 Q 1200.5 703.6, 1200.7 719.6 Q 1200.6 729.6, 1188.6 730.1 Q 1021.9 731.1, 854.6 729.7 Q 844.0 729.6, 844.4 719.6 Q 844.9 704.4, 844.4 689.3 Q 844.3 678.3, 855.5 678.2" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 855.0 677.4 Q 1021.8 677.8, 1188.7 678.0 Q 1199.6 678.0, 1200.1 689.5 Q 1200.3 703.7, 1200.6 718.5 Q 1199.7 730.1, 1188.6 730.1 Q 1022.0 730.0, 855.5 729.7 Q 843.6 730.1, 843.6 719.0 Q 843.9 704.3, 843.5 689.0 Q 843.9 677.7, 855.1 678.0" fill="none" stroke="#475569" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="1022" y="709" text-anchor="middle" class="node-sub"><tspan font-weight="700" fill="#1E293B">Deploy:</tspan> Docker Compose &amp; Kubernetes</text>
+  <path d="M 324.3 477.7 C 361.9 477.1, 364.7 294.0, 424.5 293.7" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 323.7 478.2 C 361.5 477.3, 366.6 294.1, 423.8 294.3" fill="none" stroke="#475569" stroke-width="1.68" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 423.7 293.9 C 419.8 296.3, 416.2 298.2, 412.1 299.6" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 423.8 293.7 C 420.2 291.4, 415.7 289.4, 412.4 287.6" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="329.6" y="376.4" width="66" height="24" rx="8" fill="#FDFCF8" fill-opacity="1" stroke="none"/>
+  <path d="M 338.4 375.7 Q 363.1 375.3, 387.8 376.4 Q 395.7 376.2, 395.6 384.0 Q 396.1 387.7, 395.8 392.2 Q 395.9 399.7, 387.8 400.2 Q 363.1 399.8, 337.6 399.9 Q 330.0 399.8, 329.6 392.1 Q 329.4 387.7, 330.2 383.8 Q 329.6 376.2, 337.7 375.8" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 338.1 375.8 Q 363.2 375.9, 388.0 375.8 Q 396.2 376.2, 396.0 384.1 Q 395.9 388.1, 395.9 391.8 Q 396.1 400.2, 388.0 400.0 Q 362.9 400.1, 337.9 399.6 Q 330.2 400.3, 330.3 391.8 Q 329.7 387.8, 330.1 384.4 Q 329.7 375.8, 337.9 376.4" fill="none" stroke="#94A3B8" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="363" y="392" text-anchor="middle" class="edge">REST</text>
+  <path d="M 943.6 293.6 C 889.1 294.4, 888.8 478.3, 824.1 477.7" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 944.4 293.9 C 889.2 292.8, 888.1 477.4, 824.3 477.9" fill="none" stroke="#475569" stroke-width="1.68" stroke-linecap="round" opacity="0.48"/>
+  <path d="M 824.1 478.4 C 827.8 475.9, 832.2 474.5, 835.3 472.2" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <path d="M 824.2 478.2 C 828.2 479.4, 832.3 482.5, 835.5 484.4" fill="none" stroke="#475569" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.92"/>
+  <rect x="850.6" y="376.7" width="72" height="24" rx="8" fill="#FDFCF8" fill-opacity="1" stroke="none"/>
+  <path d="M 858.4 376.1 Q 886.1 375.5, 913.6 376.4 Q 921.8 376.2, 922.0 383.7 Q 922.7 387.8, 922.3 391.7 Q 921.7 400.0, 914.1 399.7 Q 886.3 399.5, 857.7 399.5 Q 849.7 400.0, 850.1 392.1 Q 850.2 387.9, 849.4 383.8 Q 850.4 375.8, 858.2 376.1" fill="none" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.90"/>
+  <path d="M 858.0 376.4 Q 886.3 376.5, 914.1 376.3 Q 922.0 376.2, 922.0 384.0 Q 922.2 387.8, 921.6 391.6 Q 921.7 399.8, 914.1 400.0 Q 886.1 399.7, 857.8 399.6 Q 849.8 400.2, 849.9 391.9 Q 849.5 388.2, 850.0 384.2 Q 850.1 376.2, 858.0 375.9" fill="none" stroke="#94A3B8" stroke-width="0.94" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+  <text x="886" y="392" text-anchor="middle" class="edge">Atualiza</text>
 </svg>
