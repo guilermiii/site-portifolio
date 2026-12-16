@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { isValidElement, useEffect, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -19,9 +19,57 @@ import {
   ZoomIn,
   ZoomOut,
   RotateCcw,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getArticleBySlug, getArticles, type ArticleScreenshot } from '../data/articles';
+import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
+
+function extractCodeText(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(extractCodeText).join('');
+  if (isValidElement(node)) {
+    const props = node.props as { children?: ReactNode };
+    return extractCodeText(props.children);
+  }
+  return '';
+}
+
+function EditorialCodeBlock({
+  language,
+  codeText,
+  lang,
+}: {
+  language: string;
+  codeText: string;
+  lang: 'pt' | 'en';
+}) {
+  const { copied, copy } = useCopyToClipboard(2000);
+  const displayLang = language ? language.toUpperCase() : 'CODE';
+
+  return (
+    <div className="not-prose my-6 rounded-xl border border-[#474306]/20 dark:border-[#F5EE84]/20 bg-[#F7F4E2] dark:bg-[#12182E] overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2 bg-[#EFEAC9]/85 dark:bg-[#1A2240] border-b border-[#474306]/15 dark:border-[#F5EE84]/15">
+        <span className="font-mono text-[11px] font-semibold tracking-wider text-[#474306] dark:text-[#F5EE84]/90">
+          {displayLang}
+        </span>
+        <button
+          type="button"
+          onClick={() => copy(codeText)}
+          aria-label={lang === 'en' ? 'Copy code snippet' : 'Copiar trecho de código'}
+          className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-medium text-[#474306] dark:text-[#FBF8CC] hover:bg-[#474306]/10 dark:hover:bg-[#F5EE84]/15 transition"
+        >
+          {copied ? <Check className="w-3.5 h-3.5 text-editorial-emerald" /> : <Copy className="w-3.5 h-3.5" />}
+          <span>{copied ? (lang === 'en' ? 'Copied' : 'Copiado') : lang === 'en' ? 'Copy' : 'Copiar'}</span>
+        </button>
+      </div>
+      <pre className="overflow-x-auto p-4 sm:p-5 m-0 bg-transparent text-[13px] sm:text-sm leading-relaxed font-mono text-[#1E293B] dark:text-[#F1F5F9]">
+        <code className="block bg-transparent border-0 p-0 text-inherit font-mono whitespace-pre">{codeText}</code>
+      </pre>
+    </div>
+  );
+}
 
 interface LightboxState {
   items: ArticleScreenshot[];
@@ -285,13 +333,32 @@ export default function ProjectArticlePage() {
             prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b prose-h2:border-editorial-olive/20
             prose-h3:text-lg prose-h3:mt-6
             prose-a:text-editorial-ink prose-a:underline prose-a:decoration-editorial-olive/60 hover:prose-a:decoration-editorial-ink
-            prose-code:font-mono prose-code:text-editorial-ink prose-code:bg-editorial-surface prose-code:border prose-code:border-editorial-olive/20 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
-            prose-pre:bg-[#0B0F1E] prose-pre:border prose-pre:border-editorial-olive/25 prose-pre:rounded-xl prose-pre:text-[#FBF8CC]
+            prose-code:before:content-none prose-code:after:content-none
             prose-table:text-xs sm:prose-table:text-sm prose-th:font-mono prose-th:bg-editorial-surface prose-th:text-editorial-ink"
         >
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              pre: ({ children }) => {
+                let language = '';
+                if (isValidElement(children)) {
+                  const childProps = children.props as { className?: string };
+                  const match = /language-([\w-]+)/.exec(childProps.className ?? '');
+                  if (match) language = match[1];
+                }
+                const codeText = extractCodeText(children).replace(/\n$/, '');
+                return <EditorialCodeBlock language={language} codeText={codeText} lang={lang} />;
+              },
+              code: ({ className, children, ...props }) => {
+                return (
+                  <code
+                    {...props}
+                    className={`font-mono text-[0.875em] font-medium text-[#03045E] dark:text-[#F5EE84] bg-[#474306]/[0.08] dark:bg-[#F5EE84]/15 px-1.5 py-0.5 rounded-md ${className ?? ''}`}
+                  >
+                    {children}
+                  </code>
+                );
+              },
               img: ({ src, alt }) => {
                 if (!src) return null;
                 const label = alt || article.title;
